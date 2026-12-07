@@ -1212,6 +1212,8 @@ export function SectionRail({
 }) {
   const [active, setActive] = useState(targets[0]?.id ?? "");
   const [visible, setVisible] = useState(false);
+  // deps must be stable: callers pass a fresh array literal on every render
+  const key = targets.map((t) => t.id).join("|");
 
   useEffect(() => {
     if (reduced()) {
@@ -1240,7 +1242,7 @@ export function SectionRail({
     });
     triggers.push(first);
     return () => triggers.forEach((t) => t.kill());
-  }, [targets]);
+  }, [key]);
 
   return (
     <nav
