@@ -293,7 +293,7 @@ export default function Careers() {
             {shown.map((r) => {
               const on = openRole === r.title;
               return (
-                <article key={r.title} className="group border-t hairline">
+                <article key={r.title} className="group border-t hairline transition-colors duration-500 hover:border-accent/40">
                   <button
                     type="button"
                     onClick={() => setOpenRole(on ? null : r.title)}

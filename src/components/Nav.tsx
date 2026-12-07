@@ -98,6 +98,12 @@ export function Nav() {
       onUpdate: (self) => {
         const hide = self.direction === 1 && self.scroll() > 240;
         gsap.to(bar.current, { yPercent: hide ? -140 : 0, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+        gsap.to(bar.current!.firstElementChild, {
+          width: self.scroll() > 64 ? "calc(100% - 2rem)" : "100%",
+          duration: 0.5,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
       },
     });
     return () => st.kill();
@@ -162,7 +168,7 @@ export function Nav() {
           aria-label="Primary"
           className="mx-auto flex max-w-[1500px] items-center justify-between gap-3 rounded-[1.1rem] border border-line bg-bg/70 p-2 pl-4 backdrop-blur-xl"
         >
-          <TLink to="/" className="flex items-center gap-2.5" aria-label={`${BRAND.name} — home`}>
+          <TLink to="/" className="logo-hover group flex items-center gap-2.5" aria-label={`${BRAND.name} — home`}>
             <Logo size={30} />
             <span className="font-display text-[1.2rem] font-bold tracking-[-0.03em]">{BRAND.mark}</span>
           </TLink>
@@ -170,7 +176,7 @@ export function Nav() {
           <ul className="hidden items-center gap-0.5 lg:flex">
             {LINKS.map((l) => (
               <li key={l.to}>
-                <TLink to={l.to} className="navlink" aria-current={pathname === l.to ? "page" : undefined}>
+                <TLink to={l.to} className="navlink grow-rule" aria-current={pathname === l.to ? "page" : undefined}>
                   {l.label}
                 </TLink>
               </li>

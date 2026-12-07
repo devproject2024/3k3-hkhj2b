@@ -3,7 +3,9 @@ import { Btn, Eyebrow, Fade, Heading, MaskImage, SectionHead, Shape } from "../c
 import { CTA } from "../components/CTA";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
+
 import { BRAND } from "../lib/brand";
+import { Tilt } from "../components/fx";
 import { useSeo } from "../lib/seo";
 import { cn } from "../utils/cn";
 
@@ -14,7 +16,16 @@ function PageHero() {
     tl.from(".ah-word", { yPercent: 100, duration: 1.8, ease: "expo.out" }, 0)
       .from(".ah-fade", { opacity: 0, y: 30, stagger: 0.12, duration: 1, ease: "expo.out" }, 0.7);
     const off = whenReady(() => tl.play());
-    gsap.to(".ah-word", { backgroundPositionY: "100%", ease: "none", scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top", invalidateOnRefresh: true } });
+    gsap.to(".ah-word", {
+      backgroundPositionY: "100%",
+      ease: "none",
+      scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top", invalidateOnRefresh: true },
+    });
+    gsap.to(".ah-word", {
+      yPercent: -12,
+      ease: "none",
+      scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top", invalidateOnRefresh: true },
+    });
     return off;
   });
   return (
@@ -25,7 +36,7 @@ function PageHero() {
       `}</style>
       <div className="mx-auto max-w-[1500px]">
         <div className="ah-fade flex items-center justify-between">
-          <Eyebrow>04 — About us</Eyebrow>
+          <Eyebrow scramble>04 — About us</Eyebrow>
           <span className="mono hidden opacity-60 md:block">arquenox · ark-en-ox — from arcus (arch) + nox (night)</span>
         </div>
         <h1 id="about-title" className="mt-8 overflow-hidden pb-[0.06em] md:mt-12">
@@ -136,7 +147,9 @@ function Story() {
       <div className="mx-auto grid max-w-[1500px] gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <MaskImage src={img.wall} alt="Rose plaster wall with an arched doorway and a wooden stool" className="aspect-[4/5] rounded-t-full" parallax={8} reveal="up" />
+            <Tilt max={5}>
+              <MaskImage src={img.wall} alt="Rose plaster wall with an arched doorway and a wooden stool" className="aspect-[4/5] rounded-t-full" parallax={8} reveal="up" />
+            </Tilt>
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">

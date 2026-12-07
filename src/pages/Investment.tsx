@@ -1,11 +1,13 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Accordion, Btn, Eyebrow, Fade, Heading, MaskImage, Marquee, ScrollWords, SectionHead, Shape } from "../components/ui";
+import { Accordion, Btn, Eyebrow, Fade, Heading, MaskImage, Marquee, ScrollWords, SectionHead, Shape, Stats } from "../components/ui";
+
 import { CTA } from "../components/CTA";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
+import { Tilt } from "../components/fx";
 
 /* ───────── HERO: split-screen, arch window ───────── */
 function PageHero() {
@@ -23,7 +25,9 @@ function PageHero() {
     <section ref={scope} className="relative overflow-hidden px-5 pb-16 pt-32 md:px-10 lg:min-h-screen lg:pb-10" aria-labelledby="inv-title">
       <div className="mx-auto grid max-w-[1500px] items-center gap-12 lg:min-h-[calc(100vh-10rem)] lg:grid-cols-12">
         <div className="relative z-10 lg:col-span-7">
-          <Eyebrow className="ph-fade mb-8">01 — Investment</Eyebrow>
+          <Eyebrow className="ph-fade mb-8" scramble>
+            01 — Investment
+          </Eyebrow>
           <h1 id="inv-title" className="t-xl !text-[clamp(3rem,8.6vw,9.4rem)]">
             <Heading as="span" mode="chars" scroll={false} className="block">
               Patient capital,
@@ -49,13 +53,37 @@ function PageHero() {
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-          <div className="ph-win relative aspect-[2/3] w-full overflow-hidden rounded-t-full lg:max-h-[78vh] lg:w-auto lg:ml-auto">
-            <img src={img.arch} alt="Curved terracotta architecture lit by golden-hour sun" className="img-tone h-full w-full object-cover" />
-          </div>
+          <Tilt max={7}>
+            <div className="ph-win relative aspect-[2/3] w-full overflow-hidden rounded-t-full lg:max-h-[78vh] lg:w-auto lg:ml-auto">
+              <img
+                src={img.arch}
+                alt="Curved terracotta architecture lit by golden-hour sun"
+                className="img-tone h-full w-full scale-105 object-cover"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
+              />
+            </div>
+          </Tilt>
           <Shape k="circle" className="ph-shape absolute -left-6 bottom-[22%] h-20 w-20 bg-accent md:h-28 md:w-28" />
           <Shape k="quarter2" className="ph-shape absolute -right-3 top-[30%] h-16 w-16 bg-amber md:h-24 md:w-24" />
+          <span
+            aria-hidden="true"
+            className="ph-shape absolute -left-10 top-10 hidden h-24 w-24 animate-[spin-slow_30s_linear_infinite] rounded-full border border-dashed border-current opacity-20 lg:block"
+          />
         </div>
       </div>
+      <div className="relative mx-auto mt-16 hidden max-w-[1500px] items-center justify-between border-t pt-6 hairline md:flex">
+        <span className="mono opacity-50">Patient capital · Placed with intent</span>
+        <span className="mono flex items-center gap-3 opacity-60">
+          Scroll
+          <span className="relative block h-10 w-px overflow-hidden bg-line">
+            <span className="absolute inset-x-0 top-0 h-4 animate-[scroll-line_1.9s_cubic-bezier(.7,0,.2,1)_infinite] bg-accent" />
+          </span>
+        </span>
+      </div>
+      <style>{`@keyframes scroll-line{0%{transform:translateY(-100%)}100%{transform:translateY(280%)}}`}</style>
     </section>
   );
 }
@@ -134,12 +162,23 @@ function Focus() {
                 onClick={() => setI(n)}
                 onMouseEnter={() => setI(n)}
                 className={cn(
-                  "group flex w-full items-baseline gap-5 border-t py-5 text-left transition-all duration-500 hairline last:border-b md:py-7",
-                  i === n ? "pl-4 opacity-100" : "opacity-45 hover:opacity-80"
+                  "group relative flex w-full items-baseline gap-5 border-t py-5 text-left transition-all duration-500 hairline last:border-b md:py-7",
+                  i === n ? "pl-4 opacity-100" : "opacity-45 hover:pl-2 hover:opacity-80"
                 )}
               >
-                <span className={cn("mono w-8", i === n && "text-accent")}>0{n + 1}</span>
-                <span className="t-md !text-[clamp(1.5rem,3vw,2.8rem)]">{a.t}</span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute left-0 top-0 h-full w-[2px] origin-top bg-accent transition-transform duration-500",
+                    i === n ? "scale-y-100" : "scale-y-0"
+                  )}
+                />
+                <span className={cn("mono w-8 transition-colors duration-300", i === n ? "text-accent" : "group-hover:text-accent")}>
+                  0{n + 1}
+                </span>
+                <span className="t-md !text-[clamp(1.5rem,3vw,2.8rem)] transition-transform duration-500 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:translate-x-1">
+                  {a.t}
+                </span>
               </button>
             ))}
           </div>
@@ -217,14 +256,20 @@ function Process() {
               four-step process.
             </Heading>
           </h2>
-          <p className="t-lead max-w-sm opacity-80">The same rhythm whether the mandate is a single opportunity or a lifetime plan.</p>
+          <div className="flex flex-col items-start gap-4">
+            <p className="t-lead max-w-sm opacity-80">The same rhythm whether the mandate is a single opportunity or a lifetime plan.</p>
+            <span className="mono flex items-center gap-2 opacity-50">
+              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+              Four stages, stacked
+            </span>
+          </div>
         </div>
         <div className="relative">
           {steps.map((s, i) => (
             <article
               key={s.n}
               className={cn(
-                "proc-card sticky mb-6 grid min-h-[26rem] origin-top gap-8 overflow-hidden rounded-[1.6rem] p-7 md:min-h-[32rem] md:p-12 lg:grid-cols-12 lg:rounded-[2.4rem]",
+                "proc-card sweep sticky mb-6 grid min-h-[26rem] origin-top gap-8 overflow-hidden rounded-[1.6rem] p-7 md:min-h-[32rem] md:p-12 lg:grid-cols-12 lg:rounded-[2.4rem]",
                 s.cls
               )}
               style={{ top: `${6 + i * 1.6}rem` }}
@@ -262,6 +307,18 @@ export default function Investment() {
   return (
     <>
       <PageHero />
+      <section className="px-5 py-14 md:px-10" aria-label="Investment at a glance">
+        <div className="mx-auto max-w-[1500px]">
+          <Stats
+            items={[
+              { n: "Long", label: "Horizon", sub: "Third year, not third week" },
+              { n: "1", label: "Written mandate", sub: "Before capital moves" },
+              { n: "4", label: "Focus areas", sub: "Each with its own terms" },
+              { n: "Quarterly", label: "Reporting", sub: "Plus material updates" },
+            ]}
+          />
+        </div>
+      </section>
       <Marquee
         className="border-y hairline py-5"
         items={["Direct investments", "Portfolio strategy", "Financial services", "Stewardship"]}

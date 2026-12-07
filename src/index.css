@@ -580,6 +580,22 @@ body::after {
   .navlink:hover {
     background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
+  .navlink::after {
+    content: "";
+    position: absolute;
+    left: 0.95rem;
+    right: 0.95rem;
+    bottom: 0.32rem;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .navlink:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
   .navlink[aria-current="page"]::before {
     content: "";
     position: absolute;
@@ -1152,4 +1168,30 @@ body::after {
   .sweep::after {
     transform: none;
   }
+}
+
+/* logo tiles: hop in sequence when the parent link is hovered */
+.logo-mark .logo-t1,
+.logo-mark .logo-t2,
+.logo-mark .logo-t3,
+.logo-mark .logo-t4 {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.4, 1);
+}
+.logo-hover:hover .logo-t1 {
+  transform: translate(-1px, -1px) rotate(-6deg);
+  transition-delay: 0ms;
+}
+.logo-hover:hover .logo-t2 {
+  transform: translate(1px, -1px) rotate(6deg);
+  transition-delay: 40ms;
+}
+.logo-hover:hover .logo-t3 {
+  transform: scale(1.12);
+  transition-delay: 80ms;
+}
+.logo-hover:hover .logo-t4 {
+  transform: translate(1px, 1px) rotate(-6deg);
+  transition-delay: 120ms;
 }

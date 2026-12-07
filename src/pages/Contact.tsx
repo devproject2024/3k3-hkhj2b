@@ -6,6 +6,7 @@ import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
 import { BRAND } from "../lib/brand";
+import { DrawLine, Tilt } from "../components/fx";
 import { useSeo } from "../lib/seo";
 
 const interests = ["Investment", "Trading", "Financial services", "Software development", "Technology solutions", "Something else"];
@@ -220,7 +221,9 @@ export default function Contact() {
         <Shape k="arch" className="ch-shape absolute right-[3%] top-64 h-28 w-16 bg-peach md:h-52 md:w-28" />
         <Shape k="quarter" className="ch-shape absolute right-[32%] top-72 hidden h-20 w-20 bg-amber md:block" />
         <div className="relative mx-auto max-w-[1500px]">
-          <Eyebrow className="ch-fade mb-8">05 — Contact</Eyebrow>
+          <Eyebrow className="ch-fade mb-8" scramble>
+            05 — Contact
+          </Eyebrow>
           <h1 id="contact-title" className="t-mega">
             <Heading as="span" mode="chars" scroll={false} className="block">
               Let's talk.
@@ -238,7 +241,9 @@ export default function Contact() {
             <ContactForm />
           </div>
           <aside className="lg:col-span-4 lg:col-start-9" aria-label="Contact details">
-            <MaskImage src={img.shadow} alt="Palm shadows on a warm peach wall" className="mb-10 aspect-[4/5] rounded-t-full" parallax={8} reveal="up" />
+            <Tilt max={6} className="mb-10">
+              <MaskImage src={img.shadow} alt="Palm shadows on a warm peach wall" className="aspect-[4/5] rounded-t-full" parallax={8} reveal="up" />
+            </Tilt>
             <dl className="space-y-6">
               {[
                 ["Email", BRAND.email, `mailto:${BRAND.email}`],
@@ -254,7 +259,7 @@ export default function Contact() {
             </dl>
             <div className="mt-10 rounded-[1.2rem] border bg-surface p-6 hairline">
               <h2 className="mono mb-3 opacity-50">What happens next</h2>
-              <ol className="flex flex-col gap-3 text-[0.95rem]">
+              <ol className="flex flex-col gap-3 text-[0.95rem]" data-stagger="22">
                 {[
                   "We read it — the same day where we can.",
                   "A partner replies with a straight answer, or a question.",
@@ -273,9 +278,12 @@ export default function Contact() {
 
       <section className="blk-bg2 px-5 py-24 md:px-10" aria-labelledby="faq-title">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-12">
-          <h2 id="faq-title" className="t-lg lg:col-span-5">
-            Before <span className="serif text-accent">you write.</span>
-          </h2>
+          <div className="lg:col-span-5">
+            <h2 id="faq-title" className="t-lg">
+              Before <span className="serif text-accent">you write.</span>
+            </h2>
+            <DrawLine className="mt-6 max-w-[7rem] !bg-accent" />
+          </div>
           <div className="lg:col-span-7">
             <Faq />
             <div className="mt-8 flex flex-wrap gap-4">

@@ -11,7 +11,7 @@ export function Logo({ size = 36, mono = false }: { size?: number; mono?: boolea
   const b = mono ? "#f6f0e8" : "var(--ink)";
   const c = mono ? "#f6f0e8" : "var(--peach)";
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="shrink-0">
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="logo-mark shrink-0">
       <path className="logo-t1" d="M0 18A18 18 0 0 1 18 0V18Z" fill={a} />
       <path className="logo-t2" d="M22 18V9A9 9 0 0 1 40 9V18Z" fill={b} />
       <circle className="logo-t3" cx="9" cy="31" r="9" fill={b} />

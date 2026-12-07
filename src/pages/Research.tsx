@@ -170,11 +170,11 @@ export default function Research() {
           <h2 id="notes-title" className="sr-only">
             Research notes
           </h2>
-          <div className="border-b hairline">
+          <div className="border-b hairline" data-stagger="26">
             {shown.map((note) => {
               const on = openNote === note.n;
               return (
-                <article key={note.n} className="group border-t hairline">
+                <article key={note.n} className="group border-t hairline transition-colors duration-500 hover:border-accent/40">
                   <button
                     type="button"
                     onClick={() => setOpenNote(on ? null : note.n)}

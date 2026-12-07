@@ -36,7 +36,7 @@ export function CookieNotice() {
     <div
       role="region"
       aria-label="Cookie notice"
-      className="no-print fixed inset-x-3 bottom-3 z-[60] md:inset-x-auto md:left-6 md:bottom-6 md:max-w-sm"
+      className="no-print fixed inset-x-3 bottom-20 z-[60] md:inset-x-auto md:bottom-8 md:left-8 md:max-w-sm"
     >
       <div className="flex items-start gap-4 rounded-[1rem] border bg-bg/90 p-4 pr-3 shadow-[0_18px_50px_-24px_rgb(0_0_0/0.5)] backdrop-blur-xl hairline">
         <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />

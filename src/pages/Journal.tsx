@@ -6,6 +6,7 @@ import { CTA } from "../components/CTA";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
+import { Tilt } from "../components/fx";
 import { cn } from "../utils/cn";
 
 /* ───────── Journal: studio notes, short and dated ───────── */
@@ -145,13 +146,15 @@ export default function Journal() {
           {feature && (
             <article className="grid gap-10 border-b pb-14 hairline lg:grid-cols-12" aria-labelledby="feature-title">
               <div className="lg:col-span-6">
-                <MaskImage
-                  src={img[feature.image ?? "heroLight"]}
-                  alt=""
-                  className="aspect-[4/3] w-full rounded-tl-[30%] rounded-br-[30%]"
-                  parallax={6}
-                  reveal="up"
-                />
+                <Tilt max={5}>
+                  <MaskImage
+                    src={img[feature.image ?? "heroLight"]}
+                    alt=""
+                    className="aspect-[4/3] w-full rounded-tl-[30%] rounded-br-[30%]"
+                    parallax={6}
+                    reveal="up"
+                  />
+                </Tilt>
               </div>
               <div className="flex flex-col justify-center lg:col-span-6">
                 <p className="mono flex flex-wrap items-center gap-3 opacity-60">

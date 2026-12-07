@@ -7,7 +7,8 @@ import { BRAND } from "../../lib/brand";
 /* ──────────────── SIGNALS — the numbers band ──────────────── */
 export function Signals() {
   return (
-    <section className="px-5 py-16 md:px-10 md:py-20" aria-label="The firm at a glance">
+    <section className="relative px-5 py-16 md:px-10 md:py-20" aria-label="The firm at a glance">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" aria-hidden="true" />
       <div className="mx-auto max-w-[1500px]">
         <Stats
           items={[
@@ -77,7 +78,7 @@ export function Insights() {
             <TLink
               key={n.title}
               to={n.to}
-              className="group relative flex min-h-[16rem] flex-col justify-between overflow-hidden rounded-[1.4rem] border bg-surface p-7 transition-colors duration-500 hairline hover:border-accent/60"
+              className="lift group relative flex min-h-[16rem] flex-col justify-between overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline"
             >
               <div className="flex items-start justify-between">
                 <span className="mono rounded-md border border-line px-2 py-1 opacity-70">{n.tag}</span>
@@ -131,7 +132,7 @@ export function Method() {
         </div>
         <ol className="grid gap-4 md:grid-cols-3">
           {steps.map((s) => (
-            <li key={s.n} className="relative overflow-hidden rounded-[1.4rem] border border-current/15 p-7 md:p-9">
+            <li key={s.n} className="sweep relative overflow-hidden rounded-[1.4rem] border border-current/15 p-7 transition-colors duration-500 hover:border-accent/40 md:p-9">
               <div className="flex items-center justify-between">
                 <span className="mono opacity-60">{s.n}</span>
                 <Dial progress={Number(s.n) / 3} className="h-10 w-10 opacity-70" />

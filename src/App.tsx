@@ -3,7 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { ThemeProvider } from "./lib/theme";
 import { initSmooth, lenis, ScrollTrigger } from "./lib/motion";
 import { TransitionProvider } from "./components/Transition";
-import { Cursor, ScrollProgress } from "./components/Cursor";
+import { BackToTop, Cursor, ScrollProgress } from "./components/Cursor";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { CookieNotice } from "./components/CookieNotice";
@@ -83,6 +83,7 @@ function Shell() {
         </Suspense>
       </main>
       <Footer />
+      <BackToTop />
       <CookieNotice />
     </>
   );
