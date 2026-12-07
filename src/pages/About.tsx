@@ -5,7 +5,7 @@ import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
 
 import { BRAND } from "../lib/brand";
-import { KineticText, LensImage, MarqueeBand, Tilt } from "../components/fx";
+import { HorizontalGallery, KineticText, LensImage, MarqueeBand, ScrollTextFill, SectionRail, Tilt } from "../components/fx";
 import { useSeo } from "../lib/seo";
 import { cn } from "../utils/cn";
 
@@ -340,9 +340,46 @@ export default function About() {
   });
   return (
     <>
+      <SectionRail
+        targets={[
+          { id: "about-title", label: "Overview" },
+          { id: "mosaic-title", label: "One company" },
+          { id: "story-title", label: "Our story" },
+          { id: "time-title", label: "Timeline" },
+          { id: "val-title", label: "Values" },
+        ]}
+      />
       <PageHero />
       <Mosaic />
       <Story />
+      <section className="px-5 pt-16 md:px-10">
+        <div className="mx-auto max-w-[1500px]">
+          <ScrollTextFill text="Many pieces, one picture." className="t-mega !text-[clamp(2.4rem,9.5vw,9.5rem)]" />
+        </div>
+      </section>
+      <HorizontalGallery className="blk-peach py-10" startLabel="The mosaic" endLabel="Four frames" panelClass="max-lg:pb-2">
+        {[
+          { src: img.stones, cap: "Judgement — balanced deliberately", alt: "Balanced stones" },
+          { src: img.wall, cap: "Process — a doorway, not a wall", alt: "Arched doorway in plaster" },
+          { src: img.paper, cap: "Craft — models before code", alt: "Folded paper model" },
+          { src: img.shadow, cap: "Trust — clear, in plain light", alt: "Palm shadows on a wall" },
+        ].map((f) => (
+          <figure key={f.cap} className="group">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
+              <img
+                src={f.src}
+                alt={f.alt}
+                loading="lazy"
+                className="img-tone h-full w-full object-cover transition-transform duration-[1400ms] [transition-timing-function:cubic-bezier(.2,.8,.2,1)] group-hover:scale-105"
+              />
+            </div>
+            <figcaption className="mono mt-4 flex items-center gap-3 opacity-70">
+              <span className="h-1 w-1 rounded-full bg-current" />
+              {f.cap}
+            </figcaption>
+          </figure>
+        ))}
+      </HorizontalGallery>
       <Timeline />
       <Values />
       <MarqueeBand words={["Clarity", "Craft", "Care", "Candour"]} tone="peach" rotate={-1.1} className="py-8" />

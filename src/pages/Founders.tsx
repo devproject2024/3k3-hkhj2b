@@ -4,7 +4,7 @@ import { Btn, Eyebrow, Fade, Heading, MaskImage, RuleList, SectionHead, Shape, S
 import { PageHero } from "../components/PageHero";
 import { CTA } from "../components/CTA";
 import { TLink } from "../components/Transition";
-import { MarqueeBand } from "../components/fx";
+import { MarqueeBand, SectionRail } from "../components/fx";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
@@ -54,6 +54,13 @@ export default function Founders() {
 
   return (
     <>
+      <SectionRail
+        targets={[
+          { id: "page-title", label: "Overview" },
+          { id: "people-title", label: "Leadership" },
+          { id: "together-title", label: "Collaboration" },
+        ]}
+      />
       <PageHero
         n="05"
         eyebrow="Founders"

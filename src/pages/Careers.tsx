@@ -8,7 +8,7 @@ import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
 import { scrollToId } from "../lib/motion";
-import { MarqueeBand, WordFade } from "../components/fx";
+import { MarqueeBand, SectionRail, WordFade } from "../components/fx";
 
 import { cn } from "../utils/cn";
 
@@ -183,6 +183,15 @@ export default function Careers() {
 
   return (
     <>
+      <SectionRail
+        targets={[
+          { id: "page-title", label: "Overview" },
+          { id: "culture-title", label: "Working here" },
+          { id: "roles", label: "Open roles" },
+          { id: "process-title", label: "Hiring" },
+          { id: "apply", label: "Apply" },
+        ]}
+      />
       <PageHero
         n="06"
         eyebrow="Careers"

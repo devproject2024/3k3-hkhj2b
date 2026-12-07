@@ -3,6 +3,7 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
+  useState,
   type CSSProperties,
   type ElementType,
   type ReactNode,
@@ -1182,5 +1183,83 @@ export function ScrollTextFill({ text, className }: { text: string; className?: 
     >
       {text}
     </h2>
+  );
+}
+
+/* ───────── SectionRail: right-edge dots that track the page's chapters ─────────
+   Gives long pages a sense of place without a table of contents. Each dot is a
+   real button, so it is also a navigation aid — not just decoration. */
+export function SectionRail({
+  targets,
+  className,
+}: {
+  targets: { id: string; label: string }[];
+  className?: string;
+}) {
+  const [active, setActive] = useState(targets[0]?.id ?? "");
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (reduced()) return;
+    const els = targets.map((t) => document.getElementById(t.id)).filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
+    const triggers: ScrollTrigger[] = [];
+    els.forEach((el) => {
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 55%",
+          end: "bottom 45%",
+          onToggle: (s) => s.isActive && setActive(el.id),
+          invalidateOnRefresh: true,
+        })
+      );
+    });
+    const first = ScrollTrigger.create({
+      start: 200,
+      end: "max",
+      onToggle: (s) => setVisible(s.isActive),
+      invalidateOnRefresh: true,
+    });
+    triggers.push(first);
+    return () => triggers.forEach((t) => t.kill());
+  }, [targets]);
+
+  return (
+    <nav
+      aria-label="Page sections"
+      className={cn(
+        "no-print pointer-events-none fixed right-5 top-1/2 z-[55] hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex",
+        className
+      )}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: `translateY(-50%) translateX(${visible ? 0 : 12}px)`,
+        transition: "opacity .5s ease, transform .5s cubic-bezier(.7,0,.2,1)",
+      }}
+    >
+      {targets.map((t) => {
+        const on = active === t.id;
+        return (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => document.getElementById(t.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            className="group pointer-events-auto flex items-center gap-3"
+            aria-current={on ? "true" : undefined}
+          >
+            <span className="mono whitespace-nowrap rounded-md bg-bg/80 px-2 py-1 text-[0.62rem] opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-90">
+              {t.label}
+            </span>
+            <span
+              className={cn(
+                "block h-[6px] rounded-full transition-all duration-500",
+                on ? "w-6 bg-accent" : "w-[6px] bg-ink/25 group-hover:bg-ink/50"
+              )}
+            />
+          </button>
+        );
+      })}
+    </nav>
   );
 }

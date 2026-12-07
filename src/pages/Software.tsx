@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Btn, CornerArc, Eyebrow, Fade, Heading, MaskImage, Marquee, RuleList, SectionHead, Shape } from "../components/ui";
 import { Dial } from "../components/brand/Dial";
-import { ChapterMark, LensImage, MarqueeBand, WordFade } from "../components/fx";
+import { ChapterMark, LensImage, MarqueeBand, SectionRail, WordFade } from "../components/fx";
 
 import { Compass, Code2, Database, Layers, Wrench } from "lucide-react";
 import { CTA } from "../components/CTA";
@@ -316,7 +316,7 @@ function Ship() {
   }, []);
 
   return (
-    <section ref={scope} className="blk-bg2 relative px-5 md:px-10" aria-labelledby="ship-title">
+    <section id="ship" ref={scope} className="blk-bg2 relative px-5 md:px-10" aria-labelledby="ship-title">
       <div className="mx-auto grid max-w-[1500px] lg:grid-cols-12">
         <div className="pt-28 lg:sticky lg:top-0 lg:col-span-6 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:pb-16 lg:pt-32">
           <div>
@@ -493,7 +493,7 @@ function Chips({ items, direction }: { items: string[]; direction: 1 | -1 }) {
 
 function Craft() {
   return (
-    <section className="overflow-hidden py-28 md:py-40" aria-labelledby="craft-title">
+    <section id="craft" className="overflow-hidden py-28 md:py-40" aria-labelledby="craft-title">
       <div className="mx-auto grid max-w-[1500px] items-center gap-14 px-5 md:px-10 lg:grid-cols-12">
         <MaskImage src={img.stairs} alt="Spiral concrete staircase seen from below" className="aspect-[4/5] rounded-t-full lg:col-span-5" parallax={10} reveal="circle" />
         <div className="lg:col-span-6 lg:col-start-7">
@@ -536,6 +536,15 @@ export default function Software() {
   });
   return (
     <>
+      <SectionRail
+        targets={[
+          { id: "page-title", label: "Overview" },
+          { id: "capabilities", label: "Capabilities" },
+          { id: "ship", label: "How we ship" },
+          { id: "work", label: "Work" },
+          { id: "craft", label: "Craft" },
+        ]}
+      />
       <PageHero />
       <Capabilities />
       <Ship />

@@ -6,7 +6,7 @@ import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { Dial } from "../components/brand/Dial";
-import { ChapterMark, LensImage, MarqueeBand, WordFade } from "../components/fx";
+import { ChapterMark, LensImage, MarqueeBand, SectionRail, WordFade } from "../components/fx";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
 
@@ -235,7 +235,7 @@ const disciplines = [
 
 function Disciplines() {
   return (
-    <section className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="disc-title">
+    <section id="disciplines" className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="disc-title">
       <div className="mx-auto max-w-[1500px]">
         <SectionHead
           id="disc-title"
@@ -307,7 +307,7 @@ const moves = [
 
 function Session() {
   return (
-    <section className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="sess-title">
+    <section id="session" className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="sess-title">
       <div className="mx-auto max-w-[1500px]">
         <SectionHead
           id="sess-title"
@@ -343,6 +343,15 @@ export default function Trading() {
 
   return (
     <>
+      <SectionRail
+        targets={[
+          { id: "trd-title", label: "Overview" },
+          { id: "book-title", label: "The book" },
+          { id: "ladder", label: "Risk ladder" },
+          { id: "disciplines", label: "Disciplines" },
+          { id: "session", label: "The session" },
+        ]}
+      />
       <PageHero />
       <section className="px-5 py-16 md:px-10" aria-label="The desk at a glance">
         <div className="mx-auto max-w-[1500px]">
