@@ -110,7 +110,7 @@ const faqs: { g: Group; q: string; a: ReactNode }[] = [
   {
     g: "Site",
     q: "Why is the name Arquenox?",
-    a: `${BRAND.etymologyLine} A tessera was the old word for the same idea — a small tile that only makes sense as part of the whole.`,
+    a: `${BRAND.etymologyLine} An arch carries weight across a gap without filling it in — which is how we think about capital, risk and software alike. The earlier name for the firm is explained in the Journal.`,
   },
 ];
 
