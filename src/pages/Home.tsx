@@ -1,19 +1,31 @@
 import { Hero, Ticker, Manifesto, Disciplines } from "../components/home/HeroIntro";
 import { Chapters, Philosophy } from "../components/home/Story";
 import { Work, Why } from "../components/home/Proof";
+import { Signals, Insights, Method, FaqTeaser, Join } from "../components/home/More";
 import { CTA } from "../components/CTA";
+import { useSeo } from "../lib/seo";
+import { BRAND } from "../lib/brand";
 
 export default function Home() {
+  useSeo({
+    title: `${BRAND.name} — Investment, Trading, Financial services & Software`,
+    description: BRAND.description,
+  });
   return (
     <>
       <Hero />
       <Ticker />
       <Manifesto />
+      <Signals />
       <Disciplines />
       <Chapters />
       <Philosophy />
       <Work />
       <Why />
+      <Insights />
+      <Method />
+      <FaqTeaser />
+      <Join />
       <CTA />
     </>
   );

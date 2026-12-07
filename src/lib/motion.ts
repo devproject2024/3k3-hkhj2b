@@ -18,7 +18,7 @@ export const isDesktop = () => typeof window !== "undefined" && window.matchMedi
 let ready = false;
 export const setReady = (v: boolean) => {
   ready = v;
-  if (v) window.dispatchEvent(new Event("tessera:ready"));
+  if (v) window.dispatchEvent(new Event("arquenox:ready"));
 };
 export function whenReady(cb: () => void) {
   if (ready) {
@@ -26,8 +26,8 @@ export function whenReady(cb: () => void) {
     return () => {};
   }
   const h = () => cb();
-  window.addEventListener("tessera:ready", h, { once: true });
-  return () => window.removeEventListener("tessera:ready", h);
+  window.addEventListener("arquenox:ready", h, { once: true });
+  return () => window.removeEventListener("arquenox:ready", h);
 }
 
 /* ── Lenis smooth scrolling synced with ScrollTrigger ── */
@@ -45,6 +45,14 @@ export function initSmooth() {
     l.destroy();
     lenis = null;
   };
+}
+
+/* ── in-page anchors (hash routing makes plain href="#" unreliable) ── */
+export function scrollToId(id: string) {
+  const el = document.getElementById(id.replace(/^#/, ""));
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { duration: 1.4, offset: -80 });
+  else el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /* ── GSAP context hook: scoped, auto-cleaned (ScrollTrigger included) ── */

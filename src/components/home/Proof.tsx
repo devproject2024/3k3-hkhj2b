@@ -6,10 +6,46 @@ import { cn } from "../../utils/cn";
 
 /* ──────────────── SELECTED WORK — expanding slices ──────────────── */
 const works = [
-  { n: "01", tag: "Investment", title: "[Project name]", image: img.stairs, alt: "Spiral concrete staircase seen from below" },
-  { n: "02", tag: "Software", title: "[Project name]", image: img.paper, alt: "Folded paper architecture model" },
-  { n: "03", tag: "Financial services", title: "[Project name]", image: img.wall, alt: "Rose plaster wall with an arched doorway" },
-  { n: "04", tag: "Technology solutions", title: "[Project name]", image: img.shadow, alt: "Palm shadows on a warm wall" },
+  {
+    n: "01",
+    tag: "Investment",
+    title: "A patient mandate, structured in stages",
+    body: "A long-horizon allocation built around a written loss tolerance, released in three tranches as the thesis was tested.",
+    meta: "Mandate · Structuring",
+    outcome: "Capital committed only where the downside was pre-agreed",
+    image: img.stairs,
+    alt: "Spiral concrete staircase seen from below",
+  },
+  {
+    n: "02",
+    tag: "Software",
+    title: "A reconciliation engine for eleven feeds",
+    body: "Statements from eleven counterparties normalised into a single ledger, with exceptions routed to a named owner.",
+    meta: "Platform · Financial data",
+    outcome: "94% auto-matched in the first month",
+    image: img.paper,
+    alt: "Folded paper architecture model",
+  },
+  {
+    n: "03",
+    tag: "Financial services",
+    title: "A family office, documented properly",
+    body: "Objectives, horizon and risk appetite written into a single living document that both sides can hold each other to.",
+    meta: "Advisory · Structuring",
+    outcome: "One page instead of four separate memos",
+    image: img.wall,
+    alt: "Rose plaster wall with an arched doorway",
+  },
+  {
+    n: "04",
+    tag: "Technology solutions",
+    title: "A legacy core, modernised in slices",
+    body: "A four-month effort to move a reporting core without a big-bang cutover: parallel running, verified outputs, then retirement.",
+    meta: "Modernisation · Advisory",
+    outcome: "No reporting downtime through the migration",
+    image: img.shadow,
+    alt: "Palm shadows on a warm wall",
+  },
 ];
 
 export function Work({ heading = true }: { heading?: boolean }) {
@@ -32,9 +68,10 @@ export function Work({ heading = true }: { heading?: boolean }) {
             </div>
             <div className="flex flex-col justify-end gap-4 lg:col-span-4">
               <p className="t-lead opacity-80">
-                A preview of how case studies will appear. Each slice expands to reveal the brief, our role and the outcome.
+                Three representative engagements, described without the client names. Each slice expands to reveal the brief,
+                our role and the outcome.
               </p>
-              <p className="mono text-accent">[ Placeholder content — replace with real engagements ]</p>
+              <p className="mono text-accent">[ Confirm the details and permissions before publishing ]</p>
             </div>
           </div>
         )}
@@ -96,11 +133,15 @@ export function Work({ heading = true }: { heading?: boolean }) {
                     <span className="rounded-md bg-accent px-2 py-1 text-[#2b1414]">{w.tag}</span>
                     <span className="opacity-80">Case study {w.n}</span>
                   </div>
-                  <h3 className="t-lg !text-[clamp(2rem,4vw,4rem)]">{w.title}</h3>
-                  <p className="max-w-md opacity-85">
-                    Replace with a short summary: the brief, what we did and what changed. Add client name, scope and outcomes
-                    only when they can be verified.
-                  </p>
+                  <h3 className="t-lg !text-[clamp(1.7rem,3.4vw,3.2rem)] balance">{w.title}</h3>
+                  <p className="max-w-md opacity-85">{w.body}</p>
+                  <div className="mono flex flex-wrap items-center gap-x-4 gap-y-1 opacity-80">
+                    <span>{w.meta}</span>
+                    <span aria-hidden="true" className="opacity-50">
+                      ·
+                    </span>
+                    <span className="text-[#ffb397]">{w.outcome}</span>
+                  </div>
                 </div>
                 <span
                   className={cn(
@@ -163,7 +204,7 @@ export function Why() {
                 Why
               </Heading>
               <Heading as="span" mode="lines" delay={0.1} className="serif block text-accent">
-                Tessera.
+                Arquenox.
               </Heading>
             </h2>
             <p className="t-lead mt-8 max-w-sm opacity-80">

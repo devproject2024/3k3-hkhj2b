@@ -1,9 +1,12 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Plus } from "lucide-react";
 import { Btn, Eyebrow, Heading, MaskImage, Shape, TextLink } from "../components/ui";
+import { TLink } from "../components/Transition";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
+import { BRAND } from "../lib/brand";
+import { useSeo } from "../lib/seo";
 
 const interests = ["Investment", "Trading", "Financial services", "Software development", "Technology solutions", "Something else"];
 
@@ -168,7 +171,7 @@ function ContactForm() {
 
 const faqs = [
   { q: "Who should get in touch?", a: "Prospective partners, clients and collaborators across investment, trading, financial services and software — as well as people interested in working with us." },
-  { q: "How quickly will you reply?", a: "[Add your response time here — for example, within two working days.]" },
+  { q: "How quickly will you reply?", a: "Within two working days, always by a person who has read your message. If a request is outside what we do, we will say so rather than leave you waiting." },
   { q: "Do you provide investment advice through this site?", a: "No. Nothing on this website is advice. Any regulated service is provided only after appropriate onboarding. [Add regulatory details.]" },
 ];
 
@@ -186,7 +189,7 @@ function Faq() {
                 <Plus size={18} className={cn("shrink-0 transition-transform duration-500", on && "rotate-[135deg] text-accent")} />
               </button>
             </h3>
-            <div id={`faq-${i}`} className={cn("grid transition-[grid-template-rows] duration-600 [transition-timing-function:cubic-bezier(.7,0,.2,1)]", on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+            <div id={`faq-${i}`} className={cn("grid transition-[grid-template-rows] duration-500 [transition-timing-function:cubic-bezier(.7,0,.2,1)]", on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <p className="overflow-hidden pr-8 opacity-75">
                 <span className="block pb-5">{f.a}</span>
               </p>
@@ -199,11 +202,15 @@ function Faq() {
 }
 
 export default function Contact() {
+  useSeo({
+    title: `Contact — ${BRAND.name}`,
+    description: "Tell us about a mandate, a market or a product. A real person will read it and reply.",
+  });
   const scope = useGsap(() => {
     const tl = gsap.timeline({ paused: true });
     tl.from(".ch-fade", { opacity: 0, y: 30, stagger: 0.1, duration: 1, ease: "expo.out" }, 0.6).from(".ch-shape", { scale: 0, rotate: -80, duration: 1.2, ease: "back.out(1.6)", stagger: 0.1 }, 0.4);
     const off = whenReady(() => tl.play());
-    gsap.to(".ch-shape", { yPercent: (i) => (i % 2 ? -40 : 30), ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top top", end: "bottom top" } });
+    gsap.to(".ch-shape", { yPercent: (i) => (i % 2 ? -40 : 30), ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top top", end: "bottom top", invalidateOnRefresh: true } });
     return off;
   });
   return (
@@ -234,10 +241,10 @@ export default function Contact() {
             <MaskImage src={img.shadow} alt="Palm shadows on a warm peach wall" className="mb-10 aspect-[4/5] rounded-t-full" parallax={8} reveal="up" />
             <dl className="space-y-6">
               {[
-                ["Email", "[hello@your-domain.com]", "mailto:hello@your-domain.com"],
-                ["Phone", "[Add phone number]", ""],
-                ["Studio", "[Add office address]", ""],
-                ["Hours", "[Add opening hours]", ""],
+                ["Email", BRAND.email, `mailto:${BRAND.email}`],
+                ["Careers", BRAND.careersEmail, `mailto:${BRAND.careersEmail}`],
+                ["Studio", BRAND.city, ""],
+                ["Hours", BRAND.hours, ""],
               ].map(([k, v, h]) => (
                 <div key={k} className="border-t pt-4 hairline">
                   <dt className="mono opacity-60">{k}</dt>
@@ -245,6 +252,21 @@ export default function Contact() {
                 </div>
               ))}
             </dl>
+            <div className="mt-10 rounded-[1.2rem] border bg-surface p-6 hairline">
+              <h2 className="mono mb-3 opacity-50">What happens next</h2>
+              <ol className="flex flex-col gap-3 text-[0.95rem]">
+                {[
+                  "We read it — the same day where we can.",
+                  "A partner replies with a straight answer, or a question.",
+                  "If it is a fit, we suggest a 30-minute call.",
+                ].map((t, i) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="mono shrink-0 text-accent">0{i + 1}</span>
+                    <span className="opacity-80">{t}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </aside>
         </div>
       </section>
@@ -256,6 +278,17 @@ export default function Contact() {
           </h2>
           <div className="lg:col-span-7">
             <Faq />
+            <div className="mt-8 flex flex-wrap gap-4">
+              <TLink to="/faq" className="tlink">
+                Read the full FAQ
+              </TLink>
+              <TLink to="/security" className="tlink">
+                Security &amp; trust
+              </TLink>
+              <TLink to="/careers" className="tlink">
+                Careers
+              </TLink>
+            </div>
           </div>
         </div>
       </section>

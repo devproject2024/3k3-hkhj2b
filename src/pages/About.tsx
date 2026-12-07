@@ -1,8 +1,10 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { Btn, Eyebrow, Fade, Heading, MaskImage, Shape } from "../components/ui";
+import { Btn, Eyebrow, Fade, Heading, MaskImage, SectionHead, Shape } from "../components/ui";
 import { CTA } from "../components/CTA";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
+import { BRAND } from "../lib/brand";
+import { useSeo } from "../lib/seo";
 import { cn } from "../utils/cn";
 
 /* ───────── HERO: wordmark filled with photography ───────── */
@@ -12,7 +14,7 @@ function PageHero() {
     tl.from(".ah-word", { yPercent: 100, duration: 1.8, ease: "expo.out" }, 0)
       .from(".ah-fade", { opacity: 0, y: 30, stagger: 0.12, duration: 1, ease: "expo.out" }, 0.7);
     const off = whenReady(() => tl.play());
-    gsap.to(".ah-word", { backgroundPositionY: "100%", ease: "none", scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top" } });
+    gsap.to(".ah-word", { backgroundPositionY: "100%", ease: "none", scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top", invalidateOnRefresh: true } });
     return off;
   });
   return (
@@ -24,14 +26,14 @@ function PageHero() {
       <div className="mx-auto max-w-[1500px]">
         <div className="ah-fade flex items-center justify-between">
           <Eyebrow>04 — About us</Eyebrow>
-          <span className="mono hidden opacity-60 md:block">tessera /ˈtɛsərə/ — noun: a small tile in a mosaic</span>
+          <span className="mono hidden opacity-60 md:block">arquenox · ark-en-ox — from arcus (arch) + nox (night)</span>
         </div>
         <h1 id="about-title" className="mt-8 overflow-hidden pb-[0.06em] md:mt-12">
           <span
             className="ah-word block text-center font-display font-[800] leading-[0.82] tracking-[-0.05em]"
-            style={{ fontSize: "clamp(5rem,27vw,34rem)", fontStretch: "75%" }}
+            style={{ fontSize: "clamp(2.6rem,15.5vw,19rem)", fontStretch: "75%" }}
           >
-            Tessera
+            {BRAND.mark}
           </span>
         </h1>
         <div className="relative mt-12 grid gap-10 md:mt-16 lg:grid-cols-12">
@@ -79,7 +81,7 @@ function Mosaic() {
         opacity: 0,
       });
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: scope.current, start: "top top", end: "+=170%", pin: true, scrub: 0.8, anticipatePin: 1 },
+        scrollTrigger: { trigger: scope.current, start: "top top", end: "+=170%", pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true },
       });
       tl.to(els, { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, duration: 1, ease: "power3.out", stagger: { amount: 1.2, from: "random" } })
         .to(".mosaic-grid", { gap: 0, duration: 0.5, ease: "power2.inOut" })
@@ -153,7 +155,7 @@ function Story() {
           <div className="mt-12 space-y-8">
             <Fade>
               <p className="t-lead opacity-90">
-                Tessera was built on a simple observation: finance runs on software, and good software is shaped by an
+                Arquenox was built on a simple observation: finance runs on software, and good software is shaped by an
                 understanding of finance. Rather than treat them as separate worlds, we brought the disciplines together.
               </p>
             </Fade>
@@ -172,6 +174,40 @@ function Story() {
             </Fade>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── TIMELINE ───────── */
+const timeline = [
+  { y: "Year 1", t: "One desk, two disciplines", d: "The investment and trading practices begin under a single risk framework, sharing one research process." },
+  { y: "Year 2", t: "The studio opens", d: "Clients keep asking who builds the tools we describe. We stop recommending and start shipping." },
+  { y: "Year 3", t: "Financial services formalised", d: "Advisory and structuring become a discipline in their own right, with its own documentation standard." },
+  { y: "Today", t: "Four practices, one standard", d: "Connected disciplines, a single written standard, and a name that describes the structure rather than the pieces." },
+];
+
+function Timeline() {
+  return (
+    <section className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="time-title">
+      <div className="mx-auto max-w-[1500px]">
+        <SectionHead
+          id="time-title"
+          eyebrow="How we got here"
+          title="Built one"
+          accent="practice at a time."
+          aside={<p className="t-lead opacity-80">[ Dates to be confirmed — replace with the real milestones before launch. ]</p>}
+        />
+        <ol className="border-b hairline">
+          {timeline.map((t, i) => (
+            <li key={t.y} className="group grid gap-4 border-t py-8 hairline md:grid-cols-12 md:items-baseline md:gap-8">
+              <span className="mono text-accent md:col-span-2">{t.y}</span>
+              <h3 className="t-md !text-[clamp(1.3rem,2.4vw,2.1rem)] md:col-span-4">{t.t}</h3>
+              <p className="max-w-xl text-[1rem] leading-relaxed opacity-75 md:col-span-5">{t.d}</p>
+              <span className="mono hidden justify-self-end opacity-35 md:col-span-1 md:block">0{i + 1}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -276,11 +312,16 @@ function Facts() {
 }
 
 export default function About() {
+  useSeo({
+    title: `About — ${BRAND.name}`,
+    description: `Who ${BRAND.name} is, how the company works and what it holds itself to.`,
+  });
   return (
     <>
       <PageHero />
       <Mosaic />
       <Story />
+      <Timeline />
       <Values />
       <Facts />
       <CTA title={["Work with", "us."]} kicker="Say hello" />

@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Btn, Eyebrow, Fade, Heading, MaskImage, Marquee, ScrollWords, Shape } from "../components/ui";
+import { Accordion, Btn, Eyebrow, Fade, Heading, MaskImage, Marquee, ScrollWords, SectionHead, Shape } from "../components/ui";
 import { CTA } from "../components/CTA";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
+import { useSeo } from "../lib/seo";
+import { BRAND } from "../lib/brand";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
 
@@ -14,7 +16,7 @@ function PageHero() {
       .from(".ph-shape", { scale: 0, duration: 1.2, ease: "elastic.out(1,0.6)", stagger: 0.1 }, 0.7)
       .from(".ph-fade", { opacity: 0, y: 30, stagger: 0.1, duration: 1, ease: "expo.out" }, 0.8);
     const off = whenReady(() => tl.play());
-    gsap.to(".ph-win img", { yPercent: 12, ease: "none", scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top" } });
+    gsap.to(".ph-win img", { yPercent: 12, ease: "none", scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top", invalidateOnRefresh: true } });
     return off;
   });
   return (
@@ -34,7 +36,7 @@ function PageHero() {
             </Heading>
           </h1>
           <p className="ph-fade t-lead mt-10 max-w-xl opacity-85">
-            Tessera invests with structure and a long view — in businesses, in portfolios and in the long-term financial plans
+            Arquenox invests with structure and a long view — in businesses, in portfolios and in the long-term financial plans
             of the people we work with.
           </p>
           <div className="ph-fade mt-10 flex flex-wrap gap-3">
@@ -199,7 +201,7 @@ function Process() {
         scale: 0.93,
         filter: "brightness(0.8)",
         ease: "none",
-        scrollTrigger: { trigger: cards[i + 1], start: "top 90%", end: "top 15%", scrub: true },
+        scrollTrigger: { trigger: cards[i + 1], start: "top 90%", end: "top 15%", scrub: true, invalidateOnRefresh: true },
       });
     });
   });
@@ -253,6 +255,10 @@ function Process() {
 }
 
 export default function Investment() {
+  useSeo({
+    title: `Investment — ${BRAND.name}`,
+    description: "Patient, structured capital: direct and private investments, long-horizon portfolio strategy and ongoing stewardship.",
+  });
   return (
     <>
       <PageHero />
@@ -295,6 +301,35 @@ export default function Investment() {
             future results. Nothing on this page is investment advice or an offer. [Add firm name, regulatory status and
             required disclosures before launch.]
           </p>
+        </div>
+      </section>
+      <section className="blk-bg2 px-5 py-24 md:px-10" aria-labelledby="inv-faq-title">
+        <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHead id="inv-faq-title" title="Before you" accent="commit." eyebrow="Questions" />
+          </div>
+          <div className="lg:col-span-7">
+            <Accordion
+              items={[
+                {
+                  q: "How is a mandate structured?",
+                  a: "Every mandate begins with a written document: objectives, horizon, loss tolerance, reporting cadence and fees. Nothing moves until that is agreed.",
+                },
+                {
+                  q: "How often will I hear from you?",
+                  a: "At least quarterly, in writing, plus immediately when something material changes. You also have a direct line to the partner who owns your mandate.",
+                },
+                {
+                  q: "Is there a lock-in?",
+                  a: "Where the underlying asset requires one, we say so up front and show it in the terms. We would rather explain a constraint than discover it later.",
+                },
+                {
+                  q: "What is the minimum?",
+                  a: "It depends on structure rather than a headline figure. Tell us what you are considering and we will be straight about whether it fits.",
+                },
+              ]}
+            />
+          </div>
         </div>
       </section>
       <CTA title={["Invest with", "intention."]} kicker="Begin an investment conversation" />

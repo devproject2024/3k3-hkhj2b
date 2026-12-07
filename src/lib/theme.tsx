@@ -20,7 +20,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const apply = () => {
         document.documentElement.dataset.theme = next;
         try {
-          localStorage.setItem("tessera-theme", next);
+          localStorage.setItem("arquenox-theme", next);
         } catch {
           /* ignore */
         }

@@ -1,7 +1,7 @@
-import { createElement, useEffect, useLayoutEffect, useRef, type ElementType, type ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { createElement, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { cn } from "../utils/cn";
-import { fine, gsap, reduced, ScrollTrigger, useFadeUp, useReveal } from "../lib/motion";
+import { fine, gsap, reduced, scrollToId, ScrollTrigger, useFadeUp, useReveal } from "../lib/motion";
 import { TLink } from "./Transition";
 
 /* ───────── Logo: four tiles — quarter, arch, sphere, quarter ───────── */
@@ -121,8 +121,22 @@ export function Btn({
       </TLink>
     );
   } else if (href) {
+    const inPage = href.startsWith("#") && href.length > 1;
     el = (
-      <a href={href} className={cls} aria-label={label}>
+      <a
+        href={href}
+        className={cls}
+        aria-label={label}
+        onClick={
+          inPage
+            ? (e) => {
+                e.preventDefault();
+                onClick?.();
+                scrollToId(href);
+              }
+            : onClick
+        }
+      >
         {inner}
       </a>
     );
@@ -252,7 +266,7 @@ export function MaskImage({
             clipPath: to,
             duration: 1.5,
             ease: "expo.inOut",
-            scrollTrigger: { trigger: wrap.current, start: "top 88%", once: true },
+            scrollTrigger: { trigger: wrap.current, start: "top 88%", once: true, invalidateOnRefresh: true },
           }
         );
         gsap.fromTo(
@@ -262,7 +276,7 @@ export function MaskImage({
             scale: 1,
             duration: 1.9,
             ease: "expo.out",
-            scrollTrigger: { trigger: wrap.current, start: "top 88%", once: true },
+            scrollTrigger: { trigger: wrap.current, start: "top 88%", once: true, invalidateOnRefresh: true },
           }
         );
       }
@@ -273,7 +287,7 @@ export function MaskImage({
           {
             yPercent: parallax,
             ease: "none",
-            scrollTrigger: { trigger: wrap.current, start: "top bottom", end: "bottom top", scrub: true },
+            scrollTrigger: { trigger: wrap.current, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true },
           }
         );
       }
@@ -414,7 +428,7 @@ export function ScrollWords({ tokens, className }: { tokens: Token[]; className?
           opacity: 1,
           ease: "none",
           stagger: 0.12,
-          scrollTrigger: { trigger: ref.current, start: "top 82%", end: "bottom 50%", scrub: 0.6 },
+          scrollTrigger: { trigger: ref.current, start: "top 82%", end: "bottom 50%", scrub: 0.6, invalidateOnRefresh: true },
         }
       );
       gsap.fromTo(
@@ -424,7 +438,7 @@ export function ScrollWords({ tokens, className }: { tokens: Token[]; className?
           scaleX: 1,
           ease: "none",
           stagger: 0.5,
-          scrollTrigger: { trigger: ref.current, start: "top 80%", end: "bottom 50%", scrub: 0.6 },
+          scrollTrigger: { trigger: ref.current, start: "top 80%", end: "bottom 50%", scrub: 0.6, invalidateOnRefresh: true },
         }
       );
     }, ref);
@@ -455,14 +469,251 @@ export function ScrollWords({ tokens, className }: { tokens: Token[]; className?
 }
 
 /* ───────── Geometric shapes (the brand's visual alphabet) ───────── */
-export function Shape({ k, className }: { k: "arch" | "circle" | "quarter" | "quarter2" | "pill" | "block"; className?: string }) {
+export type ShapeKind =
+  | "arch"
+  | "circle"
+  | "quarter"
+  | "quarter2"
+  | "quarter3"
+  | "quarter4"
+  | "pill"
+  | "block"
+  | "semicircle"
+  | "leaf"
+  | "notch";
+
+const SHAPE_CLASS: Record<ShapeKind, string> = {
+  arch: "rounded-t-full",
+  circle: "rounded-full",
+  quarter: "rounded-tr-full",
+  quarter2: "rounded-bl-full",
+  quarter3: "rounded-tl-full",
+  quarter4: "rounded-br-full",
+  pill: "rounded-full",
+  block: "",
+  semicircle: "rounded-t-full",
+  leaf: "rounded-t-full rounded-br-full",
+  notch: "rounded-tr-full rounded-bl-full",
+};
+
+/**
+ * The brand's geometric alphabet. Every shape is a pure corner-radius figure so
+ * it can be scaled, rotated and animated without any path artefacts.
+ */
+export function Shape({
+  k,
+  className,
+  style,
+}: {
+  k: ShapeKind;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return <div aria-hidden="true" className={cn("shp", "shp--" + k, SHAPE_CLASS[k], className)} style={style} />;
+}
+
+/**
+ * Decorative quarter-disc used to "turn" image corners — one arc, no SVG, so it
+ * keeps its edge at every size and in both colour themes.
+ */
+export function CornerArc({
+  corner = "tl",
+  tone = "var(--accent)",
+  size = "clamp(3rem,7vw,7rem)",
+  className,
+}: {
+  corner?: "tl" | "tr" | "bl" | "br";
+  tone?: string;
+  size?: string;
+  className?: string;
+}) {
   const r = {
-    arch: "rounded-t-full",
-    circle: "rounded-full",
-    quarter: "rounded-tr-full",
-    quarter2: "rounded-bl-full",
-    pill: "rounded-full",
-    block: "",
-  }[k];
-  return <div aria-hidden="true" className={cn(r, className)} />;
+    tl: "top-0 left-0 rounded-tl-[inherit]",
+    tr: "top-0 right-0 rounded-tr-[inherit]",
+    bl: "bottom-0 left-0 rounded-bl-[inherit]",
+    br: "bottom-0 right-0 rounded-br-[inherit]",
+  }[corner];
+  const curve = {
+    tl: "rounded-br-full",
+    tr: "rounded-bl-full",
+    bl: "rounded-tr-full",
+    br: "rounded-tl-full",
+  }[corner];
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("pointer-events-none absolute block", r, curve, className)}
+      style={{ width: size, height: size, background: tone }}
+    />
+  );
+}
+
+/* ───────── Section header: eyebrow + split headline + optional aside ───────── */
+export function SectionHead({
+  eyebrow,
+  title,
+  accent,
+  aside,
+  id,
+  className,
+  size = "xl",
+  align = "end",
+}: {
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  accent?: ReactNode;
+  aside?: ReactNode;
+  id?: string;
+  className?: string;
+  size?: "lg" | "xl";
+  align?: "end" | "start";
+}) {
+  return (
+    <div
+      className={cn(
+        "mb-14 grid gap-8 md:mb-20 lg:grid-cols-12",
+        align === "end" && "lg:items-end",
+        className
+      )}
+    >
+      <div className={aside ? "lg:col-span-8" : "lg:col-span-12"}>
+        {eyebrow && <Eyebrow className="mb-6">{eyebrow}</Eyebrow>}
+        <h2 id={id} className={size === "xl" ? "t-xl" : "t-lg"}>
+          <Heading as="span" mode="lines" className="block">
+            {title}
+          </Heading>
+          {accent && (
+            <Heading as="span" mode="lines" delay={0.1} className="serif block text-accent">
+              {accent}
+            </Heading>
+          )}
+        </h2>
+      </div>
+      {aside && <div className="flex flex-col justify-end gap-4 lg:col-span-4">{aside}</div>}
+    </div>
+  );
+}
+
+/* ───────── Stat row ───────── */
+export function Stats({
+  items,
+  className,
+  tone,
+}: {
+  items: { n: string; label: string; sub?: string }[];
+  className?: string;
+  tone?: "default" | "invert";
+}) {
+  return (
+    <dl className={cn("grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4", className)}>
+      {items.map((s) => (
+        <div key={s.label} className={cn("border-t pt-4", tone === "invert" ? "border-current/25" : "hairline")}>
+          <dt className="sr-only">{s.label}</dt>
+          <dd>
+            <span className="t-md block !text-[clamp(1.9rem,4vw,3.4rem)] !leading-[1]">{s.n}</span>
+            <span className="mono mt-2 block opacity-70">{s.label}</span>
+            {s.sub && <span className="mt-1 block text-[0.9rem] leading-snug opacity-60">{s.sub}</span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/* ───────── Rule list: hairline rows with a leading marker ───────── */
+export function RuleList({
+  items,
+  className,
+  numbered = true,
+  dot = "accent",
+}: {
+  items: ReactNode[];
+  className?: string;
+  numbered?: boolean;
+  dot?: "accent" | "current";
+}) {
+  return (
+    <ul className={cn("border-b hairline", className)}>
+      {items.map((it, i) => (
+        <li key={i} className="mono flex items-center gap-3 border-t py-3.5 hairline">
+          {numbered ? (
+            <span className="w-6 shrink-0 opacity-60">{String(i + 1).padStart(2, "0")}</span>
+          ) : (
+            <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", dot === "accent" ? "bg-accent" : "bg-current")} />
+          )}
+          <span className="normal-case tracking-normal">{it}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ───────── Accordion (shared by FAQ, Why, Careers…) ───────── */
+export function Accordion({
+  items,
+  className,
+  defaultOpen = 0,
+  onDark = false,
+}: {
+  items: { q: string; a: ReactNode }[];
+  className?: string;
+  defaultOpen?: number;
+  onDark?: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <ul className={cn("border-b hairline", className)}>
+      {items.map((f, i) => {
+        const on = open === i;
+        return (
+          <li key={f.q} className="border-t hairline">
+            <h3>
+              <button
+                type="button"
+                aria-expanded={on}
+                aria-controls={`acc-${i}`}
+                onClick={() => setOpen(on ? -1 : i)}
+                className="group flex w-full items-center justify-between gap-6 py-5 text-left md:py-6"
+              >
+                <span className="t-md !text-[clamp(1.15rem,2vw,1.65rem)] !leading-[1.25]">{f.q}</span>
+                <span
+                  className={cn(
+                    "grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-all duration-500",
+                    on
+                      ? "rotate-45 border-transparent bg-accent text-[var(--accent-ink)]"
+                      : onDark
+                        ? "border-current/30 group-hover:bg-current/10"
+                        : "border-line group-hover:bg-ink group-hover:text-bg"
+                  )}
+                >
+                  <Plus size={17} aria-hidden="true" />
+                </span>
+              </button>
+            </h3>
+            <div
+              id={`acc-${i}`}
+              className={cn(
+                "grid transition-[grid-template-rows] duration-500 [transition-timing-function:cubic-bezier(.7,0,.2,1)]",
+                on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              )}
+            >
+              <div className="overflow-hidden">
+                <div className="max-w-2xl pb-7 opacity-80">{f.a}</div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/* ───────── Pagination / breadcrumb-free back link ───────── */
+export function BackLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <TLink to={to} className="mono group inline-flex items-center gap-2 opacity-70 transition-opacity hover:opacity-100">
+      <span className="transition-transform duration-500 group-hover:-translate-x-1">←</span>
+      {children}
+    </TLink>
+  );
 }

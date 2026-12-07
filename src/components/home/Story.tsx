@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { Btn, Eyebrow, Heading, Shape } from "../ui";
+import { Dial } from "../brand/Dial";
 import { gsap, reduced, ScrollTrigger } from "../../lib/motion";
 import { img } from "../../assets";
 import { cn } from "../../utils/cn";
@@ -166,161 +167,191 @@ export function Chapters() {
     </section>
   );
 }
+/* ──────────────── PRINCIPLES — "Four principles", one composed motif each ────────────────
+   Previously this was a pinned horizontal journey whose graphics were a handful
+   of absolutely-positioned blocks with guessed percentages: the shapes collided,
+   the arcs sat half-outside the panel and the parallax made the numbers collide
+   with the copy. Each principle now gets its own *designed* figure, laid out on a
+   grid inside a fixed square so nothing can overlap, and the motion is a single
+   scrubbed reveal instead of four competing tweens.                             */
 
-/* ──────────────── PHILOSOPHY — horizontal pinned journey ──────────────── */
-const principles = [
+type Fig = "quarter" | "arch" | "notch" | "dial";
+
+const principles: {
+  n: string;
+  title: string;
+  body: string;
+  fig: Fig;
+  note: string;
+}[] = [
   {
     n: "01",
     title: "Clarity before cleverness.",
     body: "If a strategy, a product or a position cannot be explained plainly, it is not ready. We simplify until the idea can stand on its own.",
-    shapes: [
-      ["circle", "left-[8%] top-[12%] h-44 w-44 bg-accent"],
-      ["arch", "left-[38%] top-[34%] h-60 w-36 bg-[var(--ink)]"],
-      ["quarter", "left-[2%] bottom-[6%] h-36 w-36 bg-peach"],
-    ],
+    fig: "quarter",
+    note: "Say it in one line",
   },
   {
     n: "02",
     title: "Craft over speed.",
     body: "We would rather deliver one well-made thing than three hurried ones. Quality is cheaper than repair — in markets and in code.",
-    shapes: [
-      ["block", "left-[6%] bottom-0 h-24 w-56 bg-peach"],
-      ["block", "left-[16%] bottom-24 h-24 w-56 bg-accent"],
-      ["block", "left-[26%] bottom-48 h-24 w-56 bg-[var(--ink)]"],
-      ["circle", "left-[56%] bottom-[52%] h-20 w-20 bg-amber"],
-    ],
+    fig: "arch",
+    note: "Built to be kept",
   },
   {
     n: "03",
     title: "Risk is a design material.",
     body: "Every decision begins with what could go wrong and what we are prepared to carry. Respecting risk is how ambition stays sustainable.",
-    shapes: [
-      ["pill", "left-[4%] top-[18%] h-24 w-72 bg-[var(--ink)]"],
-      ["quarter2", "left-[34%] top-[40%] h-52 w-52 bg-accent"],
-      ["circle", "left-[8%] bottom-[8%] h-28 w-28 bg-amber"],
-    ],
+    fig: "notch",
+    note: "Downside first",
   },
   {
     n: "04",
     title: "Long horizons.",
     body: "Capital, code and reputations all compound. We build for the third year, not the third week — and we say so plainly.",
-    shapes: [
-      ["arch", "left-[4%] bottom-0 h-72 w-40 bg-accent"],
-      ["arch", "left-[26%] bottom-0 h-52 w-32 bg-peach"],
-      ["arch", "left-[46%] bottom-0 h-36 w-24 bg-[var(--ink)]"],
-    ],
+    fig: "dial",
+    note: "Third year, not third week",
   },
 ];
 
+/** One figure per principle. Pure CSS shapes on a 2-column grid. */
+function Figure({ fig }: { fig: Fig }) {
+  if (fig === "dial") {
+    return (
+      <div className="principle-fig relative grid h-full w-full place-items-center">
+        <div className="relative aspect-square w-[78%]">
+          <Dial progress={0.85} className="absolute inset-0 h-full w-full text-[var(--ink)]" />
+          <span className="absolute inset-[30%] block rounded-full bg-accent" />
+        </div>
+      </div>
+    );
+  }
+  if (fig === "quarter") {
+    return (
+      <div className="principle-fig relative h-full w-full">
+        <div className="absolute inset-[8%] overflow-hidden rounded-[1.1rem]">
+          <Shape k="quarter3" className="absolute left-0 top-0 h-[86%] w-[86%] bg-accent" />
+          <Shape k="quarter4" className="absolute bottom-0 right-0 h-[52%] w-[52%] bg-peach" />
+          <Shape k="circle" className="absolute bottom-[6%] left-[6%] h-[22%] w-[22%] bg-[var(--ink)]" />
+        </div>
+      </div>
+    );
+  }
+  if (fig === "arch") {
+    return (
+      <div className="principle-fig relative flex h-full w-full items-end justify-center gap-[6%] px-[10%] pb-[8%]">
+        <Shape k="arch" className="h-[62%] w-[26%] bg-peach" />
+        <Shape k="arch" className="h-[88%] w-[30%] bg-accent" />
+        <Shape k="arch" className="h-[44%] w-[22%] bg-[var(--ink)]" />
+      </div>
+    );
+  }
+  return (
+    <div className="principle-fig relative h-full w-full">
+      <div className="absolute inset-[8%] grid grid-cols-2 gap-[6%]">
+        <div className="overflow-hidden rounded-tl-[100%] bg-[var(--ink)]" />
+        <div className="overflow-hidden rounded-tr-[100%] bg-accent" />
+        <div className="overflow-hidden rounded-bl-[100%] bg-accent/70" />
+        <div className="overflow-hidden rounded-br-[100%] bg-peach" />
+      </div>
+    </div>
+  );
+}
+
 export function Philosophy() {
   const scope = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     if (reduced()) return;
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      const t = track.current!;
-      const dist = () => t.scrollWidth - window.innerWidth;
-      const tween = gsap.to(t, {
-        x: () => -dist(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: scope.current,
-          start: "top top",
-          end: () => "+=" + dist(),
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
-          onUpdate: (self) => gsap.set(bar.current, { scaleX: self.progress }),
-        },
-      });
-      gsap.to(".phil-bg", {
-        x: () => -dist() * 0.35,
-        ease: "none",
-        scrollTrigger: { trigger: scope.current, start: "top top", end: () => "+=" + dist(), scrub: true, invalidateOnRefresh: true },
-      });
-      gsap.utils.toArray<HTMLElement>(".phil-panel").forEach((p) => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".principle").forEach((row) => {
+        const fig = row.querySelector(".principle-fig");
+        const num = row.querySelector(".principle-num");
+        const copy = row.querySelectorAll(".principle-line");
         gsap.fromTo(
-          p.querySelectorAll(".phil-shapes > div"),
-          { y: 120, opacity: 0, rotate: 12 },
+          fig,
+          { yPercent: 12, opacity: 0, scale: 0.94 },
           {
-            y: 0,
+            yPercent: 0,
             opacity: 1,
-            rotate: 0,
-            stagger: 0.12,
-            ease: "power3.out",
-            scrollTrigger: { trigger: p, containerAnimation: tween, start: "left 85%", end: "left 35%", scrub: true },
+            scale: 1,
+            duration: 1.2,
+            ease: "expo.out",
+            scrollTrigger: { trigger: row, start: "top 82%", once: true, invalidateOnRefresh: true },
           }
         );
         gsap.fromTo(
-          p.querySelector(".phil-title"),
-          { x: 160 },
-          { x: -60, ease: "none", scrollTrigger: { trigger: p, containerAnimation: tween, start: "left right", end: "right left", scrub: true } }
+          num,
+          { xPercent: -12, opacity: 0 },
+          {
+            xPercent: 0,
+            opacity: 1,
+            duration: 1.1,
+            ease: "expo.out",
+            scrollTrigger: { trigger: row, start: "top 85%", once: true, invalidateOnRefresh: true },
+          }
+        );
+        gsap.fromTo(
+          copy,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: "expo.out",
+            stagger: 0.1,
+            scrollTrigger: { trigger: row, start: "top 80%", once: true, invalidateOnRefresh: true },
+          }
         );
       });
-    });
-    return () => mm.revert();
+    }, scope);
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={scope} className="blk-bg2 relative overflow-hidden lg:h-screen" aria-labelledby="phil-title">
-      <div
-        className="phil-bg pointer-events-none absolute left-0 top-[48%] hidden select-none whitespace-nowrap font-display text-[26vw] font-[800] leading-none opacity-[0.045] lg:block"
-        style={{ fontStretch: "75%" }}
-        aria-hidden="true"
-      >
-        Philosophy — Approach — Principles
-      </div>
-
-      <div ref={track} className="flex flex-col will-change-transform lg:h-full lg:w-max lg:flex-row">
-        {/* intro panel */}
-        <div className="flex flex-col justify-end px-5 pb-12 pt-28 md:px-10 lg:h-full lg:w-[62vw] lg:justify-center lg:pt-24">
-          <Eyebrow>Our approach</Eyebrow>
-          <h2 id="phil-title" className="t-xl mt-6">
-            <Heading as="span" mode="lines" className="block">
-              How we think
-            </Heading>
-            <Heading as="span" mode="lines" delay={0.12} className="serif block text-accent">
-              before we act.
-            </Heading>
-          </h2>
-          <p className="t-lead mt-8 max-w-md opacity-80">
+    <section ref={scope} className="blk-bg2 relative overflow-hidden px-5 py-28 md:px-10 md:py-40" aria-labelledby="phil-title">
+      <div className="mx-auto max-w-[1500px]">
+        <div className="mb-16 grid gap-8 md:mb-24 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <Eyebrow className="mb-6">Our approach</Eyebrow>
+            <h2 id="phil-title" className="t-xl">
+              <Heading as="span" mode="lines" className="block">
+                How we think
+              </Heading>
+              <Heading as="span" mode="lines" delay={0.12} className="serif block text-accent">
+                before we act.
+              </Heading>
+            </h2>
+          </div>
+          <p className="t-lead opacity-80 lg:col-span-4">
             Four principles shape every mandate, trade and product we take on. They are simple to state and hard to follow —
             which is the point.
           </p>
-          <p className="mono mt-10 hidden items-center gap-3 opacity-70 lg:flex">
-            Keep scrolling <span className="inline-block h-px w-16 bg-current" />
-          </p>
         </div>
 
-        {principles.map((p) => (
-          <div
-            key={p.n}
-            className="phil-panel relative flex flex-col justify-between gap-10 border-t px-5 py-14 hairline md:px-10 lg:h-full lg:w-[66vw] lg:flex-row lg:border-l lg:border-t-0 lg:px-14 lg:py-28"
-          >
-            <div className="flex flex-col justify-between lg:w-[52%]">
-              <span className="mono text-accent">Principle {p.n}</span>
-              <div>
-                <h3 className="phil-title t-xl relative z-10 !text-[clamp(2.4rem,5.2vw,5.8rem)]">{p.title}</h3>
-                <p className="t-lead mt-6 max-w-sm opacity-80">{p.body}</p>
+        <ol className="border-b hairline">
+          {principles.map((p) => (
+            <li key={p.n} className="principle group grid items-center gap-8 border-t py-10 hairline md:py-12 lg:grid-cols-12 lg:gap-10">
+              <div className="flex items-baseline gap-4 lg:col-span-1 lg:flex-col lg:items-start lg:gap-1">
+                <span className="principle-num font-display text-[clamp(2.6rem,5vw,4.4rem)] font-[800] leading-none tracking-[-0.05em] text-accent" style={{ fontStretch: "78%" }}>
+                  {p.n}
+                </span>
+                <span className="mono whitespace-nowrap opacity-50">{p.note}</span>
               </div>
-            </div>
-            <div className="phil-shapes relative h-72 lg:h-full lg:w-[44%]">
-              {p.shapes.map(([k, c], i) => (
-                <Shape key={i} k={k as "arch"} className={cn("absolute", c)} />
-              ))}
-            </div>
-          </div>
-        ))}
-        <div className="hidden w-[10vw] lg:block" />
-      </div>
 
-      {/* progress bar */}
-      <div className="absolute bottom-8 left-10 right-10 hidden h-px bg-line lg:block" aria-hidden="true">
-        <div ref={bar} className="h-[3px] origin-left -translate-y-px bg-accent" style={{ transform: "scaleX(0)" }} />
+              <div className="order-last lg:order-none lg:col-span-5">
+                <div className="relative aspect-[4/3] w-full max-w-[26rem] overflow-hidden rounded-[1.4rem] border bg-bg/50 p-3 hairline transition-colors duration-500 group-hover:border-accent/60 lg:max-w-none">
+                  <Figure fig={p.fig} />
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <h3 className="principle-line t-lg !text-[clamp(1.9rem,4.4vw,4rem)] balance">{p.title}</h3>
+                <p className="principle-line t-lead mt-5 max-w-xl opacity-80">{p.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

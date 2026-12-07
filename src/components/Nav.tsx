@@ -5,14 +5,54 @@ import { gsap, lenis, reduced, ScrollTrigger } from "../lib/motion";
 import { useTheme } from "../lib/theme";
 import { Btn, Logo } from "./ui";
 import { TLink } from "./Transition";
+import { BRAND } from "../lib/brand";
 import { img } from "../assets";
+import { cn } from "../utils/cn";
 
+/** Headline destinations — kept short so the bar never wraps. */
 export const LINKS = [
   { to: "/investment", label: "Investment", n: "01", img: img.arch },
   { to: "/trading", label: "Trading", n: "02", img: img.silk },
   { to: "/software", label: "Software", n: "03", img: img.paper },
-  { to: "/about", label: "About", n: "04", img: img.wall },
-  { to: "/contact", label: "Contact", n: "05", img: img.shadow },
+  { to: "/research", label: "Research", n: "04", img: img.stones },
+  { to: "/about", label: "About", n: "05", img: img.wall },
+];
+
+/** Everything else, grouped for the menu and the footer. */
+export const MORE = [
+  {
+    title: "Company",
+    links: [
+      { to: "/about", label: "About us" },
+      { to: "/founders", label: "Founders" },
+      { to: "/careers", label: "Careers" },
+      { to: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    title: "Thinking",
+    links: [
+      { to: "/research", label: "Research" },
+      { to: "/journal", label: "Journal" },
+      { to: "/faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { to: "/login", label: "Sign in" },
+      { to: "/signup", label: "Create an account" },
+      { to: "/security", label: "Security & trust" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { to: "/privacy", label: "Privacy policy" },
+      { to: "/terms", label: "Terms of use" },
+      { to: "/cookies", label: "Cookies" },
+    ],
+  },
 ];
 
 function ThemeSwitch() {
@@ -44,6 +84,11 @@ export function Nav() {
   const menu = useRef<HTMLDivElement>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
+  // close the menu whenever the route changes
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   // hide on scroll down, show on scroll up
   useEffect(() => {
     if (reduced()) return;
@@ -64,39 +109,34 @@ export function Nav() {
     gsap.fromTo(bar.current, { yPercent: -150 }, { yPercent: 0, duration: 1.2, ease: "expo.out", delay: 1.6 });
   }, []);
 
-  // mobile menu animation
+  // mobile / tablet menu animation
   useEffect(() => {
     const m = menu.current!;
     if (reduced()) {
       m.style.visibility = open ? "visible" : "hidden";
       return;
     }
-    const r = menuBtn.current!.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
     if (open) {
       lenis?.stop();
+      const r = menuBtn.current!.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
       gsap.set(m, { visibility: "visible" });
       gsap.fromTo(
         m,
         { clipPath: `circle(0px at ${cx}px ${cy}px)` },
         { clipPath: `circle(150vmax at ${cx}px ${cy}px)`, duration: 1, ease: "expo.inOut" }
       );
-      gsap.fromTo(
-        m.querySelectorAll("[data-m]"),
-        { yPercent: 110 },
-        { yPercent: 0, duration: 1, ease: "expo.out", stagger: 0.06, delay: 0.35 }
-      );
-      gsap.fromTo(m.querySelectorAll("[data-f]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.7, stagger: 0.08 });
+      gsap.fromTo(m.querySelectorAll("[data-m]"), { yPercent: 110 }, { yPercent: 0, duration: 1, ease: "expo.out", stagger: 0.05, delay: 0.3 });
+      gsap.fromTo(m.querySelectorAll("[data-f]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.6, stagger: 0.08 });
     } else {
       lenis?.start();
+      const r = menuBtn.current!.getBoundingClientRect();
       gsap.to(m, {
-        clipPath: `circle(0px at ${cx}px ${cy}px)`,
+        clipPath: `circle(0px at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`,
         duration: 0.8,
         ease: "expo.inOut",
-        onComplete: () => {
-          gsap.set(m, { visibility: "hidden" });
-        },
+        onComplete: () => gsap.set(m, { visibility: "hidden" }),
       });
     }
   }, [open]);
@@ -107,6 +147,14 @@ export function Nav() {
     return () => window.removeEventListener("keydown", k);
   }, []);
 
+  // lock body scroll while the sheet is open (in case Lenis is disabled)
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <>
       <header ref={bar} className="fixed left-0 right-0 top-0 z-[100] px-3 pt-3 md:px-6 md:pt-5">
@@ -114,9 +162,9 @@ export function Nav() {
           aria-label="Primary"
           className="mx-auto flex max-w-[1500px] items-center justify-between gap-3 rounded-[1.1rem] border border-line bg-bg/70 p-2 pl-4 backdrop-blur-xl"
         >
-          <TLink to="/" className="flex items-center gap-2.5" aria-label="Tessera — home">
+          <TLink to="/" className="flex items-center gap-2.5" aria-label={`${BRAND.name} — home`}>
             <Logo size={30} />
-            <span className="font-display text-[1.35rem] font-bold tracking-[-0.045em]">Tessera</span>
+            <span className="font-display text-[1.2rem] font-bold tracking-[-0.03em]">{BRAND.mark}</span>
           </TLink>
 
           <ul className="hidden items-center gap-0.5 lg:flex">
@@ -127,11 +175,25 @@ export function Nav() {
                 </TLink>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="navlink flex items-center gap-1.5"
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+              >
+                More
+                <span className="relative block h-[7px] w-[7px]">
+                  <span className="absolute inset-0 rounded-full bg-accent" />
+                </span>
+              </button>
+            </li>
           </ul>
 
           <div className="flex items-center gap-2">
             <ThemeSwitch />
-            <div className="hidden sm:block">
+            <div className="hidden xl:block">
               <Btn to="/contact" size="sm" variant="primary">
                 Start a conversation
               </Btn>
@@ -151,52 +213,86 @@ export function Nav() {
         </nav>
       </header>
 
-      {/* full-screen menu (tablet / mobile) */}
+      {/* full-screen menu */}
       <div
         ref={menu}
         id="mobile-menu"
-        className="blk-deep fixed inset-0 z-[99] overflow-y-auto lg:hidden"
+        className="blk-deep fixed inset-0 z-[99] overflow-y-auto overscroll-contain lg:z-[101]"
         style={{ visibility: "hidden" }}
       >
-        <div className="mx-auto flex min-h-full max-w-[1500px] flex-col justify-between gap-10 px-5 pb-8 pt-28 md:px-10">
-          <ul className="flex flex-col">
-            <li className="overflow-hidden border-b hairline">
-              <div data-m>
-                <TLink to="/" onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-2.5">
-                  <span className="mono w-6 opacity-60">00</span>
-                  <span className="t-lg">Home</span>
-                </TLink>
-              </div>
-            </li>
-            {LINKS.map((l) => (
-              <li key={l.to} className="overflow-hidden border-b hairline">
-                <div data-m>
-                  <TLink
-                    to={l.to}
-                    onClick={() => setOpen(false)}
-                    className="group flex items-center gap-4 py-2.5"
-                    aria-current={pathname === l.to ? "page" : undefined}
-                  >
-                    <span className="mono w-6 opacity-60">{l.n}</span>
-                    <span className={`t-lg ${pathname === l.to ? "text-accent" : ""}`}>{l.label}</span>
-                    <img
-                      src={l.img}
-                      alt=""
-                      className="ml-auto hidden h-14 w-24 rounded-full object-cover opacity-80 sm:block"
-                    />
-                  </TLink>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div data-f className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="mono flex flex-col gap-1 opacity-70">
-              <span>[hello@your-domain.com]</span>
-              <span>[Add phone number]</span>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label="Close menu"
+          className="fixed right-6 top-6 z-[2] hidden h-12 w-12 place-items-center rounded-full border border-current/30 text-current transition-colors hover:bg-current/10 lg:grid"
+        >
+          <X size={20} />
+        </button>
+        <div className="mx-auto flex min-h-full max-w-[1500px] flex-col justify-between gap-12 px-5 pb-10 pt-28 md:px-10 lg:pt-24">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ul className="flex flex-col">
+                <li className="overflow-hidden border-b hairline">
+                  <div data-m>
+                    <TLink to="/" onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-2.5">
+                      <span className="mono w-7 opacity-60">00</span>
+                      <span className="t-lg">Home</span>
+                    </TLink>
+                  </div>
+                </li>
+                {LINKS.map((l) => (
+                  <li key={l.to} className="overflow-hidden border-b hairline">
+                    <div data-m>
+                      <TLink
+                        to={l.to}
+                        onClick={() => setOpen(false)}
+                        className="group flex items-center gap-4 py-2.5"
+                        aria-current={pathname === l.to ? "page" : undefined}
+                      >
+                        <span className="mono w-7 opacity-60">{l.n}</span>
+                        <span className={cn("t-lg", pathname === l.to && "text-accent")}>{l.label}</span>
+                        <img src={l.img} alt="" className="ml-auto hidden h-14 w-24 rounded-full object-cover opacity-80 sm:block" />
+                      </TLink>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <Btn to="/contact" variant="accent" onClick={() => setOpen(false)}>
-              Start a conversation
-            </Btn>
+            <div className="grid grid-cols-2 gap-8 lg:col-span-5 lg:grid-cols-2 lg:pt-6" data-f>
+              {MORE.map((g) => (
+                <div key={g.title}>
+                  <h2 className="mono mb-4 opacity-50">{g.title}</h2>
+                  <ul className="flex flex-col gap-2.5">
+                    {g.links.map((l) => (
+                      <li key={l.to}>
+                        <TLink
+                          to={l.to}
+                          onClick={() => setOpen(false)}
+                          className="group inline-flex items-center gap-2 text-[1.02rem] opacity-80 transition-opacity hover:opacity-100"
+                        >
+                          <span className="h-1 w-1 rounded-full bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
+                          {l.label}
+                        </TLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div data-f className="flex flex-col gap-6 border-t pt-6 hairline sm:flex-row sm:items-end sm:justify-between">
+            <div className="mono flex flex-col gap-1 opacity-70">
+              <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+              <span>{BRAND.city}</span>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Btn to="/login" variant="ghost-light" onClick={() => setOpen(false)}>
+                Sign in
+              </Btn>
+              <Btn to="/contact" variant="accent" onClick={() => setOpen(false)}>
+                Start a conversation
+              </Btn>
+            </div>
           </div>
         </div>
       </div>

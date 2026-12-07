@@ -2,18 +2,14 @@ import { createContext, useCallback, useContext, useLayoutEffect, useRef, type M
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { gsap, lenis, reduced, ScrollTrigger, setReady } from "../lib/motion";
 import { Logo } from "./ui";
+import { PAGE_MAP } from "../lib/routes";
+import { BRAND } from "../lib/brand";
 
 const Ctx = createContext<{ go: (to: string) => void }>({ go: () => {} });
 export const useGo = () => useContext(Ctx).go;
 
-const NAMES: Record<string, string> = {
-  "/": "Tessera",
-  "/investment": "Investment",
-  "/trading": "Trading",
-  "/software": "Software",
-  "/about": "About",
-  "/contact": "Contact",
-};
+/** Mosaic labels come from the route registry so new pages never fall back. */
+const nameFor = (path: string) => PAGE_MAP.get(path)?.label ?? BRAND.name;
 const COLORS = ["var(--accent)", "var(--deep)", "var(--peach)", "var(--accent)", "var(--deep)", "var(--peach)"];
 
 /** Mosaic page-transition: six tiles sweep up, route swaps, tiles sweep away. Also plays the intro. */
@@ -66,7 +62,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       setReady(false);
       const el = root.current!;
       const bars = el.querySelectorAll(".tbar");
-      if (labelText.current) labelText.current.textContent = NAMES[clean] ?? "Tessera";
+      if (labelText.current) labelText.current.textContent = nameFor(clean);
       gsap.set(el, { display: "block" });
       lenis?.stop();
       const tl = gsap.timeline();
@@ -112,8 +108,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         <div ref={label} className="absolute inset-0 grid place-items-center opacity-0">
           <div className="flex flex-col items-center gap-5 text-[#f6f0e8]">
             <Logo size={56} mono />
-            <span ref={labelText} className="t-lg">
-              Tessera
+            <span ref={labelText} className="t-lg uppercase tracking-[-0.02em]">
+              {BRAND.mark}
             </span>
           </div>
         </div>

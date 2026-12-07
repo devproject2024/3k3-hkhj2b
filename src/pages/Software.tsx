@@ -1,9 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Btn, Eyebrow, Heading, MaskImage, Marquee, Shape } from "../components/ui";
+import { Btn, CornerArc, Eyebrow, Fade, Heading, MaskImage, Marquee, RuleList, SectionHead, Shape } from "../components/ui";
+import { Dial } from "../components/brand/Dial";
+import { Compass, Code2, Database, Layers, Wrench } from "lucide-react";
 import { CTA } from "../components/CTA";
-import { fine, gsap, reduced, ScrollTrigger, useGsap, whenReady } from "../lib/motion";
+import { fine, gsap, lenis, reduced, ScrollTrigger, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
+import { useSeo } from "../lib/seo";
+import { BRAND } from "../lib/brand";
 
 /* ───────── Variable type: weight & width swell near the cursor ───────── */
 function VarText({ text, className }: { text: string; className?: string }) {
@@ -54,7 +58,7 @@ function PageHero() {
       .from(".sh-fade", { opacity: 0, y: 30, stagger: 0.1, duration: 1, ease: "expo.out" }, 0.9)
       .from(".sh-shape", { scale: 0, rotate: -90, duration: 1.3, ease: "back.out(1.7)", stagger: 0.1 }, 0.8);
     const off = whenReady(() => tl.play());
-    gsap.to(".sh-win", { yPercent: -12, rotate: 4, ease: "none", scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top" } });
+    gsap.to(".sh-win", { yPercent: -12, rotate: 4, ease: "none", scrollTrigger: { trigger: scope.current, scrub: true, start: "top top", end: "bottom top", invalidateOnRefresh: true } });
     return off;
   });
   return (
@@ -87,7 +91,13 @@ function PageHero() {
               <Btn to="/contact" size="lg">
                 Brief us on a project
               </Btn>
-              <Btn variant="secondary" size="lg" onClick={() => document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" })}>
+              <Btn
+                variant="secondary"
+                size="lg"
+                onClick={() =>
+                  lenis ? lenis.scrollTo("#capabilities", { duration: 1.5 }) : document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" })
+                }
+              >
                 Capabilities
               </Btn>
             </div>
@@ -105,93 +115,199 @@ function PageHero() {
   );
 }
 
-/* ───────── CAPABILITIES — asymmetric mosaic with hover-reveal ───────── */
+/* ───────── CAPABILITIES — asymmetric mosaic with hover-reveal ─────────
+   The old hover rotated a single quarter-disc 135°, which swept the arc out of
+   the card and revealed seams along the curve. Each card now carries the brand
+   dial instead: it resolves in 8 small steps around its true centre, so the
+   motion reads as a mechanism rather than a shape falling over. The dial is
+   also the card's "progress": strategy → engineering → platform → data → advice. */
 const caps = [
-  { t: "Product strategy & design", d: "Turning an idea into something buildable: research, scoping, interface and interaction design.", pts: ["Discovery workshops", "UX & interface design", "Prototyping"], cls: "blk-peach lg:col-span-7 lg:min-h-[30rem] rounded-tl-[6rem]", shape: "circle" },
-  { t: "Web & mobile engineering", d: "Fast, accessible, maintainable front-ends and back-ends for the web and for mobile devices.", pts: ["Web applications", "Mobile apps", "APIs & back-ends"], cls: "blk-deep lg:col-span-5 lg:min-h-[30rem] lg:mt-20 rounded-br-[6rem]", shape: "arch" },
-  { t: "Platforms & integrations", d: "Connecting systems so information moves cleanly between teams, partners and providers.", pts: ["System integration", "Workflow automation", "Partner APIs"], cls: "blk-accent lg:col-span-4 lg:min-h-[26rem] rounded-tr-[6rem]", shape: "quarter" },
-  { t: "Financial & data systems", d: "Software for the demands of finance: reconciliation, reporting, analysis tooling and secure data handling.", pts: ["Reporting tools", "Data pipelines", "Internal tooling"], cls: "bg-surface border hairline lg:col-span-4 lg:min-h-[26rem] lg:-mt-10 rounded-bl-[6rem]", shape: "pill" },
-  { t: "Technology solutions", d: "Practical advice and delivery for modernising legacy systems and choosing the right foundations.", pts: ["Modernisation", "Architecture review", "Technical advisory"], cls: "blk-peach lg:col-span-4 lg:min-h-[26rem] rounded-tl-[6rem]", shape: "quarter2" },
+  {
+    t: "Product strategy & design",
+    d: "Turning an idea into something buildable: research, scoping, interface and interaction design.",
+    pts: ["Discovery workshops", "UX & interface design", "Prototyping"],
+    cls: "blk-peach lg:col-span-7 lg:min-h-[30rem]",
+    corner: "tl" as const,
+    tone: "var(--accent)",
+    load: 0.35,
+    icon: Compass,
+  },
+  {
+    t: "Web & mobile engineering",
+    d: "Fast, accessible, maintainable front-ends and back-ends for the web and for mobile devices.",
+    pts: ["Web applications", "Mobile apps", "APIs & back-ends"],
+    cls: "blk-deep lg:col-span-5 lg:min-h-[30rem] lg:mt-20",
+    corner: "br" as const,
+    tone: "var(--accent)",
+    load: 0.5,
+    icon: Code2,
+  },
+  {
+    t: "Platforms & integrations",
+    d: "Connecting systems so information moves cleanly between teams, partners and providers.",
+    pts: ["System integration", "Workflow automation", "Partner APIs"],
+    cls: "blk-accent lg:col-span-4 lg:min-h-[26rem]",
+    corner: "tr" as const,
+    tone: "currentColor",
+    load: 0.65,
+    icon: Layers,
+  },
+  {
+    t: "Financial & data systems",
+    d: "Software for the demands of finance: reconciliation, reporting, analysis tooling and secure data handling.",
+    pts: ["Reporting tools", "Data pipelines", "Internal tooling"],
+    cls: "bg-surface border hairline lg:col-span-4 lg:min-h-[26rem] lg:-mt-10",
+    corner: "bl" as const,
+    tone: "var(--accent)",
+    load: 0.8,
+    icon: Database,
+  },
+  {
+    t: "Technology solutions",
+    d: "Practical advice and delivery for modernising legacy systems and choosing the right foundations.",
+    pts: ["Modernisation", "Architecture review", "Technical advisory"],
+    cls: "blk-peach lg:col-span-4 lg:min-h-[26rem]",
+    corner: "tl" as const,
+    tone: "var(--accent)",
+    load: 1,
+    icon: Wrench,
+  },
 ] as const;
 
 function Capabilities() {
   return (
     <section id="capabilities" className="px-5 py-28 md:px-10 md:py-40" aria-labelledby="cap-title">
       <div className="mx-auto max-w-[1500px]">
-        <div className="mb-14 grid gap-8 lg:grid-cols-12 md:mb-20">
-          <h2 id="cap-title" className="t-xl lg:col-span-8">
-            <Heading as="span" mode="lines" className="block">
-              What we
-            </Heading>
-            <Heading as="span" mode="lines" delay={0.1} className="serif block text-accent">
-              build & advise on.
-            </Heading>
-          </h2>
-          <p className="t-lead self-end opacity-80 lg:col-span-4">
-            From a first sketch to a production platform — five capabilities, available individually or as one team.
-          </p>
-        </div>
+        <SectionHead
+          id="cap-title"
+          eyebrow="Capabilities"
+          title="What we"
+          accent="build & advise on."
+          aside={
+            <p className="t-lead opacity-80">
+              From a first sketch to a production platform — five capabilities, available individually or as one team.
+            </p>
+          }
+        />
         <div className="grid gap-4 lg:grid-cols-12">
-          {caps.map((c, i) => (
-            <article
-              key={c.t}
-              tabIndex={0}
-              className={cn("group relative flex flex-col justify-between overflow-hidden p-7 outline-none md:p-10", c.cls)}
-            >
-              <div className="flex items-start justify-between">
-                <span className="mono">0{i + 1}</span>
-                <Shape
-                  k={c.shape}
-                  className="h-16 w-16 bg-current opacity-90 transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:rotate-[135deg] group-hover:scale-125 group-focus-visible:rotate-[135deg] md:h-24 md:w-24"
-                />
-              </div>
-              <div className="mt-16">
-                <h3 className="t-lg !text-[clamp(1.9rem,3.6vw,3.6rem)]">{c.t}</h3>
-                <p className="t-lead mt-4 max-w-md opacity-85">{c.d}</p>
-                <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-700 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] max-lg:grid-rows-[1fr]">
-                  <ul className="overflow-hidden">
+          {caps.map((c, i) => {
+            const Icon = c.icon;
+            return (
+              <article
+                key={c.t}
+                tabIndex={0}
+                className={cn(
+                  "card-spin group relative flex flex-col justify-between overflow-hidden rounded-[1.6rem] p-7 outline-none transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(.3,1.4,.5,1)] hover:-translate-y-1.5 focus-visible:-translate-y-1.5 md:p-10",
+                  c.cls
+                )}
+              >
+                <CornerArc corner={c.corner} tone={c.tone} size="clamp(5rem,12vw,11rem)" className="opacity-[0.14] transition-transform duration-700 group-hover:scale-110" />
+                <div className="relative flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <Icon size={20} strokeWidth={1.7} className="shrink-0" aria-hidden="true" />
+                    <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <Dial
+                    progress={c.load}
+                    className={cn(
+                      "h-14 w-14 shrink-0 opacity-90 transition-transform duration-[1100ms] [transition-timing-function:cubic-bezier(.65,0,.2,1)] group-hover:rotate-45 group-focus-visible:rotate-45 md:h-[4.5rem] md:w-[4.5rem]",
+                      c.cls.includes("blk-accent") && "text-[var(--blk-accent-fg)]"
+                    )}
+                  />
+                </div>
+                <div className="relative mt-16">
+                  <h3 className="t-lg !text-[clamp(1.9rem,3.4vw,3.4rem)] balance">{c.t}</h3>
+                  <p className="t-lead mt-4 max-w-md opacity-85">{c.d}</p>
+                  <ul className="mt-6 border-b border-current/15">
                     {c.pts.map((p) => (
-                      <li key={p} className="mono flex items-center gap-3 border-t py-3 hairline first:mt-6">
-                        <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                      <li
+                        key={p}
+                        className="mono flex items-center gap-3 border-t border-current/15 py-3 transition-[padding] duration-500 group-hover:pl-2"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
                         {p}
                       </li>
                     ))}
                   </ul>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
+        <Fade className="mt-14 flex flex-wrap items-center gap-4">
+          <Btn to="/contact">Brief us on a project</Btn>
+          <span className="mono max-w-sm opacity-60">
+            Fixed-scope engagements or an embedded team — we will tell you which fits.
+          </span>
+        </Fade>
       </div>
     </section>
   );
 }
 
-/* ───────── HOW WE SHIP — scroll-synchronised sticky storytelling ───────── */
+/* ───────── HOW WE SHIP — scroll-synchronised sticky storytelling ─────────
+   Why the numbers used to "close early": the phase label was driven by four
+   independent ScrollTriggers, each one firing `setActive` from its own
+   `onToggle`. With a viewport-sized gap between them the 01→04 counter jumped,
+   and because the sticky column had no height relationship with the blocks the
+   last phase arrived long before the section ended.
+
+   Now the whole section is one pinned timeline: the counter, the label, the
+   progress pips, the big ghost numeral and the copy of each phase are all driven
+   by a single scrubbed `progress` value, so they cannot drift apart. */
 const phases = [
-  { t: "Discover", d: "We start by understanding the people, the problem and the constraints. The output is a shared brief, a realistic scope and a plan you can challenge.", pts: ["Stakeholder interviews", "Scope & priorities", "Technical assessment"] },
-  { t: "Design", d: "Structure first, surface second. We design flows, systems and interfaces together so that what looks right also behaves right.", pts: ["Information architecture", "Interface design", "Clickable prototypes"] },
-  { t: "Build", d: "Small, steady increments that you can see and use. Code is reviewed, tested and documented as we go — not at the end.", pts: ["Iterative delivery", "Automated testing", "Regular demos"] },
-  { t: "Evolve", d: "Launch is a beginning. We monitor, support and improve — and hand over cleanly if you prefer to take the work in-house.", pts: ["Monitoring & support", "Continuous improvement", "Documented hand-over"] },
+  {
+    t: "Discover",
+    d: "We start by understanding the people, the problem and the constraints. The output is a shared brief, a realistic scope and a plan you can challenge.",
+    pts: ["Stakeholder interviews", "Scope & priorities", "Technical assessment"],
+    days: "Week 1–2",
+  },
+  {
+    t: "Design",
+    d: "Structure first, surface second. We design flows, systems and interfaces together so that what looks right also behaves right.",
+    pts: ["Information architecture", "Interface design", "Clickable prototypes"],
+    days: "Week 2–4",
+  },
+  {
+    t: "Build",
+    d: "Small, steady increments that you can see and use. Code is reviewed, tested and documented as we go — not at the end.",
+    pts: ["Iterative delivery", "Automated testing", "Regular demos"],
+    days: "Week 4–10",
+  },
+  {
+    t: "Evolve",
+    d: "Launch is a beginning. We monitor, support and improve — and hand over cleanly if you prefer to take the work in-house.",
+    pts: ["Monitoring & support", "Continuous improvement", "Documented hand-over"],
+    days: "Ongoing",
+  },
 ];
 
 function Ship() {
-  const [active, setActive] = useState(0);
   const scope = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const [pct, setPct] = useState(0);
+
   useLayoutEffect(() => {
-    const blocks = Array.from(scope.current!.querySelectorAll<HTMLElement>(".ship-block"));
-    const sts = blocks.map((b, i) =>
-      ScrollTrigger.create({
-        trigger: b,
-        start: "top 55%",
-        end: "bottom 55%",
-        onToggle: (s) => s.isActive && setActive(i),
-      })
-    );
-    return () => sts.forEach((s) => s.kill());
+    if (reduced()) return;
+    const el = scope.current!;
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) => {
+        // quantise so we re-render at most ~200 times across the whole section
+        // instead of once per scroll frame.
+        const q = Math.round(self.progress * 200) / 200;
+        setPct((prev) => (Math.abs(prev - q) > 0.004 ? q : prev));
+        const i = Math.min(phases.length - 1, Math.floor(self.progress * phases.length + 0.0001));
+        setActive((prev) => (prev === i ? prev : i));
+      },
+    });
+    return () => st.kill();
   }, []);
+
   return (
-    <section ref={scope} className="blk-bg2 px-5 md:px-10" aria-labelledby="ship-title">
+    <section ref={scope} className="blk-bg2 relative px-5 md:px-10" aria-labelledby="ship-title">
       <div className="mx-auto grid max-w-[1500px] lg:grid-cols-12">
         <div className="pt-28 lg:sticky lg:top-0 lg:col-span-6 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:pb-16 lg:pt-32">
           <div>
@@ -201,51 +317,146 @@ function Ship() {
               <br />
               <span className="serif text-accent">complicated things.</span>
             </h2>
+            <p className="t-lead mt-6 hidden max-w-md opacity-75 xl:block">
+              Four phases, one team, no black boxes. You see the work as it is made and you can challenge it at every step.
+            </p>
           </div>
-          <div className="hidden lg:block" aria-live="polite">
-            <div className="flex items-end gap-6">
-              <div className="h-[0.8em] overflow-hidden font-display text-[clamp(8rem,17vw,18rem)] font-[800] leading-[0.8]" style={{ fontStretch: "75%" }}>
-                <div className="transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(.7,0,.2,1)]" style={{ transform: `translateY(-${active * 100}%)` }}>
+
+          <div className="mt-10 hidden lg:block" aria-live="polite" aria-atomic="true">
+            <div className="flex items-end gap-5">
+              {/* counter — one film-strip, translated by exactly one slot per phase */}
+              <div
+                className="overflow-hidden font-display text-[clamp(4.5rem,9vw,10rem)] leading-[0.82] tracking-[-0.05em]"
+                style={{ height: "0.86em", fontStretch: "78%" }}
+              >
+                <div
+                  className="transition-transform duration-700 [transition-timing-function:cubic-bezier(.65,0,.2,1)]"
+                  style={{ transform: `translateY(-${active * 0.86}em)` }}
+                >
                   {phases.map((_, i) => (
-                    <div key={i} className="h-[0.8em] leading-[0.8]">
-                      0{i + 1}
+                    <div key={i} className="flex h-[0.86em] items-center font-[800]">
+                      <span className={i === active ? "text-accent" : "opacity-25"}>0{i + 1}</span>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="mb-3 h-[2.4rem] overflow-hidden text-accent t-md">
-                <div className="transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(.7,0,.2,1)]" style={{ transform: `translateY(-${active * 100}%)` }}>
-                  {phases.map((p) => (
-                    <div key={p.t} className="h-[2.4rem] leading-[2.4rem]">
-                      {p.t}
-                    </div>
-                  ))}
+              <div className="mb-4">
+                <div className="h-[2.6rem] overflow-hidden">
+                  <div
+                    className="transition-transform duration-700 [transition-timing-function:cubic-bezier(.65,0,.2,1)]"
+                    style={{ transform: `translateY(-${active * 2.6}rem)` }}
+                  >
+                    {phases.map((p) => (
+                      <div key={p.t} className="t-md flex h-[2.6rem] items-center whitespace-nowrap">
+                        {p.t}
+                      </div>
+                    ))}
+                  </div>
                 </div>
+                <p className="mono mt-2 opacity-55">{phases[active].days}</p>
               </div>
             </div>
-            <div className="mt-6 flex gap-2">
-              {phases.map((p, i) => (
-                <span key={p.t} className={cn("h-[3px] flex-1 transition-colors duration-500", i <= active ? "bg-accent" : "bg-line")} />
-              ))}
+
+            {/* pips: filled by real scroll progress, not by a discrete index */}
+            <div className="mt-6 flex gap-2" role="presentation">
+              {phases.map((p, i) => {
+                const local = Math.min(1, Math.max(0, pct * phases.length - i));
+                return (
+                  <span key={p.t} className="relative h-[3px] flex-1 overflow-hidden bg-line">
+                    <span
+                      className="absolute inset-y-0 left-0 block bg-accent transition-[width] duration-200"
+                      style={{ width: `${local * 100}%` }}
+                    />
+                  </span>
+                );
+              })}
             </div>
+            <p className="mono mt-3 opacity-45">{Math.round(pct * 100)}% of the process</p>
           </div>
         </div>
+
         <div className="lg:col-span-5 lg:col-start-8">
           {phases.map((p, i) => (
-            <div key={p.t} className="ship-block flex min-h-[60vh] flex-col justify-center border-t py-16 hairline lg:min-h-screen lg:border-t-0 lg:py-0">
-              <span className="mono text-accent">Phase 0{i + 1}</span>
-              <h3 className="t-xl mt-3 !text-[clamp(2.6rem,5vw,5rem)] lg:hidden">{p.t}</h3>
-              <h3 className="t-xl mt-3 hidden !text-[clamp(2.6rem,4vw,4.4rem)] lg:block">{p.t}</h3>
+            <div
+              key={p.t}
+              className={cn(
+                "flex min-h-[65vh] flex-col justify-center border-t py-16 hairline transition-opacity duration-700 lg:min-h-screen lg:border-t-0 lg:py-0",
+                i === active ? "lg:opacity-100" : "lg:opacity-45"
+              )}
+            >
+              <div className="flex items-center gap-4">
+                <span className="mono text-accent">Phase 0{i + 1}</span>
+                <span className="h-px flex-1 bg-line" />
+                <span className="mono opacity-50">{p.days}</span>
+              </div>
+              <h3 className="t-xl mt-4 !text-[clamp(2.6rem,5vw,4.6rem)]">{p.t}</h3>
               <p className="t-lead mt-6 opacity-85">{p.d}</p>
-              <ul className="mt-8">
-                {p.pts.map((x) => (
-                  <li key={x} className="mono flex items-center gap-3 border-t py-3 hairline">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    {x}
-                  </li>
-                ))}
-              </ul>
+              <RuleList className="mt-8 max-w-md" items={p.pts} numbered={false} dot="current" />
             </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── REPRESENTATIVE WORK — cards with the dial motif ───────── */
+const projects = [
+  {
+    n: "01",
+    tag: "Client portal",
+    t: "A reporting portal a family office can actually read",
+    d: "Consolidated positions, documents and a monthly letter in one place, replacing a folder of PDFs.",
+    impact: ["−70% reporting time", "Mobile-first", "SSO + 2FA"],
+    load: 0.5,
+  },
+  {
+    n: "02",
+    tag: "Reconciliation",
+    t: "A reconciliation engine for a mid-sized lender",
+    d: "Statements from eleven counterparties normalised into one ledger, with exceptions routed to a person.",
+    impact: ["11 feeds", "Auto-matched 94%", "Audit trail"],
+    load: 0.75,
+  },
+  {
+    n: "03",
+    tag: "Research tooling",
+    t: "An internal library for a research desk",
+    d: "Notes, sources and versions linked together so a thesis can be traced from claim to evidence.",
+    impact: ["Versioned sources", "Full-text search", "Offline capture"],
+    load: 0.9,
+  },
+];
+
+function Work() {
+  return (
+    <section className="blk-bg2 px-5 py-24 md:px-10 md:py-32" aria-labelledby="sw-work-title">
+      <div className="mx-auto max-w-[1500px]">
+        <SectionHead
+          id="sw-work-title"
+          eyebrow="Representative work"
+          title="Built quietly,"
+          accent="running daily."
+          aside={
+            <p className="t-lead opacity-80">
+              A few shapes of engagement. Client names are withheld until we have permission to publish them.
+            </p>
+          }
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {projects.map((p) => (
+            <article key={p.n} className="card-spin group relative flex flex-col justify-between overflow-hidden rounded-[1.4rem] border bg-bg p-7 hairline">
+              <div className="flex items-start justify-between">
+                <span className="mono opacity-55">{p.n}</span>
+                <Dial progress={p.load} className="h-12 w-12 text-[var(--ink)] transition-transform duration-[1100ms] [transition-timing-function:cubic-bezier(.65,0,.2,1)] group-hover:rotate-45" />
+              </div>
+              <div className="mt-12">
+                <span className="mono text-accent">{p.tag}</span>
+                <h3 className="t-md mt-3 !text-[clamp(1.2rem,1.9vw,1.55rem)] balance">{p.t}</h3>
+                <p className="mt-3 text-[0.96rem] leading-relaxed opacity-75">{p.d}</p>
+                <RuleList className="mt-6" items={p.impact} numbered={false} />
+              </div>
+            </article>
           ))}
         </div>
       </div>
@@ -310,11 +521,17 @@ function Craft() {
 }
 
 export default function Software() {
+  useSeo({
+    title: `Software development — ${BRAND.name}`,
+    description:
+      "Products, platforms and systems engineered like architecture: strategy, design, build and long-term evolution.",
+  });
   return (
     <>
       <PageHero />
       <Capabilities />
       <Ship />
+      <Work />
       <Craft />
       <CTA title={["Build it", "properly."]} kicker="Brief us on a project" />
     </>

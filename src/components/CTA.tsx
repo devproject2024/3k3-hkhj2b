@@ -4,18 +4,30 @@ import { TLink } from "./Transition";
 import { useGsap } from "../lib/motion";
 import { gsap } from "../lib/motion";
 
-/** Closing call-to-action: colour-blocked, giant type, magnetic round button, drifting shapes. */
+/** Closing call-to-action: colour-blocked, giant type, magnetic round button, drifting shapes.
+ *  Shapes are transform-only so the arcs stay crisp; the block also exposes
+ *  secondary destinations so no page dead-ends at the contact form. */
 export function CTA({
   title = ["Let's build", "what lasts."],
   kicker = "Start a conversation",
+  secondary,
 }: {
   title?: [string, string];
   kicker?: string;
+  secondary?: { to: string; label: string }[];
 }) {
+  const more =
+    secondary ??
+    [
+      { to: "/research", label: "Research" },
+      { to: "/careers", label: "Careers" },
+      { to: "/faq", label: "FAQ" },
+      { to: "/sitemap", label: "Sitemap" },
+    ];
   const scope = useGsap(() => {
-    gsap.to(".cta-a", { yPercent: -60, rotate: 25, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top" } });
-    gsap.to(".cta-b", { yPercent: 50, xPercent: -30, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top" } });
-    gsap.to(".cta-c", { yPercent: -30, xPercent: 40, rotate: -40, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top" } });
+    gsap.to(".cta-a", { yPercent: -60, rotate: 25, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
+    gsap.to(".cta-b", { yPercent: 50, xPercent: -30, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
+    gsap.to(".cta-c", { yPercent: -30, xPercent: 40, rotate: -40, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
   });
   return (
     <section ref={scope} className="blk-accent relative overflow-hidden py-24 md:py-36" aria-labelledby="cta-title">
@@ -36,9 +48,20 @@ export function CTA({
           </Heading>
         </h2>
         <div className="mt-14 flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
-          <p className="t-lead max-w-md opacity-85">
-            Tell us what you're working on — a mandate, a market, or a product. We'll reply with clarity, not a sales script.
-          </p>
+          <div>
+            <p className="t-lead max-w-md opacity-85">
+              Tell us what you're working on — a mandate, a market, or a product. We'll reply with clarity, not a sales script.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+              {more.map((m) => (
+                <li key={m.to + m.label}>
+                  <TLink to={m.to} className="mono border-b border-current/30 pb-0.5 transition-colors hover:border-current">
+                    {m.label}
+                  </TLink>
+                </li>
+              ))}
+            </ul>
+          </div>
           <Magnetic strength={0.4}>
             <TLink
               to="/contact"
