@@ -6,6 +6,7 @@ import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { Dial } from "../components/brand/Dial";
+import { ChapterMark, LensImage, MarqueeBand, WordFade } from "../components/fx";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
 
@@ -60,7 +61,7 @@ function PageHero() {
           </div>
           <div className="relative lg:col-span-4 lg:col-start-9">
             <div className="th-win relative aspect-[5/6] w-full overflow-hidden rounded-t-full">
-              <img src={img.silk} alt="Orange silk caught in the wind" className="img-tone h-full w-full object-cover" />
+              <LensImage src={img.silk} alt="Orange silk caught in the wind" className="h-full w-full" zoom={2.2} size={170} />
             </div>
             <Shape k="circle" className="absolute -left-5 bottom-16 h-16 w-16 bg-accent md:h-20 md:w-20" />
           </div>
@@ -90,8 +91,9 @@ const books = [
 
 function Book() {
   return (
-    <section className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="book-title">
-      <div className="mx-auto max-w-[1500px]">
+    <section className="relative px-5 py-24 md:px-10 md:py-32" aria-labelledby="book-title">
+      <ChapterMark n="02" label="The book" className="right-2 top-4 md:right-8" />
+      <div className="relative mx-auto max-w-[1500px]">
         <SectionHead
           id="book-title"
           eyebrow="The book"
@@ -171,10 +173,9 @@ function Ladder() {
               the decision.
             </Heading>
           </h2>
-          <p className="t-lead mt-8 max-w-md opacity-80">
-            Before a single instrument is chosen, the loss is fixed. These are the limits the desk works to — they are shared,
-            written down and not negotiable mid-session.
-          </p>
+          <WordFade className="t-lead mt-8 max-w-md opacity-90">
+            Before a single instrument is chosen, the loss is fixed. These are the limits the desk works to they are shared, written down and not negotiable mid-session.
+          </WordFade>
           <div className="mt-10">
             <Btn to="/contact" variant="outline">
               Ask about the framework
@@ -370,15 +371,7 @@ export default function Trading() {
           />
         </div>
       </section>
-      <div aria-hidden="true">
-        <Marquee
-          className="border-y hairline py-5"
-          items={["Process", "Risk", "Execution", "Research", "Review"]}
-          itemClass="t-lg !font-semibold opacity-70"
-          speed={60}
-          direction={-1}
-        />
-      </div>
+      <MarqueeBand words={["Process", "Risk", "Execution", "Research", "Review"]} tone="peach" rotate={-0.8} className="py-6" />
       <Session />
       <section className="blk-bg2 px-5 py-24 md:px-10" aria-labelledby="trd-faq-title">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-12">

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Btn, CornerArc, Eyebrow, Fade, Heading, MaskImage, Marquee, RuleList, SectionHead, Shape } from "../components/ui";
 import { Dial } from "../components/brand/Dial";
+import { ChapterMark, LensImage, MarqueeBand, WordFade } from "../components/fx";
 
 import { Compass, Code2, Database, Layers, Wrench } from "lucide-react";
 import { CTA } from "../components/CTA";
@@ -105,7 +106,13 @@ function PageHero() {
           </div>
           <div className="relative lg:col-span-5 lg:col-start-8">
             <div className="sh-win relative aspect-[4/3] w-full overflow-hidden rounded-tl-[30%] rounded-br-[30%] lg:-mt-48 lg:aspect-[5/6]">
-              <img src={img.paper} alt="Folded cream and peach paper forming a small architectural model" className="img-tone h-full w-full object-cover" />
+              <LensImage
+                src={img.paper}
+                alt="Folded cream and peach paper forming a small architectural model"
+                className="h-full w-full"
+                zoom={2}
+                size={190}
+              />
             </div>
             <Shape k="circle" className="sh-shape absolute -left-5 -top-5 h-16 w-16 bg-accent md:h-24 md:w-24" />
             <Shape k="quarter" className="sh-shape absolute -bottom-4 right-4 h-16 w-16 bg-amber md:h-20 md:w-20" />
@@ -177,8 +184,9 @@ const caps = [
 
 function Capabilities() {
   return (
-    <section id="capabilities" className="px-5 py-28 md:px-10 md:py-40" aria-labelledby="cap-title">
-      <div className="mx-auto max-w-[1500px]">
+    <section id="capabilities" className="relative px-5 py-28 md:px-10 md:py-40" aria-labelledby="cap-title">
+      <ChapterMark n="03" label="Capabilities" className="right-2 top-6 opacity-60 md:right-8" />
+      <div className="relative mx-auto max-w-[1500px]">
         <SectionHead
           id="cap-title"
           eyebrow="Capabilities"
@@ -498,10 +506,9 @@ function Craft() {
               loud results.
             </Heading>
           </h2>
-          <p className="t-lead mt-8 max-w-lg opacity-85">
-            Good software is mostly invisible: the page that loads instantly, the report that reconciles, the form that
-            forgives a typo. We sweat those details so your users never have to think about them.
-          </p>
+          <WordFade className="t-lead mt-8 max-w-lg opacity-90">
+            Good software is mostly invisible: the page that loads instantly, the report that reconciles, the form that forgives a typo. We sweat those details so your users never have to think about them.
+          </WordFade>
           <ul className="mt-8 grid max-w-lg gap-x-8 sm:grid-cols-2">
             {["Accessible by default", "Performance budgets", "Readable, documented code", "Security considered early"].map((x) => (
               <li key={x} className="group/c mono flex items-center gap-3 border-t py-3.5 hairline transition-colors hover:border-accent/60">
@@ -534,6 +541,7 @@ export default function Software() {
       <Ship />
       <Work />
       <Craft />
+      <MarqueeBand words={["Strategy", "Design", "Engineering", "Integration", "Support"]} tone="ink" rotate={1} reverse className="py-6" />
       <CTA title={["Build it", "properly."]} kicker="Brief us on a project" />
     </>
   );

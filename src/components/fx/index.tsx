@@ -781,3 +781,271 @@ export function useVelocitySkew<T extends HTMLElement>(strength = 4) {
   }, [strength]);
   return ref;
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   Second set — signature effects
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ───────── KineticText: every character lifts toward the cursor ─────────
+   A headline that responds letter by letter. Weight and offset change with
+   the distance from the pointer, so the type feels physical rather than
+   decorative. Falls back to plain text on touch and reduced motion. */
+export function KineticText({
+  text,
+  className,
+  lift = 14,
+  weightFrom = 420,
+  weightTo = 760,
+}: {
+  text: string;
+  className?: string;
+  lift?: number;
+  weightFrom?: number;
+  weightTo?: number;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !fine() || reduced()) return;
+    const chars = Array.from(el.querySelectorAll<HTMLElement>(".kt-c"));
+    let raf = 0;
+    const move = (e: MouseEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        chars.forEach((c) => {
+          const r = c.getBoundingClientRect();
+          const d = Math.abs(e.clientX - (r.left + r.width / 2));
+          const k = Math.max(0, 1 - d / 300);
+          c.style.transform = `translateY(${-k * lift}px)`;
+          c.style.fontWeight = String(Math.round(weightFrom + k * (weightTo - weightFrom)));
+        });
+      });
+    };
+    const leave = () => {
+      chars.forEach((c) => {
+        c.style.transform = "";
+        c.style.fontWeight = "";
+      });
+    };
+    el.addEventListener("mousemove", move);
+    el.addEventListener("mouseleave", leave);
+    return () => {
+      el.removeEventListener("mousemove", move);
+      el.removeEventListener("mouseleave", leave);
+      cancelAnimationFrame(raf);
+    };
+  }, [lift, weightFrom, weightTo]);
+
+  return (
+    <span ref={ref} className={cn("inline-block", className)} aria-label={text}>
+      {text.split("").map((c, i) => (
+        <span key={i} aria-hidden="true" className="inline-block will-change-transform">
+          <span className="kt-c inline-block transition-[transform,font-weight] duration-300 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]">
+            {c === " " ? "\u00A0" : c}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/* ───────── WordFade: a paragraph that resolves word by word on scroll ───────── */
+export function WordFade({
+  children,
+  className,
+  start = "top 84%",
+  end = "bottom 55%",
+}: {
+  children: string;
+  className?: string;
+  start?: string;
+  end?: string;
+}) {
+  const ref = useRef<HTMLParagraphElement>(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || reduced()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".wf-w",
+        { opacity: 0.14, y: 6 },
+        {
+          opacity: 1,
+          y: 0,
+          ease: "none",
+          stagger: 0.06,
+          scrollTrigger: { trigger: el, start, end, scrub: 0.5, invalidateOnRefresh: true },
+        }
+      );
+    }, el);
+    return () => ctx.revert();
+  }, [start, end]);
+
+  return (
+    <p ref={ref} className={className}>
+      {children.split(" ").map((w, i) => (
+        <span key={i} className="wf-w inline-block">
+          {w}&nbsp;
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/* ───────── LensImage: a magnified disc that follows the pointer ───────── */
+export function LensImage({
+  src,
+  alt,
+  className,
+  imgClass,
+  zoom = 2.1,
+  size = 160,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  imgClass?: string;
+  zoom?: number;
+  size?: number;
+}) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const lens = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const w = wrap.current;
+    const l = lens.current;
+    if (!w || !l || !fine() || reduced()) return;
+    const xTo = gsap.quickTo(l, "x", { duration: 0.35, ease: "power3.out" });
+    const yTo = gsap.quickTo(l, "y", { duration: 0.35, ease: "power3.out" });
+    let shown = false;
+
+    const move = (e: MouseEvent) => {
+      const r = w.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      if (!shown) {
+        shown = true;
+        gsap.set(l, { x, y });
+        gsap.to(l, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" });
+      }
+      xTo(x);
+      yTo(y);
+      l.style.backgroundPosition = `${(x / r.width) * 100}% ${(y / r.height) * 100}%`;
+    };
+    const enter = () => gsap.to(w, { scale: 0.995, duration: 0.5 });
+    const leave = () => {
+      gsap.to(l, { opacity: 0, scale: 0.85, duration: 0.3 });
+      gsap.to(w, { scale: 1, duration: 0.5 });
+      shown = false;
+    };
+    w.addEventListener("mousemove", move);
+    w.addEventListener("mouseleave", leave);
+    w.addEventListener("mouseenter", enter);
+    return () => {
+      w.removeEventListener("mousemove", move);
+      w.removeEventListener("mouseleave", leave);
+      w.removeEventListener("mouseenter", enter);
+      gsap.killTweensOf([w, l]);
+    };
+  }, []);
+
+  return (
+    <div ref={wrap} className={cn("relative overflow-hidden", className)}>
+      <img src={src} alt={alt} loading="lazy" className={cn("img-tone h-full w-full object-cover", imgClass)} />
+      <div
+        ref={lens}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 z-10 hidden rounded-full border border-white/60 opacity-0 shadow-[0_18px_50px_-12px_rgb(0_0_0/0.6)] lg:block"
+        style={{
+          width: size,
+          height: size,
+          marginLeft: -size / 2,
+          marginTop: -size / 2,
+          backgroundImage: `url(${src})`,
+          backgroundSize: `${zoom * 100}%`,
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+    </div>
+  );
+}
+
+/* ───────── ChapterMark: oversized ghost numeral + hairline, per section ───────── */
+export function ChapterMark({
+  n,
+  label,
+  className,
+  tone = "currentColor",
+}: {
+  n: string;
+  label?: string;
+  className?: string;
+  tone?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || reduced()) return;
+    const t = gsap.fromTo(
+      el.querySelector(".cm-num"),
+      { yPercent: 30, opacity: 0 },
+      {
+        yPercent: -18,
+        opacity: 0.12,
+        ease: "none",
+        scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+      }
+    );
+    return () => {
+      t.scrollTrigger?.kill();
+      t.kill();
+    };
+  }, []);
+  return (
+    <div ref={ref} className={cn("pointer-events-none absolute right-0 top-0 select-none", className)} aria-hidden="true">
+      <span
+        className="cm-num block font-display text-[clamp(6rem,16vw,17rem)] font-[800] leading-none tracking-[-0.05em] opacity-0"
+        style={{ fontStretch: "75%", color: tone }}
+      >
+        {n}
+      </span>
+      {label && <span className="mono absolute right-2 top-2 opacity-40">{label}</span>}
+    </div>
+  );
+}
+
+/* ───────── MarqueeBand: a tilted, scroll-aware ribbon ───────── */
+export function MarqueeBand({
+  words,
+  className,
+  tone = "accent",
+  rotate = -1.2,
+  reverse = false,
+  itemClass = "t-lg !font-semibold",
+}: {
+  words: string[];
+  className?: string;
+  tone?: "accent" | "ink" | "peach";
+  rotate?: number;
+  reverse?: boolean;
+  itemClass?: string;
+}) {
+  const toneCls =
+    tone === "accent"
+      ? "bg-accent text-[var(--accent-ink)]"
+      : tone === "peach"
+        ? "bg-peach text-[var(--ink)]"
+        : "bg-ink text-bg";
+  return (
+    <div className={cn("relative overflow-hidden py-4", className)} aria-hidden="true">
+      <div
+        className={cn("band-fade scale-[1.05] py-3 md:py-4", toneCls)}
+        style={{ transform: `rotate(${rotate}deg) scale(1.05)` }}
+      >
+        <VelocityTicker words={words} itemClass={itemClass} reverse={reverse} />
+      </div>
+    </div>
+  );
+}

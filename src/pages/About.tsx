@@ -1,11 +1,11 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { Btn, Eyebrow, Fade, Heading, MaskImage, SectionHead, Shape } from "../components/ui";
+import { Btn, Eyebrow, Fade, Heading, SectionHead, Shape } from "../components/ui";
 import { CTA } from "../components/CTA";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
 
 import { BRAND } from "../lib/brand";
-import { Tilt } from "../components/fx";
+import { KineticText, LensImage, MarqueeBand, Tilt } from "../components/fx";
 import { useSeo } from "../lib/seo";
 import { cn } from "../utils/cn";
 
@@ -48,9 +48,12 @@ function PageHero() {
           </span>
         </h1>
         <div className="relative mt-12 grid gap-10 md:mt-16 lg:grid-cols-12">
-          <p className="ah-fade t-lg !text-[clamp(1.8rem,3.6vw,3.6rem)] lg:col-span-8">
-            A single tile is a fragment. <span className="serif text-accent">Together, a picture.</span>
-          </p>
+          <div className="ah-fade lg:col-span-8">
+            <p className="t-lg !text-[clamp(1.8rem,3.6vw,3.6rem)]">
+              <KineticText text="One arch holds" /> <span className="serif text-accent">through the night.</span>
+            </p>
+            <p className="mono mt-6 max-w-lg leading-relaxed opacity-60">{BRAND.etymologyLine}</p>
+          </div>
           <div className="ah-fade flex flex-col gap-6 lg:col-span-4">
             <p className="t-lead opacity-80">
               We named the company after the smallest piece of a mosaic because that is how we work: specialist disciplines,
@@ -148,7 +151,13 @@ function Story() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Tilt max={5}>
-              <MaskImage src={img.wall} alt="Rose plaster wall with an arched doorway and a wooden stool" className="aspect-[4/5] rounded-t-full" parallax={8} reveal="up" />
+              <LensImage
+                src={img.wall}
+                alt="Rose plaster wall with an arched doorway and a wooden stool"
+                className="aspect-[4/5] w-full rounded-t-full"
+                zoom={1.9}
+                size={180}
+              />
             </Tilt>
           </div>
         </div>
@@ -336,6 +345,7 @@ export default function About() {
       <Story />
       <Timeline />
       <Values />
+      <MarqueeBand words={["Clarity", "Craft", "Care", "Candour"]} tone="peach" rotate={-1.1} className="py-8" />
       <Facts />
       <CTA title={["Work with", "us."]} kicker="Say hello" />
     </>

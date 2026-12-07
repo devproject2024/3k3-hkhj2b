@@ -7,7 +7,7 @@ import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
-import { Tilt } from "../components/fx";
+import { ChapterMark, LensImage, MarqueeBand, Tilt, WordFade } from "../components/fx";
 
 /* ───────── HERO: split-screen, arch window ───────── */
 function PageHero() {
@@ -55,10 +55,12 @@ function PageHero() {
         <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
           <Tilt max={7}>
             <div className="ph-win relative aspect-[2/3] w-full overflow-hidden rounded-t-full lg:max-h-[78vh] lg:w-auto lg:ml-auto">
-              <img
+              <LensImage
                 src={img.arch}
                 alt="Curved terracotta architecture lit by golden-hour sun"
-                className="img-tone h-full w-full scale-105 object-cover"
+                className="h-full w-full"
+                zoom={2}
+                size={190}
               />
               <span
                 aria-hidden="true"
@@ -139,8 +141,9 @@ function Focus() {
     gsap.fromTo(".focus-copy", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" });
   }, [i]);
   return (
-    <section className="blk-bg2 px-5 py-28 md:px-10 md:py-40" aria-labelledby="focus-title">
-      <div className="mx-auto max-w-[1500px]">
+    <section className="blk-bg2 relative px-5 py-28 md:px-10 md:py-40" aria-labelledby="focus-title">
+      <ChapterMark n="01" label="Focus" className="right-2 top-4 md:right-8" />
+      <div className="relative mx-auto max-w-[1500px]">
         <Eyebrow className="mb-6">What we do</Eyebrow>
         <h2 id="focus-title" className="t-xl mb-16 md:mb-24">
           <Heading as="span" mode="lines" className="block">
@@ -345,11 +348,14 @@ export default function Investment() {
           <MaskImage src={img.shadow} alt="Palm shadows across a peach wall" className="aspect-square md:col-span-3 md:col-start-7 md:-mb-16" parallax={14} reveal="left" />
           <Fade className="md:col-span-3 md:col-start-10" delay={0.2}>
             <p className="mono mb-3 text-accent">Our promise</p>
-            <p className="t-lead">We will always explain what we are doing, why we are doing it and what could go wrong — before capital moves.</p>
+            <WordFade className="t-lead">
+              We will always explain what we are doing, why we are doing it and what could go wrong before capital moves.
+            </WordFade>
           </Fade>
         </div>
       </section>
       <Focus />
+      <MarqueeBand words={["Understand", "Structure", "Deploy", "Steward"]} tone="accent" rotate={-1} className="py-8" />
       <Process />
       <section className="px-5 pb-24 md:px-10">
         <div className="mx-auto max-w-[1500px] border-t hairline pt-8">

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { Btn, Eyebrow, Heading, Marquee, ScrollWords, Shape, ThemedImage } from "../ui";
-import { Tilt } from "../fx";
+import { Btn, Eyebrow, Heading, ScrollWords, Shape, ThemedImage } from "../ui";
+import { KineticText, MarqueeBand, Tilt } from "../fx";
 import { TLink } from "../Transition";
 import { ArrowUpRight } from "lucide-react";
 import { fine, gsap, lenis, useGsap, whenReady } from "../../lib/motion";
@@ -159,15 +159,12 @@ export function Hero() {
 /* ──────────────── TICKER ──────────────── */
 export function Ticker() {
   return (
-    <div className="relative z-10 overflow-hidden py-5">
-      <section className="blk-accent band-fade -rotate-[1.2deg] scale-[1.04] py-3 md:py-5" aria-label="Disciplines">
-        <Marquee
-          items={["Investment", "Trading", "Financial services", "Software development", "Technology solutions"]}
-          itemClass="t-lg !font-semibold"
-          sepClass="text-current opacity-50"
-          speed={45}
-        />
-      </section>
+    <div className="relative z-10" aria-label="Disciplines">
+      <MarqueeBand
+        words={["Investment", "Trading", "Financial services", "Software development", "Technology solutions"]}
+        rotate={-1.2}
+        className="py-4"
+      />
     </div>
   );
 }
@@ -201,7 +198,10 @@ export function Manifesto() {
             </Btn>
             <span className="mono max-w-xs opacity-60">The name: an arch (arcus) that holds through the night (nox).</span>
           </div>
-          <div className="mt-16 grid gap-6 border-t pt-8 hairline sm:grid-cols-3">
+          <p className="mt-10 font-display text-[clamp(1.4rem,2.6vw,2.2rem)] font-[600] tracking-[-0.03em]">
+            <KineticText text="One company of specialists." className="text-accent" />
+          </p>
+          <div className="mt-10 grid gap-6 border-t pt-8 hairline sm:grid-cols-3">
             {[
               ["Four", "disciplines, one standard"],
               ["One", "written risk framework"],
