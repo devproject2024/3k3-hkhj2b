@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Btn, Eyebrow, Heading, Marquee, ScrollWords, Shape, ThemedImage } from "../ui";
+import { Tilt } from "../fx";
 import { TLink } from "../Transition";
 import { ArrowUpRight } from "lucide-react";
 import { fine, gsap, lenis, useGsap, whenReady } from "../../lib/motion";
@@ -22,6 +23,9 @@ export function Hero() {
     gsap.to(".h-l2", { xPercent: 9, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
     gsap.to(".h-l3", { xPercent: -4, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
     gsap.to(".h-imgwrap", { yPercent: 14, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
+
+    // ribbon that slides with scroll
+    gsap.to(".hero-ribbon", { xPercent: -18, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
 
     // mouse-reactive depth layers
     let cleanMouse = () => {};
@@ -78,7 +82,7 @@ export function Hero() {
         <div className="relative mt-6 flex flex-1 flex-col md:mt-10 md:block">
           {/* art-directed visual: arch window */}
           <div className="h-imgwrap relative z-0 order-2 ml-auto mt-8 w-[58vw] max-w-[24rem] md:absolute md:right-[2vw] md:top-[-2%] md:mt-0 md:w-[26vw] md:max-w-none">
-            <div data-depth="30" className="relative">
+            <Tilt max={6} className="relative">
               <ThemedImage
                 light={img.heroLight}
                 dark={img.heroDark}
@@ -87,7 +91,7 @@ export function Hero() {
               />
               <Shape k="circle" className="h-shape absolute -left-6 top-[18%] h-16 w-16 bg-accent md:-left-10 md:h-24 md:w-24" />
               <Shape k="quarter" className="h-shape absolute -right-3 bottom-[10%] h-14 w-14 bg-amber md:-right-8 md:h-24 md:w-24" />
-              <div className="h-badge absolute -bottom-8 -left-10 hidden md:block" data-depth="-40">
+              <div className="h-badge absolute -bottom-8 -left-10 hidden md:block md:block" data-depth="-40">
                 <svg viewBox="0 0 120 120" className="h-36 w-36 animate-[spin-slow_22s_linear_infinite]" aria-hidden="true">
                   <defs>
                     <path id="badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
@@ -101,7 +105,7 @@ export function Hero() {
                   <ArrowUpRight className="rotate-[135deg] text-accent" size={30} strokeWidth={2.2} />
                 </span>
               </div>
-            </div>
+            </Tilt>
           </div>
 
           <h1 id="hero-title" className="t-mega relative z-10 pt-2 md:pt-4">
@@ -156,7 +160,7 @@ export function Hero() {
 export function Ticker() {
   return (
     <div className="relative z-10 overflow-hidden py-5">
-      <section className="blk-accent -rotate-[1.2deg] scale-[1.04] py-3 md:py-5" aria-label="Disciplines">
+      <section className="blk-accent band-fade -rotate-[1.2deg] scale-[1.04] py-3 md:py-5" aria-label="Disciplines">
         <Marquee
           items={["Investment", "Trading", "Financial services", "Software development", "Technology solutions"]}
           itemClass="t-lg !font-semibold"
@@ -174,7 +178,7 @@ export function Manifesto() {
     <section className="relative px-5 py-28 md:px-10 md:py-48" aria-labelledby="manifesto-title">
       <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-12">
         <div className="lg:col-span-2">
-          <Eyebrow>Who we are</Eyebrow>
+          <Eyebrow scramble>Who we are</Eyebrow>
         </div>
         <div className="lg:col-span-10">
           <h2 id="manifesto-title" className="sr-only">
@@ -196,6 +200,18 @@ export function Manifesto() {
               About Arquenox
             </Btn>
             <span className="mono max-w-xs opacity-60">The name: an arch (arcus) that holds through the night (nox).</span>
+          </div>
+          <div className="mt-16 grid gap-6 border-t pt-8 hairline sm:grid-cols-3">
+            {[
+              ["Four", "disciplines, one standard"],
+              ["One", "written risk framework"],
+              ["Zero", "verbal-only mandates"],
+            ].map(([n, d]) => (
+              <div key={d} className="group">
+                <p className="t-md !text-[clamp(1.5rem,2.6vw,2.2rem)] transition-colors duration-500 group-hover:text-accent">{n}</p>
+                <p className="mono mt-2 opacity-60">{d}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -278,6 +294,9 @@ export function Disciplines() {
     <section id="disciplines" ref={scope} className="relative px-5 pb-28 pt-10 md:px-10 md:pb-44" aria-labelledby="disc-title">
       <div className="mx-auto max-w-[1500px]">
         <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
+          <Eyebrow className="mb-6" scramble>
+            Index — five disciplines
+          </Eyebrow>
           <h2 id="disc-title" className="t-xl">
             <Heading as="span" mode="lines" className="block">
               Five disciplines.
@@ -325,7 +344,7 @@ export function Disciplines() {
       {/* floating preview (desktop pointer only) */}
       <div
         ref={preview}
-        className="pointer-events-none fixed left-0 top-0 z-[60] hidden h-[26rem] w-[19rem] overflow-hidden rounded-t-full lg:block"
+        className="pointer-events-none fixed left-0 top-0 z-[60] hidden h-[26rem] w-[19rem] overflow-hidden rounded-t-full shadow-[0_40px_90px_-40px_rgb(0_0_0/0.6)] ring-1 ring-white/10 lg:block"
         aria-hidden="true"
         style={{ visibility: "hidden" }}
       >

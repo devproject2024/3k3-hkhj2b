@@ -7,6 +7,7 @@ import { Cursor, ScrollProgress } from "./components/Cursor";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { CookieNotice } from "./components/CookieNotice";
+import { AutoReveal, ClickRipple, PointerGlow } from "./components/fx";
 import { PAGE_MAP, PAGES } from "./lib/routes";
 import NotFound from "./pages/NotFound";
 import { useSeo } from "./lib/seo";
@@ -50,6 +51,9 @@ function Shell() {
       >
         Skip to content
       </a>
+      <PointerGlow />
+      <ClickRipple />
+      <AutoReveal routeKey={pathname} />
       <Cursor />
       <ScrollProgress routeKey={pathname} />
       <Nav />

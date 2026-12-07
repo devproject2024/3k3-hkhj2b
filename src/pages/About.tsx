@@ -198,7 +198,7 @@ function Timeline() {
           accent="practice at a time."
           aside={<p className="t-lead opacity-80">[ Dates to be confirmed — replace with the real milestones before launch. ]</p>}
         />
-        <ol className="border-b hairline">
+        <ol className="border-b hairline" data-stagger="26">
           {timeline.map((t, i) => (
             <li key={t.y} className="group grid gap-4 border-t py-8 hairline md:grid-cols-12 md:items-baseline md:gap-8">
               <span className="mono text-accent md:col-span-2">{t.y}</span>

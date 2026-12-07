@@ -3,6 +3,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { cn } from "../utils/cn";
 import { fine, gsap, reduced, scrollToId, ScrollTrigger, useFadeUp, useReveal } from "../lib/motion";
 import { TLink } from "./Transition";
+import { Counter, DrawLine, Scramble, Stagger } from "./fx";
 
 /* ───────── Logo: four tiles — quarter, arch, sphere, quarter ───────── */
 export function Logo({ size = 36, mono = false }: { size?: number; mono?: boolean }) {
@@ -179,11 +180,23 @@ export function TextLink({
 }
 
 /* ───────── Eyebrow label ───────── */
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+export function Eyebrow({
+  children,
+  className,
+  scramble = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  scramble?: boolean;
+}) {
   return (
     <p className={cn("mono flex items-center gap-3", className)}>
-      <span className="inline-block h-[7px] w-[7px] rounded-full bg-accent" aria-hidden="true" />
-      {children}
+      <span className="relative inline-flex h-[7px] w-[7px]" aria-hidden="true">
+        <span className="absolute inset-0 rounded-full bg-accent" />
+        <span className="absolute inset-0 animate-[ping-slow_3.4s_cubic-bezier(0,0,.2,1)_infinite] rounded-full bg-accent" />
+      </span>
+      {typeof children === "string" && scramble ? <Scramble text={children} /> : children}
+      <style>{`@keyframes ping-slow{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.6);opacity:0}}`}</style>
     </p>
   );
 }
@@ -295,7 +308,7 @@ export function MaskImage({
     return () => ctx.revert();
   }, [reveal, parallax]);
   return (
-    <div ref={wrap} className={cn("relative overflow-hidden", className)}>
+    <div ref={wrap} className={cn("frame-zoom group relative overflow-hidden", className)}>
       <div ref={inner} className="absolute inset-0 overflow-hidden" style={{ borderRadius: "inherit" }}>
         <div className="mi-par absolute left-0 right-0" style={{ top: `-${parallax}%`, bottom: `-${parallax}%` }}>
           <img
@@ -577,7 +590,11 @@ export function SectionHead({
       )}
     >
       <div className={aside ? "lg:col-span-8" : "lg:col-span-12"}>
-        {eyebrow && <Eyebrow className="mb-6">{eyebrow}</Eyebrow>}
+        {eyebrow && (
+          <Eyebrow className="mb-6" scramble={typeof eyebrow === "string"}>
+            {eyebrow}
+          </Eyebrow>
+        )}
         <h2 id={id} className={size === "xl" ? "t-xl" : "t-lg"}>
           <Heading as="span" mode="lines" className="block">
             {title}
@@ -588,6 +605,7 @@ export function SectionHead({
             </Heading>
           )}
         </h2>
+        <DrawLine className="mt-8 max-w-[8rem] !bg-accent" delay={0.2} />
       </div>
       {aside && <div className="flex flex-col justify-end gap-4 lg:col-span-4">{aside}</div>}
     </div>
@@ -605,18 +623,36 @@ export function Stats({
   tone?: "default" | "invert";
 }) {
   return (
-    <dl className={cn("grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4", className)}>
+    <Stagger
+      as="dl"
+      className={cn("grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4", className)}
+      stagger={0.08}
+      y={26}
+    >
       {items.map((s) => (
-        <div key={s.label} className={cn("border-t pt-4", tone === "invert" ? "border-current/25" : "hairline")}>
+        <div
+          key={s.label}
+          className={cn(
+            "group relative border-t pt-4 transition-colors duration-500",
+            tone === "invert" ? "border-current/25" : "hairline",
+            "hover:border-accent"
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-accent transition-transform duration-700 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:scale-x-100"
+          />
           <dt className="sr-only">{s.label}</dt>
           <dd>
-            <span className="t-md block !text-[clamp(1.9rem,4vw,3.4rem)] !leading-[1]">{s.n}</span>
+            <span className="t-md block !text-[clamp(1.9rem,4vw,3.4rem)] !leading-[1] transition-transform duration-500 [transition-timing-function:cubic-bezier(.3,1.3,.4,1)] group-hover:-translate-y-0.5">
+              <Counter value={s.n} />
+            </span>
             <span className="mono mt-2 block opacity-70">{s.label}</span>
             {s.sub && <span className="mt-1 block text-[0.9rem] leading-snug opacity-60">{s.sub}</span>}
           </dd>
         </div>
       ))}
-    </dl>
+    </Stagger>
   );
 }
 
@@ -635,13 +671,25 @@ export function RuleList({
   return (
     <ul className={cn("border-b hairline", className)}>
       {items.map((it, i) => (
-        <li key={i} className="mono flex items-center gap-3 border-t py-3.5 hairline">
+        <li
+          key={i}
+          className="group/row mono flex items-center gap-3 border-t py-3.5 hairline transition-colors duration-300 hover:border-accent/50"
+        >
           {numbered ? (
-            <span className="w-6 shrink-0 opacity-60">{String(i + 1).padStart(2, "0")}</span>
+            <span className="w-6 shrink-0 opacity-60 transition-all duration-500 group-hover/row:translate-x-1 group-hover/row:text-accent group-hover/row:opacity-100">
+              {String(i + 1).padStart(2, "0")}
+            </span>
           ) : (
-            <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", dot === "accent" ? "bg-accent" : "bg-current")} />
+            <span
+              className={cn(
+                "h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-500 group-hover/row:h-1.5 group-hover/row:w-4",
+                dot === "accent" ? "bg-accent" : "bg-current"
+              )}
+            />
           )}
-          <span className="normal-case tracking-normal">{it}</span>
+          <span className="normal-case tracking-normal transition-transform duration-500 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover/row:translate-x-1.5">
+            {it}
+          </span>
         </li>
       ))}
     </ul>

@@ -182,7 +182,7 @@ export default function Faq() {
             <h2 id="faq-list-title" className="sr-only">
               Answers
             </h2>
-            <div className="space-y-10">
+            <div className="space-y-10" data-stagger="30">
               {(group === "All" ? groups : [group as Group]).map((g) => {
                 const items = shown.filter((f) => f.g === g);
                 if (!items.length) return null;

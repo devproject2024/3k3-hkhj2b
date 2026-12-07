@@ -82,11 +82,11 @@ export default function Security() {
             accent="actually do."
             aside={<p className="t-lead opacity-80">No certification badges we have not earned. If a claim here is wrong, tell us and we will correct it.</p>}
           />
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-stagger="45">
             {pillars.map((p) => {
               const Icon = p.icon;
               return (
-                <article key={p.t} className="group relative overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline transition-colors duration-500 hover:border-accent/60">
+                <article key={p.t} className="lift group relative overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline">
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-[var(--accent-ink)]">
                     <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
                   </span>

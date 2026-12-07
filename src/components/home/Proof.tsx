@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Btn, Eyebrow, Fade, Heading } from "../ui";
+
 import { img } from "../../assets";
 import { cn } from "../../utils/cn";
 
@@ -56,7 +57,9 @@ export function Work({ heading = true }: { heading?: boolean }) {
         {heading && (
           <div className="mb-14 grid gap-8 md:mb-20 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <Eyebrow className="mb-6">Selected work</Eyebrow>
+              <Eyebrow className="mb-6" scramble>
+                Selected work
+              </Eyebrow>
               <h2 id="work-title" className="t-xl">
                 <Heading as="span" mode="lines" className="block">
                   Work we are
@@ -102,8 +105,16 @@ export function Work({ heading = true }: { heading?: boolean }) {
                   alt={w.alt}
                   loading="lazy"
                   className={cn(
-                    "img-tone absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] [transition-timing-function:cubic-bezier(.2,.8,.2,1)]",
-                    on ? "scale-100" : "scale-[1.25]"
+                    "img-tone absolute inset-0 h-[118%] w-full object-cover transition-transform duration-[1600ms] [transition-timing-function:cubic-bezier(.2,.8,.2,1)]",
+                    on ? "scale-100" : "scale-[1.3]"
+                  )}
+                  style={{ top: "-9%" }}
+                />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transition-opacity duration-700",
+                    on ? "opacity-100" : "opacity-0"
                   )}
                 />
                 <div
@@ -198,7 +209,9 @@ export function Why() {
       <div className="mx-auto grid max-w-[1500px] gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <Eyebrow className="mb-6">Why work with us</Eyebrow>
+            <Eyebrow className="mb-6" scramble>
+              Why work with us
+            </Eyebrow>
             <h2 id="why-title" className="t-xl">
               <Heading as="span" mode="lines" className="block">
                 Why
@@ -221,7 +234,11 @@ export function Why() {
           {reasons.map((r, i) => {
             const on = open === i;
             return (
-              <li key={r.t} className="border-t hairline">
+              <li
+                key={r.t}
+                className="group/why relative border-t hairline"
+                onMouseEnter={() => setOpen(i)}
+              >
                 <h3>
                   <button
                     type="button"
@@ -249,6 +266,13 @@ export function Why() {
                     </span>
                   </button>
                 </h3>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute left-0 top-0 h-full w-[2px] origin-top bg-accent transition-transform duration-500 [transition-timing-function:cubic-bezier(.7,0,.2,1)]",
+                    on ? "scale-y-100" : "scale-y-0"
+                  )}
+                />
                 <div
                   id={`why-${i}`}
                   role="region"

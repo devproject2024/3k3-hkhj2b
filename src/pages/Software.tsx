@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Btn, CornerArc, Eyebrow, Fade, Heading, MaskImage, Marquee, RuleList, SectionHead, Shape } from "../components/ui";
 import { Dial } from "../components/brand/Dial";
+
 import { Compass, Code2, Database, Layers, Wrench } from "lucide-react";
 import { CTA } from "../components/CTA";
 import { fine, gsap, lenis, reduced, ScrollTrigger, useGsap, whenReady } from "../lib/motion";
@@ -189,7 +190,7 @@ function Capabilities() {
             </p>
           }
         />
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="grid gap-4 lg:grid-cols-12" data-stagger="46">
           {caps.map((c, i) => {
             const Icon = c.icon;
             return (
@@ -197,7 +198,7 @@ function Capabilities() {
                 key={c.t}
                 tabIndex={0}
                 className={cn(
-                  "card-spin group relative flex flex-col justify-between overflow-hidden rounded-[1.6rem] p-7 outline-none transition-[transform,box-shadow] duration-500 [transition-timing-function:cubic-bezier(.3,1.4,.5,1)] hover:-translate-y-1.5 focus-visible:-translate-y-1.5 md:p-10",
+                  "card-spin lift group relative flex flex-col justify-between overflow-hidden rounded-[1.6rem] p-7 outline-none md:p-10",
                   c.cls
                 )}
               >
@@ -443,9 +444,9 @@ function Work() {
             </p>
           }
         />
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3" data-stagger="40">
           {projects.map((p) => (
-            <article key={p.n} className="card-spin group relative flex flex-col justify-between overflow-hidden rounded-[1.4rem] border bg-bg p-7 hairline">
+            <article key={p.n} className="card-spin lift group relative flex flex-col justify-between overflow-hidden rounded-[1.4rem] border bg-bg p-7 hairline">
               <div className="flex items-start justify-between">
                 <span className="mono opacity-55">{p.n}</span>
                 <Dial progress={p.load} className="h-12 w-12 text-[var(--ink)] transition-transform duration-[1100ms] [transition-timing-function:cubic-bezier(.65,0,.2,1)] group-hover:rotate-45" />
@@ -503,9 +504,9 @@ function Craft() {
           </p>
           <ul className="mt-8 grid max-w-lg gap-x-8 sm:grid-cols-2">
             {["Accessible by default", "Performance budgets", "Readable, documented code", "Security considered early"].map((x) => (
-              <li key={x} className="mono flex items-center gap-3 border-t py-3.5 hairline">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                {x}
+              <li key={x} className="group/c mono flex items-center gap-3 border-t py-3.5 hairline transition-colors hover:border-accent/60">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent transition-all duration-500 group-hover/c:w-4" />
+                <span className="transition-transform duration-500 group-hover/c:translate-x-1">{x}</span>
               </li>
             ))}
           </ul>

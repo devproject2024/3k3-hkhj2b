@@ -192,7 +192,7 @@ export default function Journal() {
 
           <div className="mt-14">
             <h2 className="sr-only">All entries</h2>
-            <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3" data-stagger="46">
               {rest.map((e) => (
                 <article key={e.n} className="group flex flex-col">
                   {e.image && (

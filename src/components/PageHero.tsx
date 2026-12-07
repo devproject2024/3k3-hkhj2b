@@ -1,5 +1,6 @@
 import type { ReactNode, RefObject } from "react";
 import { Eyebrow, Heading, Shape, type ShapeKind } from "./ui";
+import { DrawLine, Parallax, Tilt } from "./fx";
 import { gsap, useGsap, whenReady } from "../lib/motion";
 import { cn } from "../utils/cn";
 import { img } from "../assets";
@@ -49,6 +50,15 @@ export function PageHero({
       ease: "none",
       scrollTrigger: { trigger: scope.current, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
     });
+    // the headline drifts up slightly faster than the page — a parallax on type
+    gsap.to(".ih-drift", {
+      yPercent: -14,
+      opacity: 0.35,
+      ease: "none",
+      scrollTrigger: { trigger: scope.current, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+    });
+    // slow rotation of the decorative asterisks
+    gsap.to(".ih-spin", { rotate: 360, duration: 40, repeat: -1, ease: "none" });
     return off;
   });
 
@@ -64,14 +74,19 @@ export function PageHero({
       {tone === "plain" && <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />}
       <div className="relative mx-auto max-w-[1500px]">
         <div className="ih-fade flex flex-wrap items-center justify-between gap-4">
-          <Eyebrow>
+          <Eyebrow scramble>
             {n ? `${n} — ` : ""}
             {eyebrow}
           </Eyebrow>
-          {meta && <div className="mono hidden opacity-60 md:block">{meta}</div>}
+          {meta && (
+            <div className="mono hidden items-center gap-3 opacity-60 md:flex">
+              <span className="ih-spin inline-block text-accent">✳</span>
+              {meta}
+            </div>
+          )}
         </div>
 
-        <h1 id="page-title" className={cn("mt-8 md:mt-12", titleClass ?? "t-xl")}>
+        <h1 id="page-title" className={cn("ih-drift mt-8 md:mt-12", titleClass ?? "t-xl")}>
           <Heading as="span" mode="chars" scroll={false} className="block">
             {title}
           </Heading>
@@ -82,7 +97,8 @@ export function PageHero({
           )}
         </h1>
 
-        <div className="mt-10 grid items-end gap-10 lg:grid-cols-12">
+        <DrawLine className="mt-10 !bg-accent/60" />
+        <div className="mt-8 grid items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             {lead && <p className="t-lead max-w-xl opacity-85">{lead}</p>}
             {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
@@ -92,9 +108,11 @@ export function PageHero({
             <div className="relative hidden lg:col-span-5 lg:col-start-8 lg:block" aria-hidden="true">
               <div className="relative mx-auto aspect-[5/4] w-full max-w-md">
                 {image ? (
-                  <div className="ih-shape absolute inset-0 overflow-hidden rounded-t-full">
-                    <img src={img[image]} alt="" className="img-tone h-full w-full object-cover" />
-                  </div>
+                  <Tilt max={8} className="absolute inset-0">
+                    <Parallax className="h-full w-full overflow-hidden rounded-t-full" speed={0.1}>
+                      <img src={img[image]} alt="" className="img-tone h-full w-full scale-110 object-cover" />
+                    </Parallax>
+                  </Tilt>
                 ) : (
                   <div className="absolute inset-0 grid place-items-center">
                     <Shape

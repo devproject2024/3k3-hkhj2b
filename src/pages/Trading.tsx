@@ -104,9 +104,9 @@ function Book() {
             </p>
           }
         />
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2" data-stagger="40">
           {books.map((b, i) => (
-            <article key={b.t} className="group relative overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline transition-colors duration-500 hover:border-accent/60 md:p-9">
+            <article key={b.t} className="lift group relative overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline md:p-9">
               <div className="flex items-start justify-between gap-4">
                 <span className="mono opacity-55">0{i + 1}</span>
                 <span className="mono rounded-md border border-line px-2 py-1 opacity-70">{b.risk} risk</span>
@@ -243,9 +243,9 @@ function Disciplines() {
           accent="actually runs."
           aside={<p className="t-lead opacity-80">Repeatable steps, in the same order, every session. The order is the edge.</p>}
         />
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-stagger="55">
           {disciplines.map((d, i) => (
-            <article key={d.n} className="group relative flex flex-col overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline">
+            <article key={d.n} className="lift group relative flex flex-col overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline">
               <div className="flex items-center justify-between">
                 <span className="font-display text-[3rem] font-[800] leading-none tracking-[-0.05em] text-accent opacity-30" style={{ fontStretch: "78%" }}>
                   {d.n}
@@ -315,9 +315,9 @@ function Session() {
           accent="movements."
           aside={<p className="t-lead opacity-80">The same shape every day. Repeatability is what makes the exceptions visible.</p>}
         />
-        <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-stagger="55">
           {moves.map((m, i) => (
-            <li key={m.t} className="relative overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline">
+            <li key={m.t} className="lift relative overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline">
               <div className="flex items-center gap-3">
                 <span className="mono text-accent">0{i + 1}</span>
                 <span className="h-px flex-1 bg-line" />

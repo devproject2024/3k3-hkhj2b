@@ -357,9 +357,9 @@ export default function Careers() {
       <section className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="process-title">
         <div className="mx-auto max-w-[1500px]">
           <SectionHead id="process-title" eyebrow="Hiring" title="Four steps," accent="no games." />
-          <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-stagger="55">
             {process.map((p) => (
-              <li key={p.n} className="relative overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline">
+              <li key={p.n} className="lift relative overflow-hidden rounded-[1.4rem] border bg-surface p-7 hairline">
                 <span className="mono text-accent">{p.n}</span>
                 <h3 className="t-md mt-4 !text-[1.45rem]">{p.t}</h3>
                 <p className="mt-3 text-[0.98rem] leading-relaxed opacity-75">{p.d}</p>

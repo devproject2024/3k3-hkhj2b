@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Btn, Eyebrow, Heading, Shape } from "../ui";
 import { Dial } from "../brand/Dial";
+
 import { gsap, reduced, ScrollTrigger } from "../../lib/motion";
 import { img } from "../../assets";
 import { cn } from "../../utils/cn";
@@ -107,7 +108,7 @@ export function Chapters() {
               >
                 {c.n}
               </span>
-              <Eyebrow className="ch-in relative">
+              <Eyebrow className="ch-in relative" scramble>
                 Chapter {c.n} — {c.kicker}
               </Eyebrow>
               <h2 className="t-xl ch-in relative mt-6 !text-[clamp(2.6rem,6.6vw,7rem)]">
@@ -118,9 +119,16 @@ export function Chapters() {
               <p className="ch-in t-lead relative mt-7 max-w-xl opacity-85">{c.body}</p>
               <ul className="ch-in relative mt-8 grid max-w-2xl gap-x-8 sm:grid-cols-2">
                 {c.list.map((l, j) => (
-                  <li key={l} className="mono flex items-center gap-3 border-t hairline py-3.5">
-                    <span className="opacity-60">0{j + 1}</span>
-                    {l}
+                  <li
+                    key={l}
+                    className="group/ch mono flex items-center gap-3 border-t py-3.5 hairline transition-colors duration-300 hover:border-accent/60"
+                  >
+                    <span className="opacity-60 transition-all duration-500 group-hover/ch:translate-x-1 group-hover/ch:text-accent group-hover/ch:opacity-100">
+                      0{j + 1}
+                    </span>
+                    <span className="transition-transform duration-500 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover/ch:translate-x-1">
+                      {l}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -151,6 +159,10 @@ export function Chapters() {
                 />
               </div>
               <Shape k="circle" className="absolute -bottom-5 -left-4 h-20 w-20 bg-[var(--bg)] mix-blend-normal md:h-28 md:w-28" />
+              <span
+                aria-hidden="true"
+                className="absolute -right-6 -top-6 hidden h-24 w-24 animate-[spin-slow_26s_linear_infinite] rounded-full border border-dashed border-current opacity-25 lg:block"
+              />
             </div>
           </div>
         </article>
@@ -260,98 +272,291 @@ function Figure({ fig }: { fig: Fig }) {
 
 export function Philosophy() {
   const scope = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
 
   useLayoutEffect(() => {
     if (reduced()) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".principle").forEach((row) => {
-        const fig = row.querySelector(".principle-fig");
-        const num = row.querySelector(".principle-num");
-        const copy = row.querySelectorAll(".principle-line");
+    const mm = gsap.matchMedia();
+
+    /* ── Desktop: the original pinned horizontal journey, done properly ──
+       One scrub drives the whole thing: the track translates by exactly its
+       overflow, the progress bar reads the same value, and each panel's figure
+       is triggered with containerAnimation so it animates in as it slides into
+       view. Because every figure is laid out inside its own bounded box, the
+       shapes can never collide with the copy the way they used to. */
+    mm.add("(min-width: 1024px)", () => {
+      const t = track.current!;
+      const dist = () => t.scrollWidth - window.innerWidth;
+      const tween = gsap.to(t, {
+        x: () => -dist(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: scope.current,
+          start: "top top",
+          end: () => "+=" + dist(),
+          pin: true,
+          scrub: 0.8,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            gsap.set(bar.current, { scaleX: self.progress });
+            const i = Math.min(principles.length, Math.round(self.progress * principles.length));
+            setActive(i);
+          },
+        },
+      });
+
+      // ghost wordmark drifts at a different rate
+      gsap.to(".phil-bg", {
+        x: () => -dist() * 0.34,
+        ease: "none",
+        scrollTrigger: {
+          trigger: scope.current,
+          start: "top top",
+          end: () => "+=" + dist(),
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      gsap.utils.toArray<HTMLElement>(".phil-panel").forEach((p) => {
         gsap.fromTo(
-          fig,
-          { yPercent: 12, opacity: 0, scale: 0.94 },
+          p.querySelector(".phil-fig"),
+          { rotate: -8, scale: 0.86, opacity: 0.2 },
           {
-            yPercent: 0,
-            opacity: 1,
+            rotate: 0,
             scale: 1,
-            duration: 1.2,
-            ease: "expo.out",
-            scrollTrigger: { trigger: row, start: "top 82%", once: true, invalidateOnRefresh: true },
-          }
-        );
-        gsap.fromTo(
-          num,
-          { xPercent: -12, opacity: 0 },
-          {
-            xPercent: 0,
             opacity: 1,
-            duration: 1.1,
-            ease: "expo.out",
-            scrollTrigger: { trigger: row, start: "top 85%", once: true, invalidateOnRefresh: true },
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: p,
+              containerAnimation: tween,
+              start: "left 92%",
+              end: "left 40%",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
           }
         );
         gsap.fromTo(
-          copy,
-          { y: 24, opacity: 0 },
+          p.querySelectorAll(".phil-in"),
+          { y: 60, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 1,
-            ease: "expo.out",
             stagger: 0.1,
-            scrollTrigger: { trigger: row, start: "top 80%", once: true, invalidateOnRefresh: true },
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: p,
+              containerAnimation: tween,
+              start: "left 85%",
+              once: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+        gsap.fromTo(
+          p.querySelector(".phil-num"),
+          { yPercent: 20 },
+          {
+            yPercent: -20,
+            ease: "none",
+            scrollTrigger: {
+              trigger: p,
+              containerAnimation: tween,
+              start: "left right",
+              end: "right left",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
           }
         );
       });
-    }, scope);
-    return () => ctx.revert();
+
+      return () => {
+        setActive(0);
+      };
+    });
+
+    /* ── Mobile / tablet: reveal each principle as it arrives ── */
+    mm.add("(max-width: 1023px)", () => {
+      gsap.utils.toArray<HTMLElement>(".principle").forEach((row) => {
+        gsap.fromTo(
+          row.querySelector(".principle-fig"),
+          { y: 40, opacity: 0, scale: 0.95 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 1.1,
+            ease: "expo.out",
+            scrollTrigger: { trigger: row, start: "top 84%", once: true, invalidateOnRefresh: true },
+          }
+        );
+        gsap.fromTo(
+          row.querySelectorAll(".principle-line"),
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            stagger: 0.09,
+            ease: "expo.out",
+            scrollTrigger: { trigger: row, start: "top 86%", once: true, invalidateOnRefresh: true },
+          }
+        );
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
-    <section ref={scope} className="blk-bg2 relative overflow-hidden px-5 py-28 md:px-10 md:py-40" aria-labelledby="phil-title">
-      <div className="mx-auto max-w-[1500px]">
-        <div className="mb-16 grid gap-8 md:mb-24 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <Eyebrow className="mb-6">Our approach</Eyebrow>
-            <h2 id="phil-title" className="t-xl">
-              <Heading as="span" mode="lines" className="block">
-                How we think
-              </Heading>
-              <Heading as="span" mode="lines" delay={0.12} className="serif block text-accent">
-                before we act.
-              </Heading>
-            </h2>
-          </div>
-          <p className="t-lead opacity-80 lg:col-span-4">
+    <section
+      ref={scope}
+      className="blk-bg2 relative overflow-hidden lg:h-screen lg:overflow-hidden"
+      aria-labelledby="phil-title"
+    >
+      {/* ghost type behind the journey */}
+      <div
+        className="phil-bg pointer-events-none absolute left-0 top-[46%] hidden select-none whitespace-nowrap font-display text-[24vw] font-[800] leading-none opacity-[0.045] lg:block"
+        style={{ fontStretch: "75%" }}
+        aria-hidden="true"
+      >
+        Clarity — Craft — Risk — Horizons
+      </div>
+
+      {/* ───────── desktop: horizontal pinned track ───────── */}
+      <div ref={track} className="hidden will-change-transform lg:flex lg:h-full lg:w-max">
+        {/* intro panel */}
+        <div className="flex h-full w-[52vw] flex-col justify-center px-10 xl:px-16">
+          <Eyebrow scramble>Our approach</Eyebrow>
+          <h2 id="phil-title" className="t-xl mt-6">
+            <Heading as="span" mode="lines" className="block">
+              How we think
+            </Heading>
+            <Heading as="span" mode="lines" delay={0.12} className="serif block text-accent">
+              before we act.
+            </Heading>
+          </h2>
+          <p className="t-lead mt-8 max-w-md opacity-80">
             Four principles shape every mandate, trade and product we take on. They are simple to state and hard to follow —
             which is the point.
           </p>
+          <p className="mono mt-10 flex items-center gap-3 opacity-60">
+            Keep scrolling
+            <span className="relative block h-px w-16 overflow-hidden bg-line">
+              <span className="absolute inset-y-0 left-0 w-6 animate-[phil-slide_2.2s_cubic-bezier(.7,0,.2,1)_infinite] bg-accent" />
+            </span>
+          </p>
+          <style>{`@keyframes phil-slide{0%{transform:translateX(-120%)}100%{transform:translateX(340%)}}`}</style>
         </div>
 
-        <ol className="border-b hairline">
+        {principles.map((p, i) => (
+          <article
+            key={p.n}
+            className="phil-panel relative flex h-full w-[74vw] items-center border-l hairline xl:w-[68vw]"
+          >
+            <div className="grid w-full grid-cols-12 items-center gap-8 px-12 xl:px-16">
+              <div className="col-span-5">
+                <div className="phil-num flex items-baseline gap-4">
+                  <span
+                    className="font-display text-[clamp(4rem,9vw,9rem)] font-[800] leading-[0.8] tracking-[-0.05em] text-accent"
+                    style={{ fontStretch: "78%" }}
+                  >
+                    {p.n}
+                  </span>
+                  <span className="mono max-w-[8rem] leading-relaxed opacity-50">{p.note}</span>
+                </div>
+                <h3 className="phil-in t-lg mt-8 !text-[clamp(1.9rem,3.4vw,3.4rem)] balance">{p.title}</h3>
+                <p className="phil-in t-lead mt-5 max-w-md opacity-80">{p.body}</p>
+                <div className="phil-in mt-8 flex items-center gap-3">
+                  <span className="mono opacity-50">
+                    0{i + 1} / 04
+                  </span>
+                  <span className="h-px flex-1 bg-line" />
+                </div>
+              </div>
+              <div className="col-span-6 col-start-7">
+                <div className="phil-fig sweep relative aspect-[4/3] w-full overflow-hidden rounded-[1.6rem] border bg-bg/60 p-0.5 hairline">
+                  <div className="hatch absolute inset-0 opacity-30" aria-hidden="true" />
+                  <div className="relative h-full w-full p-4">
+                    <Figure fig={p.fig} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+
+        <div className="flex h-full w-[26vw] flex-col justify-center px-16">
+          <p className="t-md max-w-xs opacity-80">
+            That is the whole method. Everything else is craft.
+          </p>
+          <div className="mt-8">
+            <Btn to="/about" variant="outline">
+              Read our story
+            </Btn>
+          </div>
+        </div>
+      </div>
+
+      {/* ───────── mobile: stacked ───────── */}
+      <div className="px-5 py-28 md:px-10 lg:hidden">
+        <Eyebrow className="mb-6" scramble>
+          Our approach
+        </Eyebrow>
+        <h2 id="phil-title-m" className="t-xl">
+          <Heading as="span" mode="lines" className="block">
+            How we think
+          </Heading>
+          <Heading as="span" mode="lines" delay={0.12} className="serif block text-accent">
+            before we act.
+          </Heading>
+        </h2>
+        <p className="t-lead mt-6 max-w-md opacity-80">
+          Four principles shape every mandate, trade and product we take on.
+        </p>
+        <ol className="mt-12 border-b hairline">
           {principles.map((p) => (
-            <li key={p.n} className="principle group grid items-center gap-8 border-t py-10 hairline md:py-12 lg:grid-cols-12 lg:gap-10">
-              <div className="flex items-baseline gap-4 lg:col-span-1 lg:flex-col lg:items-start lg:gap-1">
-                <span className="principle-num font-display text-[clamp(2.6rem,5vw,4.4rem)] font-[800] leading-none tracking-[-0.05em] text-accent" style={{ fontStretch: "78%" }}>
+            <li key={p.n} className="principle grid items-center gap-6 border-t py-10 hairline">
+              <div className="flex items-baseline gap-4">
+                <span
+                  className="font-display text-[clamp(2.4rem,9vw,3.6rem)] font-[800] leading-none tracking-[-0.05em] text-accent"
+                  style={{ fontStretch: "78%" }}
+                >
                   {p.n}
                 </span>
-                <span className="mono whitespace-nowrap opacity-50">{p.note}</span>
+                <span className="mono opacity-50">{p.note}</span>
               </div>
-
-              <div className="order-last lg:order-none lg:col-span-5">
-                <div className="relative aspect-[4/3] w-full max-w-[26rem] overflow-hidden rounded-[1.4rem] border bg-bg/50 p-3 hairline transition-colors duration-500 group-hover:border-accent/60 lg:max-w-none">
+              <div className="sweep relative aspect-[4/3] w-full overflow-hidden rounded-[1.3rem] border bg-bg/60 p-3 hairline">
+                <div className="hatch absolute inset-0 opacity-30" aria-hidden="true" />
+                <div className="principle-fig relative h-full w-full">
                   <Figure fig={p.fig} />
                 </div>
               </div>
-
-              <div className="lg:col-span-6">
-                <h3 className="principle-line t-lg !text-[clamp(1.9rem,4.4vw,4rem)] balance">{p.title}</h3>
-                <p className="principle-line t-lead mt-5 max-w-xl opacity-80">{p.body}</p>
+              <div>
+                <h3 className="principle-line t-lg !text-[clamp(1.8rem,6vw,2.6rem)] balance">{p.title}</h3>
+                <p className="principle-line t-lead mt-4 max-w-xl opacity-80">{p.body}</p>
               </div>
             </li>
           ))}
         </ol>
+      </div>
+
+      {/* progress bar (desktop) */}
+      <div className="absolute bottom-8 left-10 right-10 z-20 hidden h-px bg-line lg:block" aria-hidden="true">
+        <div ref={bar} className="h-[3px] origin-left -translate-y-px bg-accent" style={{ transform: "scaleX(0)" }} />
+      </div>
+
+      {/* chapter counter (desktop) */}
+      <div className="pointer-events-none absolute right-10 top-28 z-20 hidden items-center gap-3 lg:flex" aria-hidden="true">
+        <span className="mono opacity-60">
+          {String(Math.min(active, principles.length)).padStart(2, "0")} / 0{principles.length}
+        </span>
       </div>
     </section>
   );

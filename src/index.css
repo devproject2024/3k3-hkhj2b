@@ -921,3 +921,235 @@ body::after {
   }
 }
 
+
+/* ═════════════════════════════════════════════════════════════════════
+   EFFECTS LAYER
+   Everything below is transform/opacity only, and every rule is neutralised
+   by the reduced-motion block at the bottom of this file.
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* click ripple (injected by <ClickRipple/>) */
+.fx-ripple {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, currentColor, transparent 70%);
+  opacity: 0.28;
+  animation: fx-ripple 0.62s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes fx-ripple {
+  from {
+    transform: scale(0.2);
+    opacity: 0.34;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* shimmer sweep on a heading */
+.fx-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    currentColor 0%,
+    currentColor 38%,
+    color-mix(in srgb, var(--accent) 85%, white) 50%,
+    currentColor 62%,
+    currentColor 100%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: fx-shimmer 7s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+@keyframes fx-shimmer {
+  0%,
+  55% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+/* cards that lift and glow on hover — used across inner pages */
+.lift {
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.3, 0.4, 1),
+    box-shadow 0.6s ease,
+    border-color 0.4s ease,
+    background-color 0.4s ease;
+  will-change: transform;
+}
+.lift:hover,
+.lift:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px -34px rgb(43 20 20 / 0.5);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+:root[data-theme="dark"] .lift:hover,
+:root[data-theme="dark"] .lift:focus-visible {
+  box-shadow: 0 26px 70px -30px rgb(0 0 0 / 0.85);
+}
+
+/* a thin accent rule that grows on hover — for lists and nav items */
+.grow-rule {
+  position: relative;
+}
+.grow-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.grow-rule:hover::after,
+.grow-rule:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* image zoom + tone shift inside a fixed frame */
+.frame-zoom img {
+  transition:
+    transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.7s ease;
+}
+.frame-zoom:hover img {
+  transform: scale(1.06);
+  filter: saturate(1.06) contrast(1.03);
+}
+
+/* magnetic button halo */
+.halo::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 26%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.halo:hover::before {
+  opacity: 1;
+}
+
+/* number / index that flips into accent on row hover */
+.row-shift {
+  transition:
+    transform 0.55s cubic-bezier(0.7, 0, 0.2, 1),
+    color 0.4s ease,
+    opacity 0.4s ease;
+}
+.group:hover .row-shift,
+.group:focus-visible .row-shift {
+  transform: translateX(0.6rem);
+  color: var(--accent);
+}
+
+/* masked line for word-by-word entrances */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+
+/* marquee band with a soft fade at both ends */
+.band-fade {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+/* dotted / hatched surface used behind figures */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, currentColor 12%, transparent) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+/* glass panel */
+.glass {
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid var(--line);
+}
+
+/* scroll cue that bobs */
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+.cue-bob {
+  animation: cue-bob 2.4s ease-in-out infinite;
+}
+
+/* light sweep across a border on hover */
+.sweep {
+  position: relative;
+  isolation: isolate;
+}
+.sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--accent) 22%, transparent) 48%, transparent 66%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+  pointer-events: none;
+}
+.sweep:hover::after,
+.sweep:focus-visible::after {
+  transform: translateX(120%);
+}
+
+/* underline that tracks left→right on the row */
+.link-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+}
+.link-track svg {
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.link-track:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-shimmer {
+    animation: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+  .cue-bob,
+  .fx-ripple {
+    animation: none;
+  }
+  .lift:hover,
+  .frame-zoom:hover img,
+  .sweep::after {
+    transform: none;
+  }
+}

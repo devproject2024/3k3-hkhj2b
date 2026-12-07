@@ -88,11 +88,11 @@ export default function Founders() {
             }
           />
 
-          <div className="border-b hairline">
+          <div className="border-b hairline" data-stagger="30">
             {people.map((p, i) => {
               const on = open === i;
               return (
-                <article key={p.n} className="group border-t hairline">
+                <article key={p.n} className="group border-t hairline transition-colors duration-500 hover:border-accent/50">
                   <button
                     type="button"
                     onClick={() => setOpen(on ? -1 : i)}
