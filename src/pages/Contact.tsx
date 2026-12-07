@@ -92,7 +92,6 @@ function ContactForm() {
           <circle cx="48" cy="48" r="44" fill="none" stroke="var(--accent)" strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset="1" style={{ animation: "draw .9s .1s cubic-bezier(.7,0,.2,1) forwards" }} />
           <path d="M28 50 L43 65 L69 34" fill="none" stroke="var(--accent)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" strokeDasharray="1" strokeDashoffset="1" style={{ animation: "draw .6s .8s cubic-bezier(.7,0,.2,1) forwards" }} />
         </svg>
-        <style>{`@keyframes draw{to{stroke-dashoffset:0}}`}</style>
         <h2 className="t-xl !text-[clamp(2.4rem,5vw,5rem)]">
           Thank you, <span className="serif text-accent">{name.split(" ")[0]}.</span>
         </h2>

@@ -341,10 +341,6 @@ export function ThemedImage({
     <div className={cn("relative overflow-hidden", className)}>
       <img src={light} alt={alt} className="themed-l absolute inset-0 h-full w-full object-cover" />
       <img src={dark} alt="" aria-hidden="true" className="themed-d absolute inset-0 h-full w-full object-cover" />
-      <style>{`
-        .themed-d{opacity:0;transition:opacity .9s ease}
-        :root[data-theme="dark"] .themed-d{opacity:1}
-      `}</style>
     </div>
   );
 }

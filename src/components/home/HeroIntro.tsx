@@ -151,7 +151,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <style>{`@keyframes scroll-line{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}`}</style>
     </section>
   );
 }

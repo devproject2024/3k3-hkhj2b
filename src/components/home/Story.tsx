@@ -452,7 +452,6 @@ export function Philosophy() {
               <span className="absolute inset-y-0 left-0 w-6 animate-[phil-slide_2.2s_cubic-bezier(.7,0,.2,1)_infinite] bg-accent" />
             </span>
           </p>
-          <style>{`@keyframes phil-slide{0%{transform:translateX(-120%)}100%{transform:translateX(340%)}}`}</style>
         </div>
 
         {principles.map((p, i) => (
