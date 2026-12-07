@@ -354,7 +354,7 @@ export default function About() {
       <Story />
       <section className="px-5 pt-16 md:px-10">
         <div className="mx-auto max-w-[1500px]">
-          <ScrollTextFill text="Many pieces, one picture." className="t-mega !text-[clamp(2.4rem,9.5vw,9.5rem)]" />
+          <ScrollTextFill text="Every piece, load-bearing." className="t-mega !text-[clamp(2.4rem,9.5vw,9.5rem)]" />
         </div>
       </section>
       <HorizontalGallery className="blk-peach py-10" startLabel="The mosaic" endLabel="Four frames" panelClass="max-lg:pb-2">

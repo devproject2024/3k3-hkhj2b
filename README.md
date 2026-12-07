@@ -47,15 +47,34 @@ rendered in the accent colour so they are impossible to miss.
 
 ## Motion notes
 
+The effects layer lives in two places: `src/components/fx/index.tsx` (components) and the
+`EFFECTS LAYER` / `AMBIENT SURFACES` blocks at the end of `src/index.css` (utilities and
+keyframes). Current inventory:
+
+| Effect | Where |
+| --- | --- |
+| `Reveal`, `Stagger`, `AutoReveal` (`data-stagger="46"`) | every page |
+| `Parallax`, `Tilt`, `LensImage` (pointer magnifier) | heroes, figures |
+| `Spotlight`, `PointerGlow`, `ClickRipple`, `Cursor` | global |
+| `Counter`, `Stats`, `ProgressRail`, `BackToTop` ring | metrics, reading position |
+| `KineticText`, `WordFade`, `ScrollTextFill`, `Scramble`, `ShimmerText` | type |
+| `ChapterMark`, `SectionRail`, `MarqueeBand`, `HorizontalGallery` | chaptering + rhythm |
+| `.lift`, `.sweep`, `.halo`, `.edge`, `.grow-rule`, `.dotgrid`, `.ambient` | hover + surfaces |
+
 Everything animated is transform- or opacity-based, and every hook respects
-`prefers-reduced-motion`. Two rules worth keeping:
+`prefers-reduced-motion` (pinned horizontal galleries collapse to native snap scrollers and
+the section rail stays visible but stops spying). Two rules worth keeping:
 
 1. **Shapes never rotate around a bounding-box centre.** The brand's quarter-discs are drawn
    with corner radii and moved with `translate`/`scale` only — that is what keeps the arcs
    crisp. Use `<Dial>` when something needs to spin.
-2. **One scroll value per story.** Pinned sequences (Chapters, How we ship) drive every
-   counter, label and pip from a single `ScrollTrigger` progress value so the parts cannot
-   drift apart.
+2. **One scroll value per story.** Pinned sequences (Chapters, How we ship, the trading
+   session clock) drive every counter, label and pip from a single `ScrollTrigger` progress
+   value so the parts cannot drift apart. `HorizontalGallery` is the reusable version of this
+   for any set of cards.
+3. **Check the built CSS, not the source.** Tailwind v4 drops or collapses a few things
+   silently (see the notes in the repo history for radii and `color-mix` fallbacks). If a
+   utility does not appear in `dist/index.html`, it does not exist.
 
 ## Accessibility
 
