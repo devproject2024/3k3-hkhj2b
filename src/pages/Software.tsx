@@ -473,6 +473,118 @@ function Work() {
   );
 }
 
+/* ───────── SPECIMEN — a code panel that types itself in ───────── */
+const sample = [
+  { ln: "01", t: "export async function reconcile(feed: Feed) {", k: "fn" },
+  { ln: "02", t: "  const ledger = await book.open(feed.period);", k: "tx" },
+  { ln: "03", t: "  const matched = match(ledger, feed.rows, rules);", k: "tx" },
+  { ln: "04", t: "  return matched.exceptions.map(toTask);", k: "tx" },
+  { ln: "05", t: "}", k: "fn" },
+];
+
+function Specimen() {
+  const scope = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (reduced()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".spec-line",
+        { opacity: 0, x: -10 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.5,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: { trigger: scope.current, start: "top 78%", once: true, invalidateOnRefresh: true },
+        }
+      );
+      gsap.fromTo(
+        ".spec-chip",
+        { y: 16, opacity: 0, scale: 0.9 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: "back.out(1.6)",
+          scrollTrigger: { trigger: scope.current, start: "top 74%", once: true, invalidateOnRefresh: true },
+        }
+      );
+      gsap.to(".spec-glow", {
+        opacity: 0.55,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    }, scope);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section ref={scope} className="relative overflow-hidden px-5 py-24 md:px-10 md:py-32" aria-labelledby="spec-title">
+      <div className="dotgrid pointer-events-none absolute inset-0 opacity-[0.35]" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-[1500px] items-center gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Eyebrow className="mb-6" scramble>
+            Specimen
+          </Eyebrow>
+          <h2 id="spec-title" className="t-xl">
+            <Heading as="span" mode="lines" className="block">
+              Readable
+            </Heading>
+            <Heading as="span" mode="lines" delay={0.1} className="serif block text-accent">
+              by design.
+            </Heading>
+          </h2>
+          <p className="t-lead mt-8 max-w-md opacity-85">
+            Code that a new engineer can reason about in an afternoon is cheaper to change for years. We optimise for the
+            reader, not the writer.
+          </p>
+          <RuleList
+            className="mt-8 max-w-md"
+            numbered={false}
+            items={["Typed at the boundaries", "Small, named functions", "Tests as documentation", "Decisions written down"]}
+          />
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="relative overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#160f0f] p-5 shadow-[0_40px_100px_-50px_rgb(0_0_0/0.9)] md:p-7">
+            <div className="mb-5 flex items-center gap-2" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+              <span className="mono ml-3 text-[#f6f0e8] opacity-45">reconcile.ts</span>
+            </div>
+            <pre className="overflow-x-auto text-[0.78rem] leading-[1.9] md:text-[0.86rem]">
+              <code className="font-mono">
+                {sample.map((l) => (
+                  <span key={l.ln} className="spec-line flex gap-4">
+                    <span className="select-none text-[#f6f0e8] opacity-25">{l.ln}</span>
+                    <span className={cn("text-[#f6f0e8]", l.k === "fn" && "text-[#ffb397]")}>{l.t}</span>
+                  </span>
+                ))}
+              </code>
+            </pre>
+            <span
+              aria-hidden="true"
+              className="spec-glow pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent opacity-25 blur-[60px]"
+            />
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["TypeScript", "PostgreSQL", "Vitest", "CI/CD"].map((t) => (
+                <span key={t} className="spec-chip mono rounded-md border border-white/15 px-2.5 py-1 text-[#f6f0e8] opacity-80">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ───────── CRAFT + TOOLKIT ───────── */
 const toolsA = ["React", "TypeScript", "Node.js", "Python", "PostgreSQL", "Cloud infrastructure"];
 const toolsB = ["REST & GraphQL APIs", "Automated testing", "CI/CD", "Design systems", "Observability", "Security reviews"];
@@ -542,6 +654,7 @@ export default function Software() {
           { id: "capabilities", label: "Capabilities" },
           { id: "ship", label: "How we ship" },
           { id: "work", label: "Work" },
+          { id: "spec-title", label: "Specimen" },
           { id: "craft", label: "Craft" },
         ]}
       />
@@ -549,6 +662,7 @@ export default function Software() {
       <Capabilities />
       <Ship />
       <Work />
+      <Specimen />
       <Craft />
       <MarqueeBand words={["Strategy", "Design", "Engineering", "Integration", "Support"]} tone="ink" rotate={1} reverse className="py-6" />
       <CTA title={["Build it", "properly."]} kicker="Brief us on a project" />
