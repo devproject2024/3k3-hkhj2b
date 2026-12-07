@@ -6,7 +6,7 @@ import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
 import { BRAND } from "../lib/brand";
-import { DrawLine, Tilt } from "../components/fx";
+import { DrawLine, Tilt, MarqueeBand } from "../components/fx";
 import { useSeo } from "../lib/seo";
 
 const interests = ["Investment", "Trading", "Financial services", "Software development", "Technology solutions", "Something else"];
@@ -275,6 +275,7 @@ export default function Contact() {
         </div>
       </section>
 
+      <MarqueeBand words={["Write to us", "A real reply", "Same day where we can"]} tone="peach" rotate={-0.9} className="py-8" />
       <section className="blk-bg2 px-5 py-24 md:px-10" aria-labelledby="faq-title">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
