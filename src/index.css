@@ -289,6 +289,16 @@ body::after {
 .blk-bg2 {
   background: var(--bg-2);
 }
+.blk-ink {
+  background: var(--ink);
+  color: var(--light);
+}
+.blk-ink .hairline {
+  border-color: color-mix(in srgb, var(--light) 22%, transparent);
+}
+.blk-ink :where(.opacity-\[0\.\*\]) {
+  color: inherit;
+}
 .hairline {
   border-color: var(--line);
 }

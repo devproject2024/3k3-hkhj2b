@@ -161,7 +161,7 @@ function Ladder() {
   ];
 
   return (
-    <section ref={scope} className="blk-bg2 px-5 py-24 md:px-10 md:py-32" aria-labelledby="ladder-title">
+    <section id="ladder" ref={scope} className="blk-bg2 px-5 py-24 md:px-10 md:py-32" aria-labelledby="ladder-title">
       <div className="mx-auto grid max-w-[1500px] gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow className="mb-6">Risk ladder</Eyebrow>

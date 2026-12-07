@@ -439,7 +439,7 @@ const projects = [
 
 function Work() {
   return (
-    <section className="blk-bg2 px-5 py-24 md:px-10 md:py-32" aria-labelledby="sw-work-title">
+    <section id="work" className="blk-bg2 px-5 py-24 md:px-10 md:py-32" aria-labelledby="sw-work-title">
       <div className="mx-auto max-w-[1500px]">
         <SectionHead
           id="sw-work-title"

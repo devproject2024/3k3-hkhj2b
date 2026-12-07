@@ -130,7 +130,7 @@ export default function Journal() {
         image="shadow"
       />
 
-      <section className="px-5 pb-16 md:px-10" aria-labelledby="journal-title">
+      <section id="journal-title" className="scroll-mt-28 px-5 pb-16 md:px-10" aria-label="Journal entries">
         <div className="mx-auto max-w-[1500px]">
           <div className="mb-10 flex flex-wrap items-center gap-2 border-b pb-4 hairline">
             <span className="mono mr-2 opacity-50">Filter</span>
