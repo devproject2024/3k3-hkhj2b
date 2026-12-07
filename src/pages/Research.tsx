@@ -173,7 +173,7 @@ export default function Research() {
       </section>
 
       {/* Notes */}
-      <section id="notes" className="px-5 py-16 md:px-10 md:py-24" aria-labelledby="notes-title">
+      <section id="notes" className="ambient px-5 py-16 md:px-10 md:py-24" aria-labelledby="notes-title">
         <div className="mx-auto max-w-[1500px]">
           <h2 id="notes-title" className="sr-only">
             Research notes

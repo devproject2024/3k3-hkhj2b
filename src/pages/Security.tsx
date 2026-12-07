@@ -74,7 +74,7 @@ export default function Security() {
         figure="quarter3"
       />
 
-      <section className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="pillars-title">
+      <section className="ambient px-5 py-24 md:px-10 md:py-32" aria-labelledby="pillars-title">
         <div className="mx-auto max-w-[1500px]">
           <SectionHead
             id="pillars-title"

@@ -211,7 +211,7 @@ const timeline = [
 
 function Timeline() {
   return (
-    <section className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="time-title">
+    <section className="ambient px-5 py-24 md:px-10 md:py-32" aria-labelledby="time-title">
       <div className="mx-auto max-w-[1500px]">
         <SectionHead
           id="time-title"

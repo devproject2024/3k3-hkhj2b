@@ -363,7 +363,7 @@ export default function Careers() {
       </section>
 
       {/* Process */}
-      <section className="px-5 py-24 md:px-10 md:py-32" aria-labelledby="process-title">
+      <section className="ambient px-5 py-24 md:px-10 md:py-32" aria-labelledby="process-title">
         <div className="mx-auto max-w-[1500px]">
           <SectionHead id="process-title" eyebrow="Hiring" title="Four steps," accent="no games." />
           <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" data-stagger="55">

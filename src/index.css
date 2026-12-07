@@ -1202,3 +1202,122 @@ body::after {
   transform: translate(1px, 1px) rotate(-6deg);
   transition-delay: 120ms;
 }
+
+/* ═════════════════════════════════════════════════════════════════════
+   AMBIENT SURFACES — the page should feel alive even when still
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* slow-drifting mesh behind plain sections */
+.ambient {
+  position: relative;
+  isolation: isolate;
+}
+.ambient::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 34% at 18% 22%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    radial-gradient(30% 28% at 82% 16%, color-mix(in srgb, var(--peach) 18%, transparent), transparent 70%),
+    radial-gradient(36% 32% at 62% 88%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 70%);
+  filter: blur(18px);
+  animation: ambient-drift 26s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+  }
+}
+:root[data-theme="dark"] .ambient::before {
+  opacity: 0.7;
+}
+
+/* fine dotted grid, used behind figures and hero panels */
+.dotgrid {
+  background-image: radial-gradient(color-mix(in srgb, currentColor 26%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* a frame that reveals its accent border on hover */
+.edge {
+  position: relative;
+}
+.edge::before,
+.edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid transparent;
+  transition: border-color 0.5s ease;
+}
+.edge::before {
+  clip-path: inset(0 50% 50% 0);
+}
+.edge::after {
+  clip-path: inset(50% 0 0 50%);
+}
+.edge:hover::before,
+.edge:hover::after {
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+/* ticker item that dims its neighbours (classic editorial marquee) */
+.ticker-item {
+  opacity: 0.45;
+  transition: opacity 0.5s ease;
+}
+.ticker-item:nth-child(3n + 1) {
+  opacity: 1;
+}
+
+/* slow reveal for figures that should feel like they were always there */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.settle {
+  animation: settle 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* an accent hairline that pulses down a vertical divider */
+@keyframes rail-pulse {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+.rail-pulse::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 25%;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  animation: rail-pulse 5.5s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient::before,
+  .rail-pulse::after,
+  .settle {
+    animation: none;
+  }
+}
