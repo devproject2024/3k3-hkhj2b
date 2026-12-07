@@ -1049,3 +1049,138 @@ export function MarqueeBand({
     </div>
   );
 }
+
+/* ───────── HorizontalGallery: a pinned, scrubbed film-strip ─────────
+   The same mechanic as the Principles journey, reusable on any page: the
+   section pins, the track translates sideways with scroll, and each panel
+   fades/scales as it comes into view. On touch it becomes a native snap
+   scroller so the page never traps the user's thumb. */
+export function HorizontalGallery({
+  children,
+  className,
+  panelClass,
+  startLabel,
+  endLabel,
+}: {
+  children: ReactNode[];
+  className?: string;
+  panelClass?: string;
+  startLabel?: string;
+  endLabel?: string;
+}) {
+  const scope = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    if (reduced()) return;
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      const t = track.current!;
+      const dist = () => t.scrollWidth - window.innerWidth;
+      const tween = gsap.to(t, {
+        x: () => -dist(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: scope.current,
+          start: "top top",
+          end: () => "+=" + dist(),
+          pin: true,
+          scrub: 0.7,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => bar.current && gsap.set(bar.current, { scaleX: self.progress }),
+        },
+      });
+      gsap.utils.toArray<HTMLElement>(".hg-panel", t).forEach((p) => {
+        gsap.fromTo(
+          p,
+          { opacity: 0.3, scale: 0.94 },
+          {
+            opacity: 1,
+            scale: 1,
+            ease: "power1.out",
+            scrollTrigger: {
+              trigger: p,
+              containerAnimation: tween,
+              start: "left 95%",
+              end: "left 45%",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <section ref={scope} className={cn("relative overflow-hidden lg:h-screen", className)}>
+      <div
+        ref={track}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 md:px-10 lg:h-full lg:w-max lg:snap-none lg:items-center lg:gap-8 lg:overflow-visible lg:pb-0"
+      >
+        {children.map((child, i) => (
+          <div
+            key={i}
+            className={cn(
+              "hg-panel w-[82vw] shrink-0 snap-center will-change-transform md:w-[56vw] lg:w-[42vw] xl:w-[36vw]",
+              panelClass
+            )}
+          >
+            {child}
+          </div>
+        ))}
+        <div className="hidden w-[6vw] shrink-0 lg:block" />
+      </div>
+      <div className="mx-auto hidden max-w-[1500px] items-center gap-4 px-10 pb-8 lg:flex">
+        {startLabel && <span className="mono whitespace-nowrap opacity-50">{startLabel}</span>}
+        <span className="relative block h-px flex-1 overflow-hidden bg-line">
+          <span ref={bar} className="absolute inset-0 origin-left bg-accent" style={{ transform: "scaleX(0)" }} />
+        </span>
+        <span className="mono whitespace-nowrap opacity-50">{endLabel ?? "Scroll"}</span>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── ScrollTextFill: an outline heading that fills with ink ───────── */
+export function ScrollTextFill({ text, className }: { text: string; className?: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || reduced()) return;
+    const t = gsap.fromTo(
+      el,
+      { backgroundSize: "0% 100%" },
+      {
+        backgroundSize: "100% 100%",
+        ease: "none",
+        scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: 0.6, invalidateOnRefresh: true },
+      }
+    );
+    return () => {
+      t.scrollTrigger?.kill();
+      t.kill();
+    };
+  }, []);
+  return (
+    <h2
+      ref={ref}
+      className={cn(
+        "bg-clip-text font-display font-[800] leading-[0.9] tracking-[-0.04em] text-transparent",
+        className
+      )}
+      style={{
+        fontStretch: "78%",
+        backgroundImage: "linear-gradient(to right, var(--ink), var(--ink))",
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "0% 100%",
+        WebkitTextStroke: "1px color-mix(in srgb, var(--ink) 45%, transparent)",
+      }}
+    >
+      {text}
+    </h2>
+  );
+}

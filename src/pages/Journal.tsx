@@ -6,7 +6,7 @@ import { CTA } from "../components/CTA";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
-import { MarqueeBand, Tilt, WordFade } from "../components/fx";
+import { HorizontalGallery, MarqueeBand, ScrollTextFill, Tilt, WordFade } from "../components/fx";
 import { cn } from "../utils/cn";
 
 /* ───────── Journal: studio notes, short and dated ───────── */
@@ -232,6 +232,43 @@ export default function Journal() {
         </div>
       </section>
 
+      <section className="px-5 py-20 md:px-10 md:py-28">
+        <div className="mx-auto max-w-[1500px]">
+          <ScrollTextFill
+            text="A studio, in pieces."
+            className="t-mega !text-[clamp(3rem,11vw,11rem)]"
+          />
+        </div>
+      </section>
+      <HorizontalGallery
+        className="blk-bg2"
+        startLabel="The studio"
+        endLabel="Five frames"
+        panelClass="max-lg:pb-2"
+      >
+        {[
+          { src: img.wall, cap: "The room the work happens in", alt: "Warm plaster wall with an arched doorway" },
+          { src: img.paper, cap: "Paper models before pixel models", alt: "Folded paper architecture model" },
+          { src: img.stones, cap: "Field notes from a research trip", alt: "Balanced stones and a red sphere" },
+          { src: img.stairs, cap: "The long way up", alt: "Spiral concrete staircase" },
+          { src: img.shadow, cap: "Late afternoon, every afternoon", alt: "Palm shadows on a wall" },
+        ].map((f) => (
+          <figure key={f.cap} className="group">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
+              <img
+                src={f.src}
+                alt={f.alt}
+                loading="lazy"
+                className="img-tone h-full w-full object-cover transition-transform duration-[1400ms] [transition-timing-function:cubic-bezier(.2,.8,.2,1)] group-hover:scale-105"
+              />
+            </div>
+            <figcaption className="mono mt-4 flex items-center gap-3 opacity-60">
+              <span className="h-1 w-1 rounded-full bg-accent" />
+              {f.cap}
+            </figcaption>
+          </figure>
+        ))}
+      </HorizontalGallery>
       <MarqueeBand words={["Field notes", "Studio", "Craft", "Markets", "People"]} tone="accent" rotate={1} className="py-8" />
       <section className="blk-deep px-5 py-24 md:px-10" aria-labelledby="archive-title">
         <div className="mx-auto grid max-w-[1500px] items-center gap-12 lg:grid-cols-12">

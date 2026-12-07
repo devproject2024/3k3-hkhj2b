@@ -1,7 +1,7 @@
 import { Hero, Ticker, Manifesto, Disciplines } from "../components/home/HeroIntro";
 import { Chapters, Philosophy } from "../components/home/Story";
 import { Work, Why } from "../components/home/Proof";
-import { Signals, Insights, Method, FaqTeaser, Join } from "../components/home/More";
+import { Signals, Insights, Method, FaqTeaser, Join, Gallery } from "../components/home/More";
 import { CTA } from "../components/CTA";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
@@ -21,6 +21,7 @@ export default function Home() {
       <Chapters />
       <Philosophy />
       <Work />
+      <Gallery />
       <Why />
       <Insights />
       <Method />

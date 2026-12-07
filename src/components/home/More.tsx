@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Accordion, Btn, Eyebrow, Heading, Marquee, RuleList, Shape, Stats } from "../ui";
+import { HorizontalGallery, ScrollTextFill } from "../fx";
+import { img } from "../../assets";
 import { TLink } from "../Transition";
 import { Dial } from "../brand/Dial";
 import { BRAND } from "../../lib/brand";
@@ -24,6 +26,48 @@ export function Signals() {
         </p>
       </div>
     </section>
+  );
+}
+
+/* ──────────────── GALLERY — pinned film-strip of the practice ──────────────── */
+export function Gallery() {
+  const frames = [
+    { src: img.arch, cap: "Investment — patient structures", alt: "Curved terracotta architecture" },
+    { src: img.silk, cap: "Trading — movement under control", alt: "Orange silk in motion" },
+    { src: img.stones, cap: "Research — balanced evidence", alt: "Balanced stones and a sphere" },
+    { src: img.paper, cap: "Software — built from models", alt: "Folded paper architecture" },
+    { src: img.stairs, cap: "Process — one step at a time", alt: "Spiral staircase" },
+  ];
+  return (
+    <>
+      <section className="px-5 pt-24 md:px-10 md:pt-32">
+        <div className="mx-auto max-w-[1500px]">
+          <Eyebrow className="mb-6" scramble>
+            The practice
+          </Eyebrow>
+          <ScrollTextFill text="Four disciplines, moving together." className="t-mega !text-[clamp(2.4rem,9vw,9rem)]" />
+        </div>
+      </section>
+      <HorizontalGallery className="py-10" startLabel="Encounters" endLabel="Five frames" panelClass="max-lg:pb-2">
+        {frames.map((f) => (
+          <figure key={f.cap} className="group">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
+              <img
+                src={f.src}
+                alt={f.alt}
+                loading="lazy"
+                className="img-tone h-full w-full object-cover transition-transform duration-[1400ms] [transition-timing-function:cubic-bezier(.2,.8,.2,1)] group-hover:scale-105"
+              />
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+            </div>
+            <figcaption className="mono mt-4 flex items-center gap-3 opacity-60">
+              <span className="h-1 w-1 rounded-full bg-accent" />
+              {f.cap}
+            </figcaption>
+          </figure>
+        ))}
+      </HorizontalGallery>
+    </>
   );
 }
 
