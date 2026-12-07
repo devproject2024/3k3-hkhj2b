@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import { Heading, Magnetic, Marquee, Shape } from "./ui";
+import { Heading, Magnetic, Shape } from "./ui";
+import { MarqueeBand } from "./fx";
 import { TLink } from "./Transition";
 import { useGsap } from "../lib/motion";
 import { gsap } from "../lib/motion";
@@ -79,13 +80,13 @@ export function CTA({
           </Magnetic>
         </div>
       </div>
-      <div className="relative z-10 mt-24 border-y border-[#2b1414]/30 bg-[#2b1414] py-4 text-[#f6f0e8]">
-        <Marquee
-          className="relative"
-          sepClass="text-[#ffb397]"
-          items={["Investment", "Trading", "Financial services", "Software development", "Technology solutions"]}
+      <div className="relative z-10 mt-24 text-[#f6f0e8]">
+        <MarqueeBand
+          words={["Investment", "Trading", "Financial services", "Software development", "Technology solutions"]}
+          tone="ink"
+          rotate={0}
+          className="py-0"
           itemClass="t-md !font-semibold"
-          speed={50}
         />
       </div>
     </section>

@@ -5,6 +5,7 @@ import { Logo } from "./ui";
 import { TLink } from "./Transition";
 import { BRAND } from "../lib/brand";
 import { Asterisk } from "./brand/Dial";
+import { DrawLine } from "./fx";
 
 function Clock() {
   const [t, setT] = useState("");
@@ -115,10 +116,10 @@ export function Footer() {
   useEffect(() => {
     ScrollTrigger.refresh();
   }, []);
-  const a = "inline-block opacity-75 transition-all hover:translate-x-1 hover:opacity-100";
+  const a = "grow-rule inline-block opacity-75 transition-all duration-500 hover:translate-x-1 hover:text-accent hover:opacity-100";
   return (
     <footer className="blk-deep relative overflow-hidden px-5 pb-6 pt-24 md:px-10">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-accent opacity-[0.16] blur-[120px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-accent opacity-[0.16] blur-[120px] animate-[float-y_14s_ease-in-out_infinite]" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1500px]">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -169,7 +170,10 @@ export function Footer() {
         </div>
 
         <div className="mt-16">
-          <Wordmark />
+          <DrawLine className="!bg-current/25" />
+          <div className="pt-6">
+            <Wordmark />
+          </div>
         </div>
 
         <div className="mt-8 flex flex-col gap-5 border-t border-current/15 pt-6 md:flex-row md:items-start md:justify-between">

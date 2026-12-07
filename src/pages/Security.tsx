@@ -4,6 +4,7 @@ import { CTA } from "../components/CTA";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { ShieldCheck, Lock, EyeOff, ServerCog, KeyRound, FileCheck2 } from "lucide-react";
+import { MarqueeBand } from "../components/fx";
 
 const pillars = [
   {
@@ -173,6 +174,7 @@ export default function Security() {
         </div>
       </section>
 
+      <MarqueeBand words={["Encrypted", "Two-factor", "Least privilege", "Reviewed"]} tone="accent" rotate={-0.7} className="py-8" />
       <CTA title={["Trust is a", "practice."]} kicker="Ask us how we work" />
     </>
   );

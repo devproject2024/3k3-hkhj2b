@@ -92,6 +92,7 @@ export function Btn({
 }: BtnProps) {
   const cls = cn(
     "btn",
+    "sweep",
     variant !== "primary" && `btn--${variant}`,
     size !== "md" && `btn--${size}`,
     !arrow && "btn--noicon",

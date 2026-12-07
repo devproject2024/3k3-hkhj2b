@@ -8,6 +8,7 @@ import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
 import { scrollToId } from "../lib/motion";
+import { MarqueeBand, WordFade } from "../components/fx";
 
 import { cn } from "../utils/cn";
 
@@ -216,10 +217,9 @@ export default function Careers() {
                 longer attention.
               </Heading>
             </h2>
-            <p className="t-lead mt-8 max-w-md opacity-80">
-              Our teams are three to five people. That means less coordination, more ownership, and a shorter distance between
-              a decision and the person who made it.
-            </p>
+            <WordFade className="t-lead mt-8 max-w-md opacity-90">
+              Our teams are three to five people. That means less coordination, more ownership, and a shorter distance between a decision and the person who made it.
+            </WordFade>
             <Stats
               className="mt-12"
               items={[
@@ -442,6 +442,7 @@ export default function Careers() {
         </div>
       </section>
 
+      <MarqueeBand words={["Investment", "Trading", "Software", "Operations"]} tone="accent" rotate={-0.9} className="py-8" />
       <CTA title={["Do the work", "properly."]} kicker="Join the company" />
     </>
   );

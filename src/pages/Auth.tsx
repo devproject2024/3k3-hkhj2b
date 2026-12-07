@@ -7,6 +7,7 @@ import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { gsap, reduced } from "../lib/motion";
 import { img } from "../assets";
+import { MarqueeBand } from "../components/fx";
 import { cn } from "../utils/cn";
 
 /* ───────── Portal access: sign in / create an account ─────────
@@ -149,7 +150,9 @@ export default function Auth() {
       <div className="relative mx-auto grid max-w-[1500px] gap-14 lg:grid-cols-12 lg:items-center">
         {/* form */}
         <div className="lg:col-span-5">
-          <Eyebrow className="mb-6">{isSignup ? "Request access" : "Portal access"}</Eyebrow>
+          <Eyebrow className="mb-6" scramble>
+            {isSignup ? "Request access" : "Portal access"}
+          </Eyebrow>
           <h1 id="auth-title" className="t-lg">
             <Heading as="span" mode="lines" className="block">
               {isSignup ? "Create your" : "Welcome"}
@@ -263,8 +266,16 @@ export default function Auth() {
         <div className="lg:col-span-6 lg:col-start-7">
           <div className="relative overflow-hidden rounded-[1.6rem] border bg-surface hairline">
             <div className="relative aspect-[5/3] overflow-hidden">
-              <img src={img.arch} alt="Curved terracotta architecture" className="img-tone h-full w-full object-cover" />
+              <img
+                src={img.arch}
+                alt="Curved terracotta architecture"
+                className="img-tone h-full w-full scale-105 object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-110"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+              <span
+                aria-hidden="true"
+                className="absolute -right-10 -top-10 h-32 w-32 animate-[spin-slow_28s_linear_infinite] rounded-full border border-dashed border-white/30"
+              />
               <div className="absolute inset-x-0 bottom-0 p-6 text-[#f6f0e8] md:p-8">
                 <p className="mono flex items-center gap-2 opacity-90">
                   <ShieldCheck size={14} /> Client portal
@@ -294,6 +305,7 @@ export default function Auth() {
           </div>
         </div>
       </div>
+      <MarqueeBand words={["Reporting", "Mandates", "Workspaces", "Security"]} tone="ink" rotate={-0.8} className="relative z-10 mt-20 py-6" />
     </section>
   );
 }

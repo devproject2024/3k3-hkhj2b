@@ -4,6 +4,7 @@ import { Btn, Eyebrow, Fade, Heading, MaskImage, RuleList, SectionHead, Shape, S
 import { PageHero } from "../components/PageHero";
 import { CTA } from "../components/CTA";
 import { TLink } from "../components/Transition";
+import { MarqueeBand } from "../components/fx";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
@@ -225,6 +226,7 @@ export default function Founders() {
         </div>
       </section>
 
+      <MarqueeBand words={["Investment", "Markets", "Software"]} tone="ink" rotate={-1} className="py-8" />
       <CTA title={["Built by", "people, not layers."]} kicker="Speak to a partner" />
       <div className="sr-only">
         <TLink to="/about">About {BRAND.name}</TLink>

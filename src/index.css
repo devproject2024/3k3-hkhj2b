@@ -1123,6 +1123,13 @@ body::after {
   position: relative;
   isolation: isolate;
 }
+.btn.sweep::after {
+  z-index: 0;
+}
+.btn.sweep > * {
+  position: relative;
+  z-index: 1;
+}
 .sweep::after {
   content: "";
   position: absolute;

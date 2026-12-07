@@ -3,6 +3,7 @@ import { Accordion, Btn, Eyebrow, Heading, RuleList, Shape } from "../components
 import { PageHero } from "../components/PageHero";
 import { CTA } from "../components/CTA";
 import { TLink } from "../components/Transition";
+import { MarqueeBand } from "../components/fx";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { cn } from "../utils/cn";
@@ -236,6 +237,7 @@ export default function Faq() {
         </div>
       </section>
 
+      <MarqueeBand words={["Answers", "Process", "Markets", "Software", "Privacy"]} tone="peach" rotate={1} className="py-8" />
       <CTA title={["Ask, and we", "will answer."]} kicker="No sales script" />
     </>
   );

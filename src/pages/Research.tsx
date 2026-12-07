@@ -9,6 +9,7 @@ import { BRAND } from "../lib/brand";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
 import { scrollToId } from "../lib/motion";
+import { MarqueeBand, WordFade } from "../components/fx";
 
 /* ───────── Research index: filterable notes ───────── */
 const topics = ["All", "Markets", "Capital", "Software", "Risk"] as const;
@@ -256,9 +257,9 @@ export default function Research() {
                 once a month.
               </Heading>
             </h2>
-            <p className="t-lead mt-8 max-w-md opacity-85">
+            <WordFade className="t-lead mt-8 max-w-md opacity-90">
               A short summary of what we have published and what changed our mind. No promotions, no tracking pixels.
-            </p>
+            </WordFade>
             <form
               className="mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
               onSubmit={(e) => {
@@ -315,6 +316,7 @@ export default function Research() {
         </div>
       </section>
 
+      <MarqueeBand words={["Markets", "Capital", "Software", "Risk"]} tone="peach" rotate={-1} className="py-8" />
       <CTA title={["Read less,", "think more."]} kicker="Discuss our research" />
     </>
   );

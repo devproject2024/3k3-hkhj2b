@@ -6,7 +6,7 @@ import { CTA } from "../components/CTA";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
-import { Tilt } from "../components/fx";
+import { MarqueeBand, Tilt, WordFade } from "../components/fx";
 import { cn } from "../utils/cn";
 
 /* ───────── Journal: studio notes, short and dated ───────── */
@@ -232,6 +232,7 @@ export default function Journal() {
         </div>
       </section>
 
+      <MarqueeBand words={["Field notes", "Studio", "Craft", "Markets", "People"]} tone="accent" rotate={1} className="py-8" />
       <section className="blk-deep px-5 py-24 md:px-10" aria-labelledby="archive-title">
         <div className="mx-auto grid max-w-[1500px] items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -240,9 +241,9 @@ export default function Journal() {
               Everything we have written,{" "}
               <span className="serif text-accent">in one place.</span>
             </h2>
-            <p className="t-lead mt-6 max-w-md opacity-75">
-              The longer essays live in Research. The Journal is where the small observations go — the ones too short to argue.
-            </p>
+            <WordFade className="t-lead mt-6 max-w-md opacity-80">
+              The longer essays live in Research. The Journal is where the small observations go the ones too short to argue.
+            </WordFade>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
             <Btn to="/research" variant="light" size="lg">
