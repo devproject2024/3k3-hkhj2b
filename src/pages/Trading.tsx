@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Accordion, Btn, Eyebrow, Heading, Marquee, RuleList, ScrollWords, SectionHead, Shape, Stats } from "../components/ui";
 import { CTA } from "../components/CTA";
@@ -205,6 +205,109 @@ function Ladder() {
   );
 }
 
+/* ───────── SESSION CLOCK — a pinned, scrubbed trading day ───────── */
+const PHASES = [
+  { t: "05:30", h: "Pre-open review", d: "Positions, overnight news, gap risk and the day's permitted exposures." },
+  { t: "09:15", h: "Open", d: "The first hour belongs to observation. No size into an unclear print." },
+  { t: "12:00", h: "Midday", d: "Liquidity thins. We reduce participation and protect what is working." },
+  { t: "15:15", h: "Close", d: "Reconcile, flatten what should not carry, and write the day down." },
+  { t: "17:00", h: "Review", d: "Every fill explained. Every deviation from plan given a reason." },
+];
+
+function SessionClock() {
+  const scope = useRef<HTMLElement>(null);
+  const dot = useRef<HTMLSpanElement>(null);
+  const [step, setStep] = useState(0);
+
+  useLayoutEffect(() => {
+    if (reduced()) return;
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: scope.current,
+        start: "top top",
+        end: "+=220%",
+        pin: ".clock-pin",
+        scrub: 0.6,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          setStep(Math.min(PHASES.length - 1, Math.floor(self.progress * PHASES.length)));
+          if (dot.current) gsap.set(dot.current, { left: `${self.progress * 100}%` });
+        },
+      });
+    }, scope);
+    return () => ctx.revert();
+  }, []);
+
+  const now = PHASES[step];
+
+  return (
+    <section ref={scope} id="clock" className="blk-ink relative overflow-hidden text-[#f6f0e8]" aria-labelledby="clock-title">
+      <div className="clock-pin flex min-h-screen flex-col justify-center px-5 py-24 md:px-10">
+        <div className="mx-auto w-full max-w-[1500px]">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Eyebrow className="mb-5">The session</Eyebrow>
+              <h2 id="clock-title" className="t-xl max-w-3xl">
+                One day, <span className="serif text-[#ffb397]">five movements.</span>
+              </h2>
+            </div>
+            <p className="mono max-w-xs text-[0.68rem] uppercase leading-relaxed opacity-55">
+              Scroll to walk the trading day
+            </p>
+          </div>
+
+          <div className="relative mt-16 h-px w-full bg-white/15">
+            <span className="absolute inset-y-0 left-0 bg-gradient-to-r from-accent to-accent/20 transition-[width] duration-500" style={{ width: `${((step + 0.5) / PHASES.length) * 100}%` }} />
+            <span
+              ref={dot}
+              className="absolute -top-[7px] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-[#f6f0e8] bg-accent shadow-[0_0_0_6px_rgb(234_95_34/0.18)]"
+              style={{ left: "10%" }}
+            />
+          </div>
+
+          <div className="mt-6 grid grid-cols-5">
+            {PHASES.map((p, i) => (
+              <button
+                key={p.t}
+                type="button"
+                onClick={() => setStep(i)}
+                className={cn(
+                  "mono text-left text-[0.62rem] uppercase tracking-[0.16em] transition-opacity duration-500 md:text-[0.72rem]",
+                  i === step ? "opacity-100" : "opacity-40 hover:opacity-70"
+                )}
+              >
+                {p.t}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-14 grid gap-8 md:grid-cols-12 md:items-start">
+            <div key={now.t} className="md:col-span-7">
+              <p className="mono text-[0.68rem] uppercase tracking-[0.2em] text-[#ffb397]">{now.t} — IST</p>
+              <h3 className="mt-4 text-4xl leading-[0.98] tracking-tight md:text-6xl">{now.h}</h3>
+              <p className="t-lead mt-6 max-w-lg opacity-80">{now.d}</p>
+            </div>
+            <div className="md:col-span-4 md:col-start-9">
+              <div className="grid grid-cols-5 gap-1" aria-hidden="true">
+                {PHASES.map((p, i) => (
+                  <span
+                    key={p.t}
+                    className={cn("h-24 rounded-sm transition-all duration-700", i <= step ? "bg-accent/80" : "bg-white/10")}
+                  />
+                ))}
+              </div>
+              <p className="mono mt-4 text-[0.62rem] uppercase tracking-[0.16em] opacity-50">
+                Movement {step + 1} of {PHASES.length}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ───────── DISCIPLINES — the old four-block section, tightened ───────── */
 const disciplines = [
   {
@@ -349,6 +452,7 @@ export default function Trading() {
           { id: "book-title", label: "The book" },
           { id: "ladder", label: "Risk ladder" },
           { id: "disciplines", label: "Disciplines" },
+          { id: "clock", label: "The day" },
           { id: "session", label: "The session" },
         ]}
       />
@@ -367,6 +471,7 @@ export default function Trading() {
       </section>
       <Book />
       <Ladder />
+      <SessionClock />
       <Disciplines />
       <section className="px-5 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-[1500px]">
