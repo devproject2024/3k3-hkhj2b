@@ -102,7 +102,15 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       >
         <div className="absolute inset-0 flex">
           {COLORS.map((c, i) => (
-            <div key={i} className="tbar h-full flex-1" style={{ background: c, transform: "scaleY(1)" }} />
+            <div key={i} className="tbar relative h-full flex-1 overflow-hidden" style={{ background: c, transform: "scaleY(1)" }}>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-24 opacity-20"
+                style={{
+                  background: "linear-gradient(to bottom, rgb(255 255 255 / 0.9), transparent)",
+                }}
+              />
+            </div>
           ))}
         </div>
         <div ref={label} className="absolute inset-0 grid place-items-center opacity-0">

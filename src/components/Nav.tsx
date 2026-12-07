@@ -198,6 +198,10 @@ export function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <span className="mono hidden items-center gap-2 rounded-full border border-line px-2.5 py-1 text-[0.62rem] opacity-70 md:flex">
+              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+              {BRAND.city.split(",")[0]}
+            </span>
             <ThemeSwitch />
             <div className="hidden xl:block">
               <Btn to="/contact" size="sm" variant="primary">

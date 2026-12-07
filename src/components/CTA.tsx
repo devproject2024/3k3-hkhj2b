@@ -26,9 +26,11 @@ export function CTA({
       { to: "/sitemap", label: "Sitemap" },
     ];
   const scope = useGsap(() => {
-    gsap.to(".cta-a", { yPercent: -60, rotate: 25, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
-    gsap.to(".cta-b", { yPercent: 50, xPercent: -30, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
-    gsap.to(".cta-c", { yPercent: -30, xPercent: 40, rotate: -40, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
+    gsap.to(".cta-a", { yPercent: -70, rotate: 25, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
+    gsap.to(".cta-b", { yPercent: 60, xPercent: -34, scale: 1.1, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
+    gsap.to(".cta-c", { yPercent: -34, xPercent: 44, rotate: -40, ease: "none", scrollTrigger: { trigger: scope.current, scrub: 1, start: "top bottom", end: "bottom top", invalidateOnRefresh: true } });
+    // the headline lifts as it leaves, giving the closing block some momentum
+    gsap.to(".cta-head", { yPercent: -14, ease: "none", scrollTrigger: { trigger: scope.current, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
   });
   return (
     <section ref={scope} className="blk-accent relative overflow-hidden py-24 md:py-36" aria-labelledby="cta-title">
@@ -42,7 +44,7 @@ export function CTA({
         <p className="mono mb-8 flex items-center gap-3">
           <span className="h-[7px] w-[7px] rounded-full bg-current" /> {kicker}
         </p>
-        <h2 id="cta-title" className="t-mega">
+        <h2 id="cta-title" className="cta-head t-mega">
           <Heading as="span" mode="chars" className="block">
             {title[0]}
           </Heading>
