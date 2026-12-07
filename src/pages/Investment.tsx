@@ -226,6 +226,109 @@ function Focus() {
   );
 }
 
+/* ───────── ALLOCATION DONUT — interactive, no chart library ───────── */
+const ALLOC = [
+  { k: "Operating businesses", v: 34, c: "var(--accent)" },
+  { k: "Public markets", v: 26, c: "var(--ink)" },
+  { k: "Real assets", v: 22, c: "var(--peach)" },
+  { k: "Reserve", v: 18, c: "color-mix(in srgb, var(--ink) 40%, transparent)" },
+];
+
+function Allocation() {
+  const [hover, setHover] = useState<number | null>(null);
+  const R = 54;
+  const C = 2 * Math.PI * R;
+  let acc = 0;
+  const segs = ALLOC.map((a, i) => {
+    const len = (a.v / 100) * C;
+    const seg = { ...a, len, off: acc, i };
+    acc += len;
+    return seg;
+  });
+  const shown = hover == null ? null : ALLOC[hover];
+
+  return (
+    <section id="allocation" className="blk-peach relative overflow-hidden px-5 py-24 md:px-10 md:py-32" aria-labelledby="alloc-title">
+      <div className="relative mx-auto grid max-w-[1500px] items-center gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Eyebrow className="mb-6" scramble>
+            Shape of the book
+          </Eyebrow>
+          <h2 id="alloc-title" className="t-xl">
+            <Heading as="span" mode="lines" className="block">
+              Balanced on
+            </Heading>
+            <Heading as="span" mode="lines" delay={0.1} className="serif block text-accent">
+              purpose, not fashion.
+            </Heading>
+          </h2>
+          <p className="t-lead mt-8 max-w-md opacity-85">
+            Illustrative allocation across four sleeves. Point at a sleeve to see its share. Each band has a written reason for
+            existing and a defined job to do.
+          </p>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="flex flex-col items-center gap-10 sm:flex-row sm:justify-center">
+            <div className="relative shrink-0">
+              <svg viewBox="0 0 140 140" className="h-56 w-56 -rotate-90" role="img" aria-label="Illustrative allocation donut chart">
+                <circle cx="70" cy="70" r={R} fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 6" opacity="0.25" />
+                {segs.map((sg) => (
+                  <circle
+                    key={sg.k}
+                    cx="70"
+                    cy="70"
+                    r={R}
+                    fill="none"
+                    stroke={sg.c}
+                    strokeWidth={hover === sg.i ? 22 : 16}
+                    strokeDasharray={`${sg.len} ${C - sg.len}`}
+                    strokeDashoffset={-sg.off}
+                    className="cursor-pointer transition-all duration-500 outline-none"
+                    style={{ opacity: hover == null || hover === sg.i ? 1 : 0.3 }}
+                    onMouseEnter={() => setHover(sg.i)}
+                    onMouseLeave={() => setHover(null)}
+                    onFocus={() => setHover(sg.i)}
+                    onBlur={() => setHover(null)}
+                    tabIndex={0}
+                  />
+                ))}
+              </svg>
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-4xl leading-none tracking-tight">{shown ? `${shown.v}%` : "100%"}</span>
+                <span className="mono mt-2 max-w-[7rem] text-center text-[0.6rem] leading-snug opacity-60">
+                  {shown ? shown.k : "Four sleeves"}
+                </span>
+              </div>
+            </div>
+            <ul className="w-full max-w-xs">
+              {ALLOC.map((a, i) => (
+                <li
+                  key={a.k}
+                  onMouseEnter={() => setHover(i)}
+                  onMouseLeave={() => setHover(null)}
+                  className={cn(
+                    "group flex items-center justify-between gap-4 border-b border-current/15 py-3 transition-all duration-500",
+                    hover === i ? "translate-x-1 opacity-100" : "opacity-80"
+                  )}
+                >
+                  <span className="flex items-center gap-3">
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full transition-transform duration-500 group-hover:scale-125"
+                      style={{ background: a.c }}
+                    />
+                    <span className="text-[0.95rem]">{a.k}</span>
+                  </span>
+                  <span className="mono opacity-70">{a.v}%</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ───────── STACKING PROCESS CARDS ───────── */
 const steps = [
   { n: "01", t: "Understand", cls: "blk-peach", d: "We begin by listening — to your objectives, your constraints and your appetite for risk. Nothing is proposed until the question is clearly framed.", pts: ["Objectives & horizon", "Constraints", "Risk appetite"] },
@@ -355,6 +458,7 @@ export default function Investment() {
         </div>
       </section>
       <Focus />
+      <Allocation />
       <MarqueeBand words={["Understand", "Structure", "Deploy", "Steward"]} tone="accent" rotate={-1} className="py-8" />
       <Process />
       <section className="px-5 pb-24 md:px-10">
