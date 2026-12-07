@@ -840,13 +840,20 @@ export function KineticText({
     };
   }, [lift, weightFrom, weightTo]);
 
+  const words = text.split(" ");
   return (
-    <span ref={ref} className={cn("inline-block", className)} aria-label={text}>
-      {text.split("").map((c, i) => (
-        <span key={i} aria-hidden="true" className="inline-block will-change-transform">
-          <span className="kt-c inline-block transition-[transform,font-weight] duration-300 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]">
-            {c === " " ? "\u00A0" : c}
-          </span>
+    <span ref={ref} className={cn("inline", className)} aria-label={text}>
+      {words.map((word, w) => (
+        <span key={w} aria-hidden="true" className="inline-block whitespace-nowrap">
+          {Array.from(word).map((c, i) => (
+            <span
+              key={i}
+              className="kt-c inline-block will-change-transform transition-[transform,font-weight] duration-300 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]"
+            >
+              {c}
+            </span>
+          ))}
+          {w < words.length - 1 && <span className="inline-block">{"\u00A0"}</span>}
         </span>
       ))}
     </span>

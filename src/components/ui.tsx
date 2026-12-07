@@ -197,7 +197,6 @@ export function Eyebrow({
         <span className="absolute inset-0 animate-[ping-slow_3.4s_cubic-bezier(0,0,.2,1)_infinite] rounded-full bg-accent" />
       </span>
       {typeof children === "string" && scramble ? <Scramble text={children} /> : children}
-      <style>{`@keyframes ping-slow{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.6);opacity:0}}`}</style>
     </p>
   );
 }
