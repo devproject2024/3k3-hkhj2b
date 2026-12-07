@@ -3,6 +3,7 @@ import { Btn, Eyebrow, Heading } from "./ui";
 import { TLink } from "./Transition";
 import { BRAND } from "../lib/brand";
 import { cn } from "../utils/cn";
+import { DrawLine, Reveal } from "./fx";
 
 export type LegalSection = { id: string; h: string; body: ReactNode };
 
@@ -65,6 +66,7 @@ export function LegalPage({
             </Heading>
           </h1>
           <p className="t-lead mt-8 max-w-2xl opacity-80">{standfirst}</p>
+          <DrawLine className="mt-8 max-w-[10rem] !bg-accent" />
           {onThisPage}
         </div>
       </section>
@@ -114,11 +116,13 @@ export function LegalPage({
 
           <div className="lg:col-span-8 lg:col-start-5">
             <article className="copy">
-              {sections.map((s) => (
-                <section key={s.id} id={s.id} data-sec className="scroll-mt-28">
-                  <h2>{s.h}</h2>
-                  {s.body}
-                </section>
+              {sections.map((s, i) => (
+                <Reveal key={s.id} as="section" id={s.id} delay={Math.min(i * 0.02, 0.1)} className="scroll-mt-28">
+                  <div data-sec id={s.id}>
+                    <h2>{s.h}</h2>
+                    {s.body}
+                  </div>
+                </Reveal>
               ))}
               <hr />
               <p className="mono !text-[0.72rem] !normal-case !leading-relaxed !tracking-normal opacity-55">

@@ -9,7 +9,7 @@ import { BRAND } from "../lib/brand";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
 import { scrollToId } from "../lib/motion";
-import { MarqueeBand, WordFade } from "../components/fx";
+import { MarqueeBand, SectionRail, WordFade } from "../components/fx";
 
 /* ───────── Research index: filterable notes ───────── */
 const topics = ["All", "Markets", "Capital", "Software", "Risk"] as const;
@@ -120,6 +120,13 @@ export default function Research() {
 
   return (
     <>
+      <SectionRail
+        targets={[
+          { id: "page-title", label: "Overview" },
+          { id: "notes", label: "Notes" },
+          { id: "digest-title", label: "Digest" },
+        ]}
+      />
       <PageHero
         n="04"
         eyebrow="Research"

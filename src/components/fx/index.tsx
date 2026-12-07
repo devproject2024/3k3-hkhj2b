@@ -33,6 +33,7 @@ export function Reveal({
   once = true,
   start = "top 88%",
   style,
+  id,
 }: {
   children: ReactNode;
   className?: string;
@@ -44,6 +45,7 @@ export function Reveal({
   once?: boolean;
   start?: string;
   style?: CSSProperties;
+  id?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -101,7 +103,7 @@ export function Reveal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return createElement(as, { ref, className, style }, children);
+  return createElement(as, { ref, className, style, id }, children);
 }
 
 /* ───────── Stagger: reveal a group of children in sequence ───────── */

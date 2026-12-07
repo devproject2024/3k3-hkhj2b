@@ -6,7 +6,7 @@ import { CTA } from "../components/CTA";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { img } from "../assets";
-import { HorizontalGallery, MarqueeBand, ScrollTextFill, Tilt, WordFade } from "../components/fx";
+import { HorizontalGallery, MarqueeBand, ScrollTextFill, SectionRail, Tilt, WordFade } from "../components/fx";
 import { cn } from "../utils/cn";
 
 /* ───────── Journal: studio notes, short and dated ───────── */
@@ -112,6 +112,13 @@ export default function Journal() {
 
   return (
     <>
+      <SectionRail
+        targets={[
+          { id: "page-title", label: "Overview" },
+          { id: "journal-title", label: "Entries" },
+          { id: "archive-title", label: "Archive" },
+        ]}
+      />
       <PageHero
         n="08"
         eyebrow="Journal"

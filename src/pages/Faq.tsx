@@ -3,7 +3,7 @@ import { Accordion, Btn, Eyebrow, Heading, RuleList, Shape } from "../components
 import { PageHero } from "../components/PageHero";
 import { CTA } from "../components/CTA";
 import { TLink } from "../components/Transition";
-import { MarqueeBand } from "../components/fx";
+import { MarqueeBand, SectionRail } from "../components/fx";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
 import { cn } from "../utils/cn";
@@ -124,6 +124,13 @@ export default function Faq() {
 
   return (
     <>
+      <SectionRail
+        targets={[
+          { id: "page-title", label: "Overview" },
+          { id: "faq-list-title", label: "Answers" },
+          { id: "still-title", label: "Contact" },
+        ]}
+      />
       <PageHero
         n="07"
         eyebrow="Questions"
