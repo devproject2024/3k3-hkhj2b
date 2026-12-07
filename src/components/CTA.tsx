@@ -31,9 +31,11 @@ export function CTA({
   });
   return (
     <section ref={scope} className="blk-accent relative overflow-hidden py-24 md:py-36" aria-labelledby="cta-title">
-      <Shape k="arch" className="cta-a absolute -left-10 top-10 h-56 w-28 bg-[#2b1414]/90 md:left-[6%] md:h-80 md:w-40" />
-      <Shape k="circle" className="cta-b absolute right-[8%] top-24 h-24 w-24 bg-[#ffb397] md:h-40 md:w-40" />
-      <Shape k="quarter" className="cta-c absolute bottom-24 right-[26%] h-28 w-28 bg-[#f6f0e8] md:h-44 md:w-44" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <Shape k="arch" className="cta-a absolute -left-10 top-10 h-56 w-28 bg-[#2b1414]/20 md:left-[6%] md:h-80 md:w-40" />
+        <Shape k="circle" className="cta-b absolute right-[8%] top-24 h-24 w-24 bg-[#ffb397]/40 md:h-40 md:w-40" />
+        <Shape k="quarter" className="cta-c absolute bottom-24 right-[26%] h-28 w-28 bg-[#2b1414]/10 md:h-44 md:w-44" />
+      </div>
 
       <div className="relative mx-auto max-w-[1500px] px-5 md:px-10">
         <p className="mono mb-8 flex items-center gap-3">
@@ -77,13 +79,15 @@ export function CTA({
           </Magnetic>
         </div>
       </div>
-      <Marquee
-        className="relative mt-24 border-y border-current/25 py-4"
-        sepClass="text-current opacity-60"
-        items={["Investment", "Trading", "Financial services", "Software development", "Technology solutions"]}
-        itemClass="t-md !font-semibold"
-        speed={50}
-      />
+      <div className="relative z-10 mt-24 border-y border-[#2b1414]/30 bg-[#2b1414] py-4 text-[#f6f0e8]">
+        <Marquee
+          className="relative"
+          sepClass="text-[#ffb397]"
+          items={["Investment", "Trading", "Financial services", "Software development", "Technology solutions"]}
+          itemClass="t-md !font-semibold"
+          speed={50}
+        />
+      </div>
     </section>
   );
 }

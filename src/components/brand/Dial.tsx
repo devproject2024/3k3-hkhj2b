@@ -39,7 +39,7 @@ export function Dial({
       viewBox="0 0 100 100"
       width={size ?? "100%"}
       height={size ?? "100%"}
-      className={cn("dial", className)}
+      className={cn("dial h-full w-full", className)}
       aria-hidden="true"
       focusable="false"
     >

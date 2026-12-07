@@ -218,10 +218,10 @@ const principles: {
 function Figure({ fig }: { fig: Fig }) {
   if (fig === "dial") {
     return (
-      <div className="principle-fig relative grid h-full w-full place-items-center">
-        <div className="relative aspect-square w-[78%]">
+      <div className="principle-fig grid h-full w-full place-items-center p-6">
+        <div className="relative aspect-square w-[86%] max-w-[18rem]">
           <Dial progress={0.85} className="absolute inset-0 h-full w-full text-[var(--ink)]" />
-          <span className="absolute inset-[30%] block rounded-full bg-accent" />
+          <span className="absolute inset-[31%] block rounded-full bg-accent" />
         </div>
       </div>
     );
