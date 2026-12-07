@@ -5,7 +5,7 @@ import { Logo } from "./ui";
 import { TLink } from "./Transition";
 import { BRAND } from "../lib/brand";
 import { Asterisk } from "./brand/Dial";
-import { DrawLine } from "./fx";
+import { DrawLine, HoverLink } from "./fx";
 
 function Clock() {
   const [t, setT] = useState("");
@@ -158,9 +158,9 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-current/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="mono mb-3 opacity-50">Say hello</h2>
-            <a href={`mailto:${BRAND.email}`} className="t-md inline-block border-b border-current/30 pb-1 hover:border-accent">
+            <HoverLink href={`mailto:${BRAND.email}`} className="t-md inline-block border-b border-current/30 pb-1 hover:border-accent">
               {BRAND.email}
-            </a>
+            </HoverLink>
           </div>
           <p className="mono max-w-sm opacity-55">
             {BRAND.hours}

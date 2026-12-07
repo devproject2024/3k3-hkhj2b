@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Btn, CornerArc, Eyebrow, Fade, Heading, MaskImage, Marquee, RuleList, SectionHead, Shape } from "../components/ui";
 import { Dial } from "../components/brand/Dial";
-import { ChapterMark, LensImage, MarqueeBand, SectionRail, WordFade } from "../components/fx";
+import { ChapterMark, LensImage, MarqueeBand, SectionRail, ShimmerText, Spotlight, WordFade } from "../components/fx";
 
 import { Compass, Code2, Database, Layers, Wrench } from "lucide-react";
 import { CTA } from "../components/CTA";
@@ -454,7 +454,8 @@ function Work() {
         />
         <div className="grid gap-4 md:grid-cols-3" data-stagger="40">
           {projects.map((p) => (
-            <article key={p.n} className="card-spin lift group relative flex flex-col justify-between overflow-hidden rounded-[1.4rem] border bg-bg p-7 hairline">
+            <Spotlight key={p.n} className="card-spin lift overflow-hidden rounded-[1.4rem] border bg-bg hairline" strength={0.1}>
+              <article className="group relative flex flex-col justify-between p-7">
               <div className="flex items-start justify-between">
                 <span className="mono opacity-55">{p.n}</span>
                 <Dial progress={p.load} className="h-12 w-12 text-[var(--ink)] transition-transform duration-[1100ms] [transition-timing-function:cubic-bezier(.65,0,.2,1)] group-hover:rotate-45" />
@@ -465,7 +466,8 @@ function Work() {
                 <p className="mt-3 text-[0.96rem] leading-relaxed opacity-75">{p.d}</p>
                 <RuleList className="mt-6" items={p.impact} numbered={false} />
               </div>
-            </article>
+              </article>
+            </Spotlight>
           ))}
         </div>
       </div>
@@ -615,7 +617,7 @@ function Craft() {
               Quiet details,
             </Heading>
             <Heading as="span" mode="lines" delay={0.1} className="serif block text-accent">
-              loud results.
+              <ShimmerText>loud results.</ShimmerText>
             </Heading>
           </h2>
           <WordFade className="t-lead mt-8 max-w-lg opacity-90">

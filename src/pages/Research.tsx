@@ -9,7 +9,7 @@ import { BRAND } from "../lib/brand";
 import { img } from "../assets";
 import { cn } from "../utils/cn";
 import { scrollToId } from "../lib/motion";
-import { MarqueeBand, SectionRail, WordFade } from "../components/fx";
+import { MarqueeBand, ProgressRail, SectionRail, WordFade } from "../components/fx";
 
 /* ───────── Research index: filterable notes ───────── */
 const topics = ["All", "Markets", "Capital", "Software", "Risk"] as const;
@@ -173,7 +173,8 @@ export default function Research() {
       </section>
 
       {/* Notes */}
-      <section id="notes" className="ambient px-5 py-16 md:px-10 md:py-24" aria-labelledby="notes-title">
+      <section id="notes" className="ambient relative px-5 py-16 md:px-10 md:py-24" aria-labelledby="notes-title">
+        <ProgressRail className="left-1 md:left-4" />
         <div className="mx-auto max-w-[1500px]">
           <h2 id="notes-title" className="sr-only">
             Research notes
