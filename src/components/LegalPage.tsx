@@ -52,7 +52,7 @@ export function LegalPage({
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1500px]">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <Eyebrow>
+            <Eyebrow scramble>
               {n} — {title}
             </Eyebrow>
             <span className="mono hidden opacity-60 md:block">Last updated {updated}</span>
