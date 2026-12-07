@@ -1074,9 +1074,11 @@ export function HorizontalGallery({
   const scope = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const [armed, setArmed] = useState(false);
 
   useLayoutEffect(() => {
     if (reduced()) return;
+    setArmed(true);
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px)", () => {
       const t = track.current!;
@@ -1122,7 +1124,10 @@ export function HorizontalGallery({
     <section ref={scope} className={cn("relative overflow-hidden lg:h-screen", className)}>
       <div
         ref={track}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 md:px-10 lg:h-full lg:w-max lg:snap-none lg:items-center lg:gap-8 lg:overflow-visible lg:pb-0"
+        className={cn(
+          "flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 md:px-10 lg:items-center lg:gap-8",
+          armed ? "lg:h-full lg:w-max lg:snap-none lg:overflow-visible lg:pb-0" : "lg:gap-6 lg:pb-6"
+        )}
       >
         {children.map((child, i) => (
           <div
@@ -1202,7 +1207,10 @@ export function SectionRail({
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (reduced()) return;
+    if (reduced()) {
+      setVisible(true);
+      return;
+    }
     const els = targets.map((t) => document.getElementById(t.id)).filter(Boolean) as HTMLElement[];
     if (!els.length) return;
     const triggers: ScrollTrigger[] = [];
