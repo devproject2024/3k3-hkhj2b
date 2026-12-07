@@ -24,8 +24,12 @@ export function Hero() {
     gsap.to(".h-l3", { xPercent: -4, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
     gsap.to(".h-imgwrap", { yPercent: 14, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
 
-    // ribbon that slides with scroll
-    gsap.to(".hero-ribbon", { xPercent: -18, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
+    // ribbon that slides with scroll (the band lives in <MarqueeBand>, outside
+    // this section's DOM scope, so target it in the document)
+    const ribbon = document.querySelector(".hero-ribbon");
+    if (ribbon) {
+      gsap.to(ribbon, { xPercent: -18, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
+    }
 
     // mouse-reactive depth layers
     let cleanMouse = () => {};
@@ -162,7 +166,7 @@ export function Ticker() {
       <MarqueeBand
         words={["Investment", "Trading", "Financial services", "Software development", "Technology solutions"]}
         rotate={-1.2}
-        className="py-4"
+        className="hero-ribbon py-4"
       />
     </div>
   );

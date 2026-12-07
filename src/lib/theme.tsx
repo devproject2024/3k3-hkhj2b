@@ -31,13 +31,23 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         const x = pt.clientX;
         const y = pt.clientY;
         const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        const t = doc.startViewTransition(apply);
-        t.ready.then(() =>
-          document.documentElement.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-            { duration: 950, easing: "cubic-bezier(.7,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
-          )
-        );
+        let t: { ready: Promise<void>; finished?: Promise<void> };
+        try {
+          t = doc.startViewTransition(apply);
+        } catch {
+          document.documentElement.classList.add("theme-anim");
+          apply();
+          setTimeout(() => document.documentElement.classList.remove("theme-anim"), 700);
+          return;
+        }
+        Promise.resolve(t?.ready)
+          .catch(() => {})
+          .then(() => {
+            document.documentElement.animate(
+              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+              { duration: 950, easing: "cubic-bezier(.7,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
+            );
+          });
       } else {
         document.documentElement.classList.add("theme-anim");
         apply();

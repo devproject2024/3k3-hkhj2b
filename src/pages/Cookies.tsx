@@ -1,4 +1,5 @@
 import { LegalPage } from "../components/LegalPage";
+import { TLink } from "../components/Transition";
 import { CTA } from "../components/CTA";
 import { useSeo } from "../lib/seo";
 import { BRAND } from "../lib/brand";
@@ -111,7 +112,7 @@ export default function Cookies() {
                 </p>
                 <p>
                   For the full picture of how we handle personal data, see the{" "}
-                  <a href="#/privacy">privacy policy</a>.
+                  <TLink to="/privacy" className="tlink">privacy policy</TLink>
                 </p>
               </>
             ),

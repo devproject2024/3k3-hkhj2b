@@ -8,6 +8,14 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export { gsap, ScrollTrigger, SplitText };
 
+/** Resolves once webfonts are measurable. Never rejects, and tolerates
+ *  environments without the Font Loading API (older Safari, SSR, some
+ *  embedded webviews) so a missing `document.fonts` can never break a heading. */
+export const fontsReady = (): Promise<void> => {
+  const f = typeof document !== "undefined" ? (document as Document & { fonts?: FontFaceSet }).fonts : undefined;
+  return f && f.ready ? Promise.resolve(f.ready).then(() => undefined).catch(() => undefined) : Promise.resolve();
+};
+
 export const reduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const fine = () =>
@@ -94,7 +102,7 @@ export function useReveal<T extends HTMLElement>({
     let st: ScrollTrigger | undefined;
     let off = () => {};
     let dead = false;
-    document.fonts.ready.then(() => {
+    fontsReady().then(() => {
       if (dead) return;
       split = new SplitText(el, {
         type: mode === "chars" ? "chars,words" : mode === "words" ? "words" : "lines",

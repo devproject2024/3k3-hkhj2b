@@ -1,4 +1,5 @@
 import { LegalPage } from "../components/LegalPage";
+import { TLink } from "../components/Transition";
 import { CTA } from "../components/CTA";
 import { SectionHead } from "../components/ui";
 import { useSeo } from "../lib/seo";
@@ -165,7 +166,7 @@ export default function Privacy() {
                 <p>
                   We set no advertising cookies and use no third-party trackers. The only persistent state is your theme
                   preference and, where applicable, a session cookie issued by our identity provider when you sign in. See the{" "}
-                  <a href="#/cookies">cookie policy</a> for detail.
+                  <TLink to="/cookies" className="tlink">cookie policy</TLink> for detail.
                 </p>
               </>
             ),

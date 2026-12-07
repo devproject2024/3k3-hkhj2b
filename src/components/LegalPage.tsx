@@ -117,11 +117,11 @@ export function LegalPage({
           <div className="lg:col-span-8 lg:col-start-5">
             <article className="copy">
               {sections.map((s, i) => (
-                <Reveal key={s.id} as="section" id={s.id} delay={Math.min(i * 0.02, 0.1)} className="scroll-mt-28">
-                  <div data-sec id={s.id}>
+                <Reveal key={s.id} as="div" delay={Math.min(i * 0.02, 0.1)}>
+                  <section data-sec id={s.id} className="scroll-mt-28">
                     <h2>{s.h}</h2>
                     {s.body}
-                  </div>
+                  </section>
                 </Reveal>
               ))}
               <hr />

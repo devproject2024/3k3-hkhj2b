@@ -1,4 +1,4 @@
-import { createElement, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { createElement, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { cn } from "../utils/cn";
 import { fine, gsap, reduced, scrollToId, ScrollTrigger, useFadeUp, useReveal } from "../lib/motion";
@@ -705,17 +705,20 @@ export function Accordion({
   onDark?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const uid = useId().replace(/:/g, "");
   return (
     <ul className={cn("border-b hairline", className)}>
       {items.map((f, i) => {
         const on = open === i;
+        const panelId = `acc-${uid}-${i}`;
         return (
           <li key={f.q} className="border-t hairline">
             <h3>
               <button
                 type="button"
                 aria-expanded={on}
-                aria-controls={`acc-${i}`}
+                aria-controls={panelId}
+                id={`${panelId}-btn`}
                 onClick={() => setOpen(on ? -1 : i)}
                 className="group flex w-full items-center justify-between gap-6 py-5 text-left md:py-6"
               >
@@ -735,7 +738,9 @@ export function Accordion({
               </button>
             </h3>
             <div
-              id={`acc-${i}`}
+              id={panelId}
+              role="region"
+              aria-labelledby={`${panelId}-btn`}
               className={cn(
                 "grid transition-[grid-template-rows] duration-500 [transition-timing-function:cubic-bezier(.7,0,.2,1)]",
                 on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"

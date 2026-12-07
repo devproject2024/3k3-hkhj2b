@@ -652,7 +652,7 @@ export default function Software() {
     <>
       <SectionRail
         targets={[
-          { id: "page-title", label: "Overview" },
+          { id: "sw-title", label: "Overview" },
           { id: "capabilities", label: "Capabilities" },
           { id: "ship", label: "How we ship" },
           { id: "work", label: "Work" },
