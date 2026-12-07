@@ -1128,12 +1128,12 @@ export function HorizontalGallery({
   }, []);
 
   return (
-    <section ref={scope} className={cn("relative overflow-hidden lg:h-screen", className)}>
+    <section ref={scope} className={cn("relative overflow-hidden lg:flex lg:h-screen lg:flex-col lg:justify-center", className)}>
       <div
         ref={track}
         className={cn(
           "flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 md:px-10 lg:items-center lg:gap-8",
-          armed ? "lg:h-full lg:w-max lg:snap-none lg:overflow-visible lg:pb-0" : "lg:gap-6 lg:pb-6"
+          armed ? "lg:min-h-0 lg:w-max lg:flex-1 lg:snap-none lg:overflow-visible lg:pb-0" : "lg:gap-6 lg:pb-6"
         )}
       >
         {children.map((child, i) => (
