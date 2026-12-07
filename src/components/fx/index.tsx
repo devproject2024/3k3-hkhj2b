@@ -1140,7 +1140,7 @@ export function HorizontalGallery({
           <div
             key={i}
             className={cn(
-              "hg-panel w-[82vw] shrink-0 snap-center will-change-transform md:w-[56vw] lg:w-[42vw] xl:w-[36vw]",
+              "hg-panel w-[82vw] shrink-0 snap-center will-change-transform md:w-[56vw] lg:w-[36vw] xl:w-[32vw] lg:[&_figure>div]:max-h-[58vh]",
               panelClass
             )}
           >
