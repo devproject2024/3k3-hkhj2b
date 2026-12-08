@@ -111,7 +111,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         </div>
         <div ref={label} className="absolute inset-0 grid place-items-center opacity-0">
           <div className="flex flex-col items-center gap-5 text-[#f6f0e8]">
-            <Logo size={56} mono />
+            <Logo size={56} />
             <span ref={labelText} className="t-lg">
               ARQUENOX
             </span>

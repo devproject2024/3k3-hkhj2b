@@ -111,7 +111,7 @@ export function Footer() {
           </div>
           <div className="footer-panel footer-brand">
             <TLink to="/" className="inline-flex items-center gap-3">
-              <Logo size={34} mono />
+              <Logo size={34} />
               <span className="t-md">ARQUENOX</span>
             </TLink>
           </div>

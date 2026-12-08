@@ -3,20 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "../utils/cn";
 import { fine, gsap, reduced, ScrollTrigger, useFadeUp, useReveal } from "../lib/motion";
 import { TLink } from "./Transition";
+import logo from "../assets/arquenox.svg?inline";
 
 /* ───────── Logo: four tiles — quarter, arch, sphere, quarter ───────── */
-export function Logo({ size = 36, mono = false }: { size?: number; mono?: boolean }) {
-  const a = mono ? "#f6f0e8" : "var(--accent)";
-  const b = mono ? "#f6f0e8" : "var(--ink)";
-  const c = mono ? "#f6f0e8" : "var(--peach)";
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="shrink-0">
-      <path className="logo-t1" d="M0 18A18 18 0 0 1 18 0V18Z" fill={a} />
-      <path className="logo-t2" d="M22 18V9A9 9 0 0 1 40 9V18Z" fill={b} />
-      <circle className="logo-t3" cx="9" cy="31" r="9" fill={b} />
-      <path className="logo-t4" d="M22 22H40A18 18 0 0 1 22 40Z" fill={c} />
-    </svg>
-  );
+export function Logo({ size = 36 }: { size?: number }) {
+  return <img src={logo} width={size} height={size} alt="" className="shrink-0" />;
 }
 
 /* ───────── Magnetic wrapper ───────── */
