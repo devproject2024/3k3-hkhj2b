@@ -1,0 +1,10 @@
+{
+  "slug": "mira-sen",
+  "name": "Mira Sen",
+  "role": "Co-founder, Product & Engineering",
+  "founder": true,
+  "sample": true,
+  "bio": "Mira Sen is a fictional co-founder. Her work in this example starts with observing how financial teams make decisions and building software that helps them trace a result back to its source.",
+  "idea": "Put the research, the decisions and the tools in the same conversation from the start.",
+  "principles": ["Make the reason behind a decision visible.", "Build for the second person who has to use the system."]
+}

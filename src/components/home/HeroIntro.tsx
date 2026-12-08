@@ -125,7 +125,7 @@ export function Hero() {
 
         <div className="relative z-10 mt-10 grid items-end gap-8 md:mt-6 md:grid-cols-12">
           <p className="h-fade t-lead max-w-lg md:col-span-5">
-            Tessera invests capital, trades markets and builds software — a single company of specialists, held together by
+            ARQUENOX invests capital, trades markets and builds software — a single company of specialists, held together by
             design and discipline.
           </p>
           <div className="h-fade flex flex-wrap gap-3 md:col-span-5 md:col-start-6">
@@ -178,12 +178,12 @@ export function Manifesto() {
         </div>
         <div className="lg:col-span-10">
           <h2 id="manifesto-title" className="sr-only">
-            About Tessera
+            About ARQUENOX
           </h2>
           <ScrollWords
             className="font-display text-[clamp(2rem,5.3vw,5.6rem)] font-[600] leading-[1.04] tracking-[-0.035em]"
             tokens={[
-              "Tessera is a company of four disciplines under one roof — investing capital,",
+              "ARQUENOX is a company of four disciplines under one roof — investing capital,",
               { img: img.stones, alt: "Stacked stones and a red sphere on a plinth" },
               "trading markets, delivering financial services and building software.",
               "Each practice works on its own terms.",
@@ -193,9 +193,9 @@ export function Manifesto() {
           />
           <div className="mt-14 flex flex-wrap items-center gap-6">
             <Btn to="/about" variant="outline">
-              About Tessera
+              About ARQUENOX
             </Btn>
-            <span className="mono max-w-xs opacity-60">The name: a tessera is a single tile in a mosaic.</span>
+            <span className="mono max-w-xs opacity-60">Four disciplines, one company.</span>
           </div>
         </div>
       </div>

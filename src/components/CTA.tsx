@@ -19,9 +19,9 @@ export function CTA({
   });
   return (
     <section ref={scope} className="blk-accent relative overflow-hidden py-24 md:py-36" aria-labelledby="cta-title">
-      <Shape k="arch" className="cta-a absolute -left-10 top-10 h-56 w-28 bg-[#2b1414]/90 md:left-[6%] md:h-80 md:w-40" />
+      <Shape k="arch" className="cta-a absolute -left-10 top-10 h-56 w-28 bg-[var(--cta-dome)] md:left-[6%] md:h-80 md:w-40" />
       <Shape k="circle" className="cta-b absolute right-[8%] top-24 h-24 w-24 bg-[#ffb397] md:h-40 md:w-40" />
-      <Shape k="quarter" className="cta-c absolute bottom-24 right-[26%] h-28 w-28 bg-[#f6f0e8] md:h-44 md:w-44" />
+      <Shape k="quarter" className="cta-c absolute bottom-24 right-[26%] h-28 w-28 bg-[var(--bg)] md:h-44 md:w-44" />
 
       <div className="relative mx-auto max-w-[1500px] px-5 md:px-10">
         <p className="mono mb-8 flex items-center gap-3">

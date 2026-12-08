@@ -1,3 +1,4 @@
+import { ExploreLinks } from "./Explore";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Btn, Eyebrow, Heading, MaskImage, Marquee, Shape } from "../components/ui";
 import { CTA } from "../components/CTA";
@@ -110,7 +111,7 @@ const caps = [
   { t: "Product strategy & design", d: "Turning an idea into something buildable: research, scoping, interface and interaction design.", pts: ["Discovery workshops", "UX & interface design", "Prototyping"], cls: "blk-peach lg:col-span-7 lg:min-h-[30rem] rounded-tl-[6rem]", shape: "circle" },
   { t: "Web & mobile engineering", d: "Fast, accessible, maintainable front-ends and back-ends for the web and for mobile devices.", pts: ["Web applications", "Mobile apps", "APIs & back-ends"], cls: "blk-deep lg:col-span-5 lg:min-h-[30rem] lg:mt-20 rounded-br-[6rem]", shape: "arch" },
   { t: "Platforms & integrations", d: "Connecting systems so information moves cleanly between teams, partners and providers.", pts: ["System integration", "Workflow automation", "Partner APIs"], cls: "blk-accent lg:col-span-4 lg:min-h-[26rem] rounded-tr-[6rem]", shape: "quarter" },
-  { t: "Financial & data systems", d: "Software for the demands of finance: reconciliation, reporting, analysis tooling and secure data handling.", pts: ["Reporting tools", "Data pipelines", "Internal tooling"], cls: "bg-surface border hairline lg:col-span-4 lg:min-h-[26rem] lg:-mt-10 rounded-bl-[6rem]", shape: "pill" },
+  { t: "Financial & data systems", d: "Software for the demands of finance: reconciliation, reporting, analysis tooling and secure data handling.", pts: ["Reporting tools", "Data pipelines", "Internal tooling"], cls: "bg-surface border hairline lg:col-span-4 lg:min-h-[26rem] rounded-bl-[6rem]", shape: "pill" },
   { t: "Technology solutions", d: "Practical advice and delivery for modernising legacy systems and choosing the right foundations.", pts: ["Modernisation", "Architecture review", "Technical advisory"], cls: "blk-peach lg:col-span-4 lg:min-h-[26rem] rounded-tl-[6rem]", shape: "quarter2" },
 ] as const;
 
@@ -131,24 +132,24 @@ function Capabilities() {
             From a first sketch to a production platform — five capabilities, available individually or as one team.
           </p>
         </div>
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="grid items-start gap-4 lg:grid-cols-12">
           {caps.map((c, i) => (
             <article
               key={c.t}
               tabIndex={0}
-              className={cn("group relative flex flex-col justify-between overflow-hidden p-7 outline-none md:p-10", c.cls)}
+              className={cn("group relative flex flex-col justify-between overflow-hidden p-7 md:p-10", c.cls)}
             >
               <div className="flex items-start justify-between">
                 <span className="mono">0{i + 1}</span>
                 <Shape
                   k={c.shape}
-                  className="h-16 w-16 bg-current opacity-90 transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:rotate-[135deg] group-hover:scale-125 group-focus-visible:rotate-[135deg] md:h-24 md:w-24"
+                  className="h-16 w-16 bg-current opacity-90 transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(.7,0,.2,1)] motion-safe:group-hover:-translate-x-2 motion-safe:group-hover:scale-90 motion-safe:group-focus-visible:-translate-x-2 motion-safe:group-focus-visible:scale-90 md:h-24 md:w-24"
                 />
               </div>
               <div className="mt-16">
                 <h3 className="t-lg !text-[clamp(1.9rem,3.6vw,3.6rem)]">{c.t}</h3>
                 <p className="t-lead mt-4 max-w-md opacity-85">{c.d}</p>
-                <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-700 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] max-lg:grid-rows-[1fr]">
+                <div className="grid grid-rows-[0fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-700 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] pointer-coarse:grid-rows-[1fr] max-lg:grid-rows-[1fr]">
                   <ul className="overflow-hidden">
                     {c.pts.map((p) => (
                       <li key={p} className="mono flex items-center gap-3 border-t py-3 hairline first:mt-6">
@@ -180,15 +181,21 @@ function Ship() {
   const scope = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const blocks = Array.from(scope.current!.querySelectorAll<HTMLElement>(".ship-block"));
-    const sts = blocks.map((b, i) =>
-      ScrollTrigger.create({
-        trigger: b,
-        start: "top 55%",
-        end: "bottom 55%",
-        onToggle: (s) => s.isActive && setActive(i),
-      })
-    );
-    return () => sts.forEach((s) => s.kill());
+    const update = () => {
+      const middle = window.innerHeight * 0.5;
+      const next = blocks.findIndex(block => block.getBoundingClientRect().bottom > middle);
+      setActive(next < 0 ? blocks.length - 1 : next);
+    };
+    const trigger = ScrollTrigger.create({
+      trigger: blocks[0],
+      endTrigger: blocks[blocks.length - 1],
+      start: "top center",
+      end: "bottom center",
+      onUpdate: update,
+      onRefresh: update,
+    });
+    update();
+    return () => trigger.kill();
   }, []);
   return (
     <section ref={scope} className="blk-bg2 px-5 md:px-10" aria-labelledby="ship-title">
@@ -205,7 +212,7 @@ function Ship() {
           <div className="hidden lg:block" aria-live="polite">
             <div className="flex items-end gap-6">
               <div className="h-[0.8em] overflow-hidden font-display text-[clamp(8rem,17vw,18rem)] font-[800] leading-[0.8]" style={{ fontStretch: "75%" }}>
-                <div className="transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(.7,0,.2,1)]" style={{ transform: `translateY(-${active * 100}%)` }}>
+                <div className="transition-transform duration-300 motion-reduce:transition-none" style={{ transform: `translateY(-${active * 100 / phases.length}%)` }}>
                   {phases.map((_, i) => (
                     <div key={i} className="h-[0.8em] leading-[0.8]">
                       0{i + 1}
@@ -214,7 +221,7 @@ function Ship() {
                 </div>
               </div>
               <div className="mb-3 h-[2.4rem] overflow-hidden text-accent t-md">
-                <div className="transition-transform duration-[900ms] [transition-timing-function:cubic-bezier(.7,0,.2,1)]" style={{ transform: `translateY(-${active * 100}%)` }}>
+                <div className="transition-transform duration-300 motion-reduce:transition-none" style={{ transform: `translateY(-${active * 100 / phases.length}%)` }}>
                   {phases.map((p) => (
                     <div key={p.t} className="h-[2.4rem] leading-[2.4rem]">
                       {p.t}
@@ -316,6 +323,7 @@ export default function Software() {
       <Capabilities />
       <Ship />
       <Craft />
+      <ExploreLinks title="Project reading" links={["blog", "research", "faq"]} />
       <CTA title={["Build it", "properly."]} kicker="Brief us on a project" />
     </>
   );

@@ -163,7 +163,7 @@ export function Why() {
                 Why
               </Heading>
               <Heading as="span" mode="lines" delay={0.1} className="serif block text-accent">
-                Tessera.
+                ARQUENOX.
               </Heading>
             </h2>
             <p className="t-lead mt-8 max-w-sm opacity-80">

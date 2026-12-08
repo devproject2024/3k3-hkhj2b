@@ -116,7 +116,7 @@ export function Btn({
   let el: ReactNode;
   if (to) {
     el = (
-      <TLink to={to} className={cls} aria-label={label}>
+      <TLink to={to} className={cls} aria-label={label} onClick={onClick}>
         {inner}
       </TLink>
     );

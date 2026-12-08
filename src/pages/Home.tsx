@@ -1,3 +1,4 @@
+import { ExploreLinks } from "./Explore";
 import { Hero, Ticker, Manifesto, Disciplines } from "../components/home/HeroIntro";
 import { Chapters, Philosophy } from "../components/home/Story";
 import { Work, Why } from "../components/home/Proof";
@@ -14,6 +15,7 @@ export default function Home() {
       <Philosophy />
       <Work />
       <Why />
+      <ExploreLinks title="Explore ARQUENOX" links={["research", "blog", "careers"]} />
       <CTA />
     </>
   );

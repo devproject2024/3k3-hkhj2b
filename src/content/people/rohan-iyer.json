@@ -1,0 +1,10 @@
+{
+  "slug": "rohan-iyer",
+  "name": "Rohan Iyer",
+  "role": "Co-founder, Research & Strategy",
+  "founder": true,
+  "sample": true,
+  "bio": "Rohan Iyer is a fictional co-founder. In this example, he brings research and risk assessment into project planning so that a team can identify which assumptions matter before committing resources.",
+  "idea": "Make the assumptions explicit before asking a team to act on a conclusion.",
+  "principles": ["Decide what evidence would change your mind.", "Keep a record of the trade-offs behind each decision."]
+}

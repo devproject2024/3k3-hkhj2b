@@ -1,0 +1,8 @@
+{
+  "slug": "xyz",
+  "name": "XYZ",
+  "role": "Product Engineer",
+  "sample": true,
+  "bio": "XYZ is an example employee profile for the ARQUENOX team directory. In this scenario, they turn design prototypes into interfaces and build the tools that make those interfaces easier to maintain.",
+  "principles": ["Make complex workflows easy to follow.", "Design for the person maintaining the system next."]
+}
