@@ -2,14 +2,15 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Btn, Eyebrow, Fade, Heading } from "../ui";
 import { img } from "../../assets";
+import { sampleProject } from "../../pages/Projects";
 import { cn } from "../../utils/cn";
 
 /* ──────────────── SELECTED WORK — expanding slices ──────────────── */
 const works = [
-  { n: "01", tag: "Investment", title: "[Project name]", image: img.stairs, alt: "Spiral concrete staircase seen from below" },
-  { n: "02", tag: "Software", title: "[Project name]", image: img.paper, alt: "Folded paper architecture model" },
-  { n: "03", tag: "Financial services", title: "[Project name]", image: img.wall, alt: "Rose plaster wall with an arched doorway" },
-  { n: "04", tag: "Technology solutions", title: "[Project name]", image: img.shadow, alt: "Palm shadows on a warm wall" },
+  { n: "01", tag: "Investment", title: "Case study preview", image: img.stairs, alt: "Spiral concrete staircase seen from below" },
+  { n: "02", tag: "Software", title: sampleProject.title, image: img.paper, alt: "Folded paper architecture model" },
+  { n: "03", tag: "Financial services", title: "Case study preview", image: img.wall, alt: "Rose plaster wall with an arched doorway" },
+  { n: "04", tag: "Technology solutions", title: "Case study preview", image: img.shadow, alt: "Palm shadows on a warm wall" },
 ];
 
 export function Work({ heading = true }: { heading?: boolean }) {
@@ -32,9 +33,8 @@ export function Work({ heading = true }: { heading?: boolean }) {
             </div>
             <div className="flex flex-col justify-end gap-4 lg:col-span-4">
               <p className="t-lead opacity-80">
-                A preview of how case studies will appear. Each slice expands to reveal the brief, our role and the outcome.
+                Explore our approach to project work, including a fictional software case study.
               </p>
-              <p className="mono text-accent">[ Placeholder content — replace with real engagements ]</p>
             </div>
           </div>
         )}
@@ -98,8 +98,7 @@ export function Work({ heading = true }: { heading?: boolean }) {
                   </div>
                   <h3 className="t-lg !text-[clamp(2rem,4vw,4rem)]">{w.title}</h3>
                   <p className="max-w-md opacity-85">
-                    Replace with a short summary: the brief, what we did and what changed. Add client name, scope and outcomes
-                    only when they can be verified.
+                    {w.title === sampleProject.title ? "Fictional case study. " + sampleProject.summary : "Case study in preparation."}
                   </p>
                 </div>
                 <span
@@ -116,7 +115,8 @@ export function Work({ heading = true }: { heading?: boolean }) {
           })}
         </div>
 
-        <Fade className="mt-12 flex justify-center">
+        <Fade className="mt-12 flex flex-wrap justify-center gap-3">
+          <Btn to="/projects">View all projects</Btn>
           <Btn to="/contact" variant="secondary">
             Start your project
           </Btn>

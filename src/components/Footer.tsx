@@ -86,7 +86,7 @@ const disciplines = [
   ["/software", "Technology solutions"],
 ];
 const company = [["/", "Home"], ["/about", "About"], ["/contact", "Contact"], ["/login", "Log in"], ["/signup", "Sign up"]];
-const resources = Object.entries(pages).map(([path, page]) => ["/" + path, page.label]);
+const resources = [["/projects", "Projects"], ...Object.entries(pages).map(([path, page]) => ["/" + path, page.label])];
 
 function FooterLinks({ title, links }: { title: string; links: string[][] }) {
   return (

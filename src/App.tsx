@@ -15,6 +15,7 @@ import Software from "./pages/Software";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 
+import { Projects, ProjectCaseStudy, sampleProject } from "./pages/Projects";
 import { people, PersonPage } from "./pages/People";
 import { ResearchPage } from "./pages/Research";
 import { research } from "./content/research";
@@ -30,6 +31,8 @@ const TITLES: Record<string, string> = {
   ...Object.fromEntries(policyPaths.map(key => ["/" + key, legalPages[key].title + " — ARQUENOX"])),
   ...Object.fromEntries(people.map(person => ["/people/" + person.slug, person.name + " — ARQUENOX"])),
   ...Object.fromEntries(research.map(entry => ["/research/" + entry.slug, entry.title + " — ARQUENOX"])),
+  "/projects": "Projects — ARQUENOX",
+  [sampleProject.path]: "Ledgerline — ARQUENOX",
   [jobPath]: "Product Designer · Sample role — ARQUENOX",
   "/account": "Your account — ARQUENOX",
   "/login": "Log in — ARQUENOX",
@@ -83,6 +86,8 @@ function Shell() {
           {policyPaths.map(page => <Route key={page} path={"/" + page} element={<LegalPage key={page} page={page} />} />)}
           {people.map(person => <Route key={person.slug} path={"/people/" + person.slug} element={<PersonPage key={person.slug} person={person} />} />)}
           {research.map(entry => <Route key={entry.slug} path={"/research/" + entry.slug} element={<ResearchPage key={entry.slug} entry={entry} />} />)}
+          <Route path="/projects" element={<Projects />} />
+          <Route path={sampleProject.path} element={<ProjectCaseStudy />} />
           <Route path={jobPath} element={<Job />} />
           <Route path="/login" element={<AccountPage key="login" mode="login" />} />
           <Route path="/signup" element={<AccountPage key="signup" mode="signup" />} />
