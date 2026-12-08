@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { rememberTheme } from "./storagePreferences";
 import { reduced } from "./motion";
 
 type Theme = "light" | "dark";
@@ -19,11 +20,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const next: Theme = theme === "light" ? "dark" : "light";
       const apply = () => {
         document.documentElement.dataset.theme = next;
-        try {
-          localStorage.setItem("tessera-theme", next);
-        } catch {
-          /* ignore */
-        }
+        rememberTheme(next);
         flushSync(() => setTheme(next));
       };
       const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };

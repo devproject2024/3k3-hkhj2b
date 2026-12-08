@@ -7,7 +7,7 @@ const Ctx = createContext<{ go: (to: string) => void }>({ go: () => {} });
 export const useGo = () => useContext(Ctx).go;
 
 const NAMES: Record<string, string> = {
-  "/": "Tessera",
+  "/": "ARQUENOX",
   "/investment": "Investment",
   "/trading": "Trading",
   "/software": "Software",
@@ -66,7 +66,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       setReady(false);
       const el = root.current!;
       const bars = el.querySelectorAll(".tbar");
-      if (labelText.current) labelText.current.textContent = NAMES[clean] ?? "Tessera";
+      if (labelText.current) labelText.current.textContent = NAMES[clean] ?? "ARQUENOX";
       gsap.set(el, { display: "block" });
       lenis?.stop();
       const tl = gsap.timeline();
@@ -113,7 +113,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
           <div className="flex flex-col items-center gap-5 text-[#f6f0e8]">
             <Logo size={56} mono />
             <span ref={labelText} className="t-lg">
-              Tessera
+              ARQUENOX
             </span>
           </div>
         </div>

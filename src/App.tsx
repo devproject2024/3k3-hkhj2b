@@ -5,6 +5,8 @@ import { initSmooth, lenis, ScrollTrigger } from "./lib/motion";
 import { TransitionProvider } from "./components/Transition";
 import { Cursor, ScrollProgress } from "./components/Cursor";
 import { Nav } from "./components/Nav";
+import { CookieBanner } from "./components/CookieBanner";
+import { LegalPage, legalPages } from "./pages/Legal";
 import { Footer } from "./components/Footer";
 import Home from "./pages/Home";
 import Investment from "./pages/Investment";
@@ -13,13 +15,31 @@ import Software from "./pages/Software";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 
+import { people, PersonPage } from "./pages/People";
+import { ResearchPage } from "./pages/Research";
+import { research } from "./content/research";
+import { Job, jobPath } from "./pages/Job";
+import { ExplorePage } from "./pages/Explore";
+import { AccountPage } from "./pages/Account";
+import { pages, type PageKey } from "./pages/publications";
+
+const policyPaths = Object.keys(legalPages) as (keyof typeof legalPages)[];
+const publicPages = Object.keys(pages) as PageKey[];
 const TITLES: Record<string, string> = {
-  "/": "Tessera — Investment, Trading & Software",
-  "/investment": "Investment — Tessera",
-  "/trading": "Trading — Tessera",
-  "/software": "Software Development — Tessera",
-  "/about": "About — Tessera",
-  "/contact": "Contact — Tessera",
+  ...Object.fromEntries(publicPages.map(key => ["/" + key, pages[key].label + " — ARQUENOX"])),
+  ...Object.fromEntries(policyPaths.map(key => ["/" + key, legalPages[key].title + " — ARQUENOX"])),
+  ...Object.fromEntries(people.map(person => ["/people/" + person.slug, person.name + " — ARQUENOX"])),
+  ...Object.fromEntries(research.map(entry => ["/research/" + entry.slug, entry.title + " — ARQUENOX"])),
+  [jobPath]: "Product Designer · Sample role — ARQUENOX",
+  "/account": "Your account — ARQUENOX",
+  "/login": "Log in — ARQUENOX",
+  "/signup": "Sign up — ARQUENOX",
+  "/": "ARQUENOX — Investment, Trading & Software",
+  "/investment": "Investment — ARQUENOX",
+  "/trading": "Trading — ARQUENOX",
+  "/software": "Software Development — ARQUENOX",
+  "/about": "About — ARQUENOX",
+  "/contact": "Contact — ARQUENOX",
 };
 
 function Shell() {
@@ -59,10 +79,19 @@ function Shell() {
           <Route path="/software" element={<Software />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          {publicPages.map(page => <Route key={page} path={"/" + page} element={<ExplorePage key={page} page={page} />} />)}
+          {policyPaths.map(page => <Route key={page} path={"/" + page} element={<LegalPage key={page} page={page} />} />)}
+          {people.map(person => <Route key={person.slug} path={"/people/" + person.slug} element={<PersonPage key={person.slug} person={person} />} />)}
+          {research.map(entry => <Route key={entry.slug} path={"/research/" + entry.slug} element={<ResearchPage key={entry.slug} entry={entry} />} />)}
+          <Route path={jobPath} element={<Job />} />
+          <Route path="/login" element={<AccountPage key="login" mode="login" />} />
+          <Route path="/signup" element={<AccountPage key="signup" mode="signup" />} />
+          <Route path="/account" element={<AccountPage key="account" mode="account" />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
       <Footer />
+      <CookieBanner />
     </>
   );
 }

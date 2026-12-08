@@ -1,9 +1,10 @@
+import { PeopleSection } from "./People";
+import { ExploreLinks } from "./Explore";
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { Btn, Eyebrow, Fade, Heading, MaskImage, Shape } from "../components/ui";
+import { Btn, Eyebrow, Fade, Heading, MaskImage } from "../components/ui";
 import { CTA } from "../components/CTA";
 import { gsap, reduced, useGsap, whenReady } from "../lib/motion";
 import { img } from "../assets";
-import { cn } from "../utils/cn";
 
 /* ───────── HERO: wordmark filled with photography ───────── */
 function PageHero() {
@@ -24,14 +25,14 @@ function PageHero() {
       <div className="mx-auto max-w-[1500px]">
         <div className="ah-fade flex items-center justify-between">
           <Eyebrow>04 — About us</Eyebrow>
-          <span className="mono hidden opacity-60 md:block">tessera /ˈtɛsərə/ — noun: a small tile in a mosaic</span>
+          <span className="mono hidden opacity-60 md:block">Investment · Trading · Financial services · Software</span>
         </div>
         <h1 id="about-title" className="mt-8 overflow-hidden pb-[0.06em] md:mt-12">
           <span
             className="ah-word block text-center font-display font-[800] leading-[0.82] tracking-[-0.05em]"
-            style={{ fontSize: "clamp(5rem,27vw,34rem)", fontStretch: "75%" }}
+            style={{ fontSize: "clamp(2rem,18vw,23rem)", fontStretch: "75%" }}
           >
-            Tessera
+            ARQUENOX
           </span>
         </h1>
         <div className="relative mt-12 grid gap-10 md:mt-16 lg:grid-cols-12">
@@ -40,7 +41,7 @@ function PageHero() {
           </p>
           <div className="ah-fade flex flex-col gap-6 lg:col-span-4">
             <p className="t-lead opacity-80">
-              We named the company after the smallest piece of a mosaic because that is how we work: specialist disciplines,
+              Our approach brings specialist disciplines together,
               each complete in itself, arranged to make something larger.
             </p>
             <div>
@@ -153,7 +154,7 @@ function Story() {
           <div className="mt-12 space-y-8">
             <Fade>
               <p className="t-lead opacity-90">
-                Tessera was built on a simple observation: finance runs on software, and good software is shaped by an
+                ARQUENOX was built on a simple observation: finance runs on software, and good software is shaped by an
                 understanding of finance. Rather than treat them as separate worlds, we brought the disciplines together.
               </p>
             </Fade>
@@ -225,13 +226,6 @@ const facts = [
   ["Team", "[Number & disciplines]"],
   ["Partners", "[Add where applicable]"],
 ];
-const people = [
-  { shape: "arch" as const, c: "bg-accent" },
-  { shape: "circle" as const, c: "bg-peach" },
-  { shape: "quarter" as const, c: "bg-[var(--ink)]" },
-  { shape: "pill" as const, c: "bg-amber" },
-];
-
 function Facts() {
   return (
     <section className="px-5 py-28 md:px-10 md:py-40" aria-labelledby="facts-title">
@@ -258,18 +252,7 @@ function Facts() {
           ))}
         </dl>
 
-        <h3 className="mono mb-8 mt-24 opacity-60">People — add portraits, names and roles</h3>
-        <ul className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          {people.map((p, i) => (
-            <li key={i}>
-              <div className="relative flex aspect-[3/4] items-end justify-center overflow-hidden rounded-t-full bg-bg2">
-                <Shape k={p.shape} className={cn("mb-[18%] h-[42%] w-[56%] transition-transform duration-700 hover:scale-110", p.c)} />
-              </div>
-              <p className="mt-4 font-semibold">[Name]</p>
-              <p className="mono opacity-60">[Role]</p>
-            </li>
-          ))}
-        </ul>
+        <PeopleSection />
       </div>
     </section>
   );
@@ -283,6 +266,7 @@ export default function About() {
       <Story />
       <Values />
       <Facts />
+      <ExploreLinks title="Inside ARQUENOX" links={["founders", "careers", "faq"]} />
       <CTA title={["Work with", "us."]} kicker="Say hello" />
     </>
   );

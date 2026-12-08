@@ -34,7 +34,7 @@ function PageHero() {
             </Heading>
           </h1>
           <p className="ph-fade t-lead mt-10 max-w-xl opacity-85">
-            Tessera invests with structure and a long view — in businesses, in portfolios and in the long-term financial plans
+            ARQUENOX invests with structure and a long view — in businesses, in portfolios and in the long-term financial plans
             of the people we work with.
           </p>
           <div className="ph-fade mt-10 flex flex-wrap gap-3">
@@ -183,6 +183,8 @@ function Focus() {
 }
 
 /* ───────── STACKING PROCESS CARDS ───────── */
+const processTiles = ["rounded-tr-full", "rounded-t-full", "rounded-full", "rounded-bl-full"];
+
 const steps = [
   { n: "01", t: "Understand", cls: "blk-peach", d: "We begin by listening — to your objectives, your constraints and your appetite for risk. Nothing is proposed until the question is clearly framed.", pts: ["Objectives & horizon", "Constraints", "Risk appetite"] },
   { n: "02", t: "Structure", cls: "blk-accent", d: "We design the route: how capital will be deployed, under what terms and with which safeguards. Every structure is written down in plain language.", pts: ["Terms & safeguards", "Documentation", "Review points"] },
@@ -192,8 +194,17 @@ const steps = [
 
 function Process() {
   const scope = useGsap(() => {
-    const cards = gsap.utils.toArray<HTMLElement>(".proc-card");
+    const cards = gsap.utils.toArray<HTMLElement>(".proc-card", scope.current);
     cards.forEach((c, i) => {
+      gsap.from(c.querySelectorAll(".proc-tile-filled"), {
+        scale: 0.55,
+        yPercent: 24,
+        opacity: 0.4,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: { trigger: c, start: "top 88%", once: true },
+      });
       if (i === cards.length - 1) return;
       gsap.to(c, {
         scale: 0.93,
@@ -222,18 +233,29 @@ function Process() {
             <article
               key={s.n}
               className={cn(
-                "proc-card sticky mb-6 grid min-h-[26rem] origin-top gap-8 overflow-hidden rounded-[1.6rem] p-7 md:min-h-[32rem] md:p-12 lg:grid-cols-12 lg:rounded-[2.4rem]",
+                "proc-card mb-6 grid origin-top gap-8 overflow-hidden rounded-[1.6rem] p-7 md:p-12 motion-safe:lg:sticky lg:min-h-[29rem] lg:grid-cols-12 lg:rounded-[2.4rem]",
                 s.cls
               )}
               style={{ top: `${6 + i * 1.6}rem` }}
             >
-              <div className="flex flex-col justify-between lg:col-span-7">
-                <span className="outline-text font-display text-[clamp(5rem,13vw,13rem)] font-[800] leading-[0.8]" style={{ fontStretch: "75%" }}>
+              <div className="flex flex-col justify-between gap-5 lg:col-span-7">
+                <span className="font-display text-[clamp(4rem,10vw,10rem)] font-[760] leading-[0.8] tracking-[-0.08em]" style={{ fontStretch: "75%" }}>
                   {s.n}
                 </span>
                 <h3 className="t-xl !text-[clamp(2.4rem,6vw,6rem)]">{s.t}</h3>
               </div>
-              <div className="flex flex-col justify-end gap-8 lg:col-span-5">
+              <div className="flex flex-col justify-between gap-7 lg:col-span-5">
+                <div aria-hidden="true" className="grid max-w-[25rem] grid-cols-4 gap-2 rounded-xl border border-current/25 p-3 md:gap-3 md:p-4">
+                  {processTiles.map((shape, index) => (
+                    <div key={shape} className="relative grid aspect-square place-items-center overflow-hidden rounded-md bg-current/5">
+                      <div className={cn(
+                        "h-[68%] w-[68%]",
+                        shape,
+                        index <= i ? "proc-tile-filled bg-current" : "border border-current/40"
+                      )} />
+                    </div>
+                  ))}
+                </div>
                 <p className="t-lead opacity-90">{s.d}</p>
                 <ul>
                   {s.pts.map((p, j) => (

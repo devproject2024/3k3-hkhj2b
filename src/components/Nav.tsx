@@ -12,7 +12,6 @@ export const LINKS = [
   { to: "/trading", label: "Trading", n: "02", img: img.silk },
   { to: "/software", label: "Software", n: "03", img: img.paper },
   { to: "/about", label: "About", n: "04", img: img.wall },
-  { to: "/contact", label: "Contact", n: "05", img: img.shadow },
 ];
 
 function ThemeSwitch() {
@@ -114,9 +113,9 @@ export function Nav() {
           aria-label="Primary"
           className="mx-auto flex max-w-[1500px] items-center justify-between gap-3 rounded-[1.1rem] border border-line bg-bg/70 p-2 pl-4 backdrop-blur-xl"
         >
-          <TLink to="/" className="flex items-center gap-2.5" aria-label="Tessera — home">
+          <TLink to="/" className="flex items-center gap-2.5" aria-label="ARQUENOX — home">
             <Logo size={30} />
-            <span className="font-display text-[1.35rem] font-bold tracking-[-0.045em]">Tessera</span>
+            <span className="font-display text-[1.35rem] font-bold tracking-[-0.045em]">ARQUENOX</span>
           </TLink>
 
           <ul className="hidden items-center gap-0.5 lg:flex">
@@ -131,7 +130,10 @@ export function Nav() {
 
           <div className="flex items-center gap-2">
             <ThemeSwitch />
-            <div className="hidden sm:block">
+            <div className="hidden items-center gap-2 sm:flex">
+              <Btn to="/login" size="sm" variant="outline" arrow={false}>
+                Log in
+              </Btn>
               <Btn to="/contact" size="sm" variant="primary">
                 Start a conversation
               </Btn>
@@ -194,9 +196,14 @@ export function Nav() {
               <span>[hello@your-domain.com]</span>
               <span>[Add phone number]</span>
             </div>
-            <Btn to="/contact" variant="accent" onClick={() => setOpen(false)}>
-              Start a conversation
-            </Btn>
+            <div className="flex flex-wrap items-center gap-2">
+              <Btn to="/login" size="sm" variant="ghost-light" arrow={false} onClick={() => setOpen(false)}>
+                Log in
+              </Btn>
+              <Btn to="/contact" size="sm" variant="accent" onClick={() => setOpen(false)}>
+                Start a conversation
+              </Btn>
+            </div>
           </div>
         </div>
       </div>

@@ -173,44 +173,34 @@ const principles = [
     n: "01",
     title: "Clarity before cleverness.",
     body: "If a strategy, a product or a position cannot be explained plainly, it is not ready. We simplify until the idea can stand on its own.",
-    shapes: [
-      ["circle", "left-[8%] top-[12%] h-44 w-44 bg-accent"],
-      ["arch", "left-[38%] top-[34%] h-60 w-36 bg-[var(--ink)]"],
-      ["quarter", "left-[2%] bottom-[6%] h-36 w-36 bg-peach"],
-    ],
   },
   {
     n: "02",
     title: "Craft over speed.",
     body: "We would rather deliver one well-made thing than three hurried ones. Quality is cheaper than repair — in markets and in code.",
-    shapes: [
-      ["block", "left-[6%] bottom-0 h-24 w-56 bg-peach"],
-      ["block", "left-[16%] bottom-24 h-24 w-56 bg-accent"],
-      ["block", "left-[26%] bottom-48 h-24 w-56 bg-[var(--ink)]"],
-      ["circle", "left-[56%] bottom-[52%] h-20 w-20 bg-amber"],
-    ],
   },
   {
     n: "03",
     title: "Risk is a design material.",
     body: "Every decision begins with what could go wrong and what we are prepared to carry. Respecting risk is how ambition stays sustainable.",
-    shapes: [
-      ["pill", "left-[4%] top-[18%] h-24 w-72 bg-[var(--ink)]"],
-      ["quarter2", "left-[34%] top-[40%] h-52 w-52 bg-accent"],
-      ["circle", "left-[8%] bottom-[8%] h-28 w-28 bg-amber"],
-    ],
   },
   {
     n: "04",
     title: "Long horizons.",
     body: "Capital, code and reputations all compound. We build for the third year, not the third week — and we say so plainly.",
-    shapes: [
-      ["arch", "left-[4%] bottom-0 h-72 w-40 bg-accent"],
-      ["arch", "left-[26%] bottom-0 h-52 w-32 bg-peach"],
-      ["arch", "left-[46%] bottom-0 h-36 w-24 bg-[var(--ink)]"],
-    ],
   },
 ];
+
+function PrincipleArt({ number }: { number: string }) {
+  const accent = "var(--accent)", ink = "var(--ink)", peach = "var(--peach)";
+  const compositions: Record<string, React.ReactNode> = {
+    "01": <><circle cx="85" cy="88" r="48" fill={accent} /><path d="M142 245V120a42 42 0 0 1 84 0v125Z" fill={ink} /><path d="M38 245v-94a94 94 0 0 1 94 94Z" fill={peach} /></>,
+    "02": <><path d="M30 245v-44h137v44Z" fill={peach} /><path d="M57 195v-44h137v44Z" fill={accent} /><path d="M84 145v-44h137v44Z" fill={ink} /><circle cx="191" cy="69" r="25" fill="var(--amber)" /></>,
+    "03": <><rect x="28" y="49" width="198" height="57" rx="28.5" fill={ink} /><path d="M232 119v117H115a117 117 0 0 1 117-117Z" fill={accent} /><circle cx="66" cy="204" r="32" fill="var(--amber)" /></>,
+    "04": <><path d="M24 244V81a34 34 0 0 1 68 0v163Z" fill={accent} /><path d="M99 244V126a34 34 0 0 1 68 0v118Z" fill={peach} /><path d="M174 244v-71a34 34 0 0 1 68 0v71Z" fill={ink} /></>,
+  };
+  return <svg viewBox="0 0 266 280" className="h-full w-full" aria-hidden="true">{compositions[number]}</svg>;
+}
 
 export function Philosophy() {
   const scope = useRef<HTMLElement>(null);
@@ -244,8 +234,8 @@ export function Philosophy() {
       });
       gsap.utils.toArray<HTMLElement>(".phil-panel").forEach((p) => {
         gsap.fromTo(
-          p.querySelectorAll(".phil-shapes > div"),
-          { y: 120, opacity: 0, rotate: 12 },
+          p.querySelectorAll(".phil-shapes svg > *"),
+          { y: 16, opacity: 0.65 },
           {
             y: 0,
             opacity: 1,
@@ -266,7 +256,7 @@ export function Philosophy() {
   }, []);
 
   return (
-    <section ref={scope} className="blk-bg2 relative overflow-hidden lg:h-screen" aria-labelledby="phil-title">
+    <section ref={scope} className="philosophy blk-bg2 relative overflow-hidden lg:h-screen" aria-labelledby="phil-title">
       <div
         className="phil-bg pointer-events-none absolute left-0 top-[48%] hidden select-none whitespace-nowrap font-display text-[26vw] font-[800] leading-none opacity-[0.045] lg:block"
         style={{ fontStretch: "75%" }}
@@ -308,10 +298,8 @@ export function Philosophy() {
                 <p className="t-lead mt-6 max-w-sm opacity-80">{p.body}</p>
               </div>
             </div>
-            <div className="phil-shapes relative h-72 lg:h-full lg:w-[44%]">
-              {p.shapes.map(([k, c], i) => (
-                <Shape key={i} k={k as "arch"} className={cn("absolute", c)} />
-              ))}
+            <div className="phil-shapes mx-auto h-64 w-full max-w-sm self-center lg:h-full lg:w-[44%]">
+              <PrincipleArt number={p.n} />
             </div>
           </div>
         ))}
